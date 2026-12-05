@@ -1,6 +1,7 @@
 /**
- * PHOTO WALE BHAIYA — Cinematic Motion, Preloader & Concierge Engine
- * Modular, progressive, accessible Vanilla JS with zero external dependencies.
+ * PHOTO WALE BHAIYA — Cinematic GSAP + ScrollTrigger & Vanilla JS Engine
+ * Progressive enhancement: GSAP/ScrollTrigger orchestrate kinetic luxury motion
+ * with built-in IntersectionObserver + rAF fallback when offline/reduced-motion.
  */
 (function () {
   "use strict";
@@ -28,7 +29,7 @@
   });
 
   // ============================================================================
-  // 1. SIGNATURE OPENING-CREDITS PRELOADER & HERO REVEAL CHOREOGRAPHY
+  // 1. SIGNATURE CLIENT-LOGO PRELOADER & HERO CHOREOGRAPHY
   // ============================================================================
   (function initPreloader() {
     var preloader = document.querySelector("[data-preloader]");
@@ -62,14 +63,14 @@
 
     var startTime = Date.now();
     var minShowMs = 1150;
-    var hardCapMs = 2200;
-    var targetRatio = 0.25;
+    var hardCapMs = 1900;
+    var targetRatio = 0.24;
     var displayRatio = 0.05;
     var finished = false;
     var counterRaf = null;
 
     function renderTelemetry() {
-      displayRatio += (targetRatio - displayRatio) * 0.16;
+      displayRatio += (targetRatio - displayRatio) * 0.14;
       if (bar) {
         bar.style.transform = "scaleX(" + Math.min(1, displayRatio).toFixed(4) + ")";
       }
@@ -99,38 +100,156 @@
         if (pctEl) pctEl.textContent = "100%";
         if (counterRaf) window.cancelAnimationFrame(counterRaf);
         docEl.classList.add("is-preloader-done");
-        window.setTimeout(triggerHeroEntrance, 220);
+        window.setTimeout(triggerHeroEntrance, 180);
         window.setTimeout(function () {
           docEl.classList.add("is-preloader-gone");
-        }, 980);
+        }, 780);
       }, wait);
     }
 
     var heroImg = document.querySelector("[data-hero-img]");
-    var heroReady = new Promise(function (resolve) {
-      if (!heroImg || heroImg.complete) {
-        resolve();
-      } else {
-        heroImg.addEventListener("load", resolve, { once: true });
-        heroImg.addEventListener("error", resolve, { once: true });
-      }
-    }).then(function () {
-      targetRatio = Math.max(targetRatio, 0.72);
+    var logoImg = preloader.querySelector("img");
+
+    var assetsReady = Promise.all([
+      new Promise(function (resolve) {
+        if (!logoImg || logoImg.complete) resolve();
+        else {
+          logoImg.addEventListener("load", resolve, { once: true });
+          logoImg.addEventListener("error", resolve, { once: true });
+        }
+      }),
+      new Promise(function (resolve) {
+        if (!heroImg || heroImg.complete) resolve();
+        else {
+          heroImg.addEventListener("load", resolve, { once: true });
+          heroImg.addEventListener("error", resolve, { once: true });
+        }
+      })
+    ]).then(function () {
+      targetRatio = Math.max(targetRatio, 0.78);
     });
 
     var fontsReady =
       document.fonts && document.fonts.ready
         ? document.fonts.ready.catch(function () {}).then(function () {
-            targetRatio = Math.max(targetRatio, 0.92);
+            targetRatio = Math.max(targetRatio, 0.94);
           })
         : Promise.resolve();
 
-    Promise.all([heroReady, fontsReady]).then(dismissPreloader);
+    Promise.all([assetsReady, fontsReady]).then(dismissPreloader);
     window.setTimeout(dismissPreloader, hardCapMs);
   })();
 
   // ============================================================================
-  // 2. SMOOTH EDITORIAL PAGE TRANSITION VEIL (INTERNAL ROUTES)
+  // 2. GSAP + SCROLLTRIGGER MOTION ENGINE (PROGRESSIVE ENHANCEMENT)
+  // ============================================================================
+  (function initGsapMotion() {
+    if (prefersReducedMotion) return;
+    if (typeof window.gsap === "undefined" || typeof window.ScrollTrigger === "undefined") {
+      return;
+    }
+
+    var gsap = window.gsap;
+    var ScrollTrigger = window.ScrollTrigger;
+    gsap.registerPlugin(ScrollTrigger);
+
+    // A. Word-by-word masked editorial typography reveals
+    document.querySelectorAll("[data-split-words]").forEach(function (el) {
+      var raw = el.textContent.trim();
+      if (!raw) return;
+      el.setAttribute("aria-label", raw);
+      var words = raw.split(/\s+/);
+      el.innerHTML = words
+        .map(function (w) {
+          return '<span class="split-word" aria-hidden="true"><span class="split-word__inner">' + w + "</span></span>";
+        })
+        .join(" ");
+
+      var inners = el.querySelectorAll(".split-word__inner");
+      gsap.fromTo(
+        inners,
+        { yPercent: 112, opacity: 0 },
+        {
+          yPercent: 0,
+          opacity: 1,
+          duration: 0.9,
+          stagger: 0.045,
+          ease: "power3.out",
+          scrollTrigger: {
+            trigger: el,
+            start: "top 90%",
+            once: true
+          }
+        }
+      );
+    });
+
+    // B. Scrubbed depth parallax on editorial photography boxes
+    document.querySelectorAll("[data-parallax-box]").forEach(function (box) {
+      var img = box.querySelector("img");
+      if (!img) return;
+      gsap.fromTo(
+        img,
+        { yPercent: -5 },
+        {
+          yPercent: 5,
+          ease: "none",
+          scrollTrigger: {
+            trigger: box,
+            start: "top bottom",
+            end: "bottom top",
+            scrub: 1.15
+          }
+        }
+      );
+    });
+
+    // C. Staggered editorial groups
+    document.querySelectorAll("[data-stagger-group]").forEach(function (group) {
+      var items = group.querySelectorAll("[data-stagger-item]");
+      if (!items.length) return;
+      gsap.fromTo(
+        items,
+        { y: 22, opacity: 0 },
+        {
+          y: 0,
+          opacity: 1,
+          duration: 0.78,
+          stagger: 0.1,
+          ease: "power3.out",
+          scrollTrigger: {
+            trigger: group,
+            start: "top 88%",
+            once: true
+          }
+        }
+      );
+    });
+
+    // D. Subtle magnetic attraction on desktop pointer controls
+    if (window.matchMedia && window.matchMedia("(hover: hover) and (pointer: fine)").matches) {
+      document.querySelectorAll("[data-magnetic]").forEach(function (btn) {
+        var xTo = gsap.quickTo(btn, "x", { duration: 0.4, ease: "power3.out" });
+        var yTo = gsap.quickTo(btn, "y", { duration: 0.4, ease: "power3.out" });
+
+        btn.addEventListener("mousemove", function (e) {
+          var rect = btn.getBoundingClientRect();
+          var dx = ((e.clientX - rect.left) / rect.width - 0.5) * 10;
+          var dy = ((e.clientY - rect.top) / rect.height - 0.5) * 8;
+          xTo(dx);
+          yTo(dy);
+        });
+
+        btn.addEventListener("mouseleave", function () {
+          xTo(0);
+          yTo(0);
+        });
+      });
+    }
+  })();
+
+  // ============================================================================
+  // 3. SMOOTH EDITORIAL PAGE TRANSITION VEIL (INTERNAL ROUTES)
   // ============================================================================
   (function initPageTransitions() {
     if (prefersReducedMotion) return;
@@ -162,7 +281,7 @@
   })();
 
   // ============================================================================
-  // 3. FLOATING LUXURY WHATSAPP CONCIERGE DRAWER
+  // 4. FLOATING LUXURY WHATSAPP CONCIERGE DRAWER
   // ============================================================================
   (function initWhatsAppConcierge() {
     var widget = document.querySelector("[data-wa-widget]");
@@ -258,7 +377,7 @@
   })();
 
   // ============================================================================
-  // 4. SCROLL ENGINE: HEADER, READING PROGRESS, HERO PARALLAX & BACK TO TOP
+  // 5. SCROLL ENGINE: HEADER, READING PROGRESS, HERO PARALLAX & BACK TO TOP
   // ============================================================================
   (function initScrollEngine() {
     var header = document.querySelector("[data-header]");
@@ -318,7 +437,7 @@
   })();
 
   // ============================================================================
-  // 5. FINE-ART DESKTOP CURSOR (POINTER: FINE ONLY)
+  // 6. FINE-ART DESKTOP CURSOR (POINTER: FINE ONLY)
   // ============================================================================
   (function initEditorialCursor() {
     if (prefersReducedMotion) return;
@@ -379,7 +498,7 @@
   })();
 
   // ============================================================================
-  // 6. HORIZONTAL EXHIBITION FILMSTRIP CONTROLS
+  // 7. HORIZONTAL EXHIBITION FILMSTRIP CONTROLS + DESKTOP DRAG
   // ============================================================================
   (function initFilmstrip() {
     var track = document.querySelector("[data-filmstrip]");
@@ -388,7 +507,7 @@
     var prevBtn = document.querySelector("[data-strip-prev]");
     var nextBtn = document.querySelector("[data-strip-next]");
     var scrollAmt = function () {
-      return Math.min(520, track.clientWidth * 0.72);
+      return Math.min(540, track.clientWidth * 0.72);
     };
 
     if (prevBtn) {
@@ -411,10 +530,9 @@
   })();
 
   // ============================================================================
-  // 7. INTERACTIVE DISCIPLINES PREVIEW, RITUAL SWITCHER & TWO WORLDS TABS
+  // 8. INTERACTIVE DISCIPLINES PREVIEW, RITUAL SWITCHER & TWO WORLDS TABS
   // ============================================================================
   (function initInteractiveShowcases() {
-    // Homepage Services Hover/Focus Preview
     var discWrap = document.querySelector("[data-discipline-showcase]");
     if (discWrap) {
       var rows = discWrap.querySelectorAll("[data-discipline-row]");
@@ -449,7 +567,6 @@
       });
     }
 
-    // Wedding Photography Ritual Chapter Switcher
     var ritWrap = document.querySelector("[data-ritual-switcher]");
     if (ritWrap) {
       var ritTabs = ritWrap.querySelectorAll("[data-ritual-tab]");
@@ -469,7 +586,6 @@
       });
     }
 
-    // About Two-Worlds Switcher
     var worldsWrap = document.querySelector("[data-worlds-switcher]");
     if (worldsWrap) {
       var wTabs = worldsWrap.querySelectorAll("[data-world-tab]");
@@ -491,7 +607,7 @@
   })();
 
   // ============================================================================
-  // 8. SCROLL REVEALS & MEDIA CURTAIN TRANSITIONS
+  // 9. SCROLL REVEALS & MEDIA CURTAIN TRANSITIONS
   // ============================================================================
   var revealTargets = document.querySelectorAll(".reveal, .reveal-media");
   if (revealTargets.length > 0 && "IntersectionObserver" in window) {
@@ -516,7 +632,7 @@
   }
 
   // ============================================================================
-  // 9. MOBILE NAVIGATION DRAWER
+  // 10. MOBILE NAVIGATION DRAWER
   // ============================================================================
   var drawer = document.querySelector("[data-mobile-drawer]");
   var openBtn = document.querySelector("[data-menu-open]");
@@ -549,7 +665,7 @@
   });
 
   // ============================================================================
-  // 10. FULL-SCREEN OBSIDIAN LIGHTBOX
+  // 11. FULL-SCREEN OBSIDIAN LIGHTBOX
   // ============================================================================
   var lightbox = document.querySelector("[data-lightbox]");
   var lbImg = document.querySelector("[data-lightbox-img]");
@@ -632,7 +748,7 @@
   });
 
   // ============================================================================
-  // 11. CLICK-TO-PLAY CINEMA SCREENING MODAL
+  // 12. CLICK-TO-PLAY CINEMA SCREENING MODAL
   // ============================================================================
   var filmModal = document.querySelector("[data-film-modal]");
   var filmScreen = document.querySelector("[data-film-screen]");
@@ -726,7 +842,7 @@
   });
 
   // ============================================================================
-  // 12. ACCESSIBLE FAQ ACCORDIONS & PORTFOLIO FILTERS
+  // 13. ACCESSIBLE FAQ ACCORDIONS & PORTFOLIO FILTERS
   // ============================================================================
   document.querySelectorAll("[data-faq-trigger]").forEach(function (btn) {
     btn.addEventListener("click", function () {
@@ -760,7 +876,7 @@
   }
 
   // ============================================================================
-  // 13. BOOKING CONCIERGE 5-FIELD FORM
+  // 14. BOOKING CONCIERGE 5-FIELD FORM
   // ============================================================================
   var urlParams = new URLSearchParams(window.location.search);
   var requestedService = urlParams.get("service");

@@ -1,7 +1,7 @@
 ---
 layout: default
 title: "PHOTO WALE BHAIYA — Wedding Photography & Cinematic Films in Varanasi"
-description: "Boutique wedding photography and atmospheric cinematography in Varanasi by Vishal Kumar. Unposed emotional heirlooms crafted across Kashi and India."
+description: "Luxury wedding photography and atmospheric cinematography in Varanasi by Vishal Kumar. Where love becomes art, and every moment becomes timeless."
 header_theme: "dark"
 permalink: /
 ---
@@ -41,25 +41,34 @@ permalink: /
   </div>
 
   <div class="hero__content">
-    <p class="eyebrow eyebrow--gold hero__eyebrow">{{ h.hero.eyebrow }}</p>
+    <p class="hero__signature">
+      <span class="hero__sig-line" aria-hidden="true"></span>
+      <span>{{ h.hero.signature }}</span>
+      <span class="hero__sig-line" aria-hidden="true"></span>
+    </p>
+
     <h1 id="hero-title" class="hero__title">
       <span class="line-mask"><span class="line-mask__inner">{{ h.hero.headline_line_1 }}</span></span>
       <span class="line-mask"><span class="line-mask__inner"><em>{{ h.hero.headline_line_2_prefix }}</em> {{ h.hero.headline_line_2_suffix }}</span></span>
     </h1>
-    <p class="hero__sub">{{ h.hero.subheadline }}</p>
+
+    <p class="hero__statement">{{ h.hero.statement }}</p>
+
     <div class="hero__actions">
-      <a class="btn btn--gold-solid" href="{{ h.hero.primary_cta.url | relative_url }}">{{ h.hero.primary_cta.label }}</a>
-      <a class="btn btn--gold-outline" href="{{ h.hero.secondary_cta.url | relative_url }}">{{ h.hero.secondary_cta.label }}</a>
+      <a class="btn btn--gold-solid" href="{{ h.hero.primary_cta.url | relative_url }}" data-magnetic>{{ h.hero.primary_cta.label }}</a>
+      <a class="btn btn--gold-outline" href="{{ h.hero.secondary_cta.url | relative_url }}" data-magnetic>{{ h.hero.secondary_cta.label }}</a>
     </div>
   </div>
 
   <a class="hero__scroll-cue" href="#manifesto-section" aria-label="Scroll to editorial philosophy">
-    <span class="hero__scroll-line" aria-hidden="true"></span>
-    <span>Scroll · 01</span>
+    <span class="hero__scroll-stem" aria-hidden="true">
+      <span class="hero__scroll-drop"></span>
+    </span>
+    <span>Scroll</span>
   </a>
 
   {% if h.hero.image.is_concept %}
-  <div class="hero__concept-tag">{{ h.hero.image.concept_badge }}</div>
+  <p class="hero__concept-note">{{ h.hero.image.concept_note }}</p>
   {% endif %}
 </section>
 
@@ -75,14 +84,13 @@ permalink: /
 <section class="band band--charcoal" id="manifesto-section" aria-labelledby="manifesto-heading">
   <div class="container">
     <div class="manifesto-editorial">
-      <div class="manifesto-editorial__media reveal">
+      <div class="manifesto-editorial__media reveal" data-parallax-box>
         {% include picture.html
           slug=h.manifesto.image.slug
           alt=h.manifesto.image.alt
           width=h.manifesto.image.width
           height=h.manifesto.image.height
           ratio_class="ratio-4-5"
-          badge="Kashi Dawn Light"
           lightbox=true
           lightbox_group="home-manifesto"
           caption=h.manifesto.image.caption %}
@@ -91,7 +99,7 @@ permalink: /
       <div class="manifesto-editorial__content reveal">
         <span class="manifesto-editorial__watermark" lang="hi" aria-hidden="true">{{ h.manifesto.devanagari }}</span>
         <p class="eyebrow eyebrow--gold">{{ h.manifesto.chapter }}</p>
-        <h2 id="manifesto-heading" class="manifesto-editorial__heading">{{ h.manifesto.heading }}</h2>
+        <h2 id="manifesto-heading" class="manifesto-editorial__heading" data-split-words>{{ h.manifesto.heading }}</h2>
         <hr class="hairline-rule">
         <div class="manifesto-editorial__body">
           {% for para in h.manifesto.paragraphs %}
@@ -99,9 +107,9 @@ permalink: /
           {% endfor %}
         </div>
 
-        <div class="manifesto-editorial__pillars">
+        <div class="manifesto-editorial__pillars" data-stagger-group>
           {% for p in h.manifesto.principles %}
-          <div class="manifesto-editorial__pillar">
+          <div class="manifesto-editorial__pillar" data-stagger-item>
             <span class="manifesto-editorial__pillar-num">{{ p.number }}</span>
             <h3>{{ p.title }}</h3>
             <p>{{ p.detail }}</p>
@@ -119,12 +127,12 @@ permalink: /
     <div class="filmstrip-header reveal">
       <div class="section-header__main">
         <p class="eyebrow eyebrow--muted">{{ h.filmstrip.chapter }}</p>
-        <h2 id="stories-heading">{{ h.filmstrip.heading }}</h2>
+        <h2 id="stories-heading" data-split-words>{{ h.filmstrip.heading }}</h2>
         <p class="section-header__lead">{{ h.filmstrip.lead }}</p>
       </div>
       <div class="filmstrip-header__controls" aria-label="Scroll lookbook strip">
-        <button type="button" class="filmstrip-btn" aria-label="Scroll left" data-strip-prev>&larr;</button>
-        <button type="button" class="filmstrip-btn" aria-label="Scroll right" data-strip-next>&rarr;</button>
+        <button type="button" class="filmstrip-btn" aria-label="Scroll left" data-strip-prev data-magnetic>&larr;</button>
+        <button type="button" class="filmstrip-btn" aria-label="Scroll right" data-strip-next data-magnetic>&rarr;</button>
       </div>
     </div>
   </div>
@@ -159,9 +167,9 @@ permalink: /
   </div>
 
   <div class="container">
-    <div class="essay-ledger reveal" aria-label="Curated Multi-Chapter Essay Blueprints">
+    <div class="essay-ledger reveal" aria-label="Curated Multi-Chapter Essay Blueprints" data-stagger-group>
       {% for story in sorted_stories %}
-      <a class="essay-row" href="{{ story.url | relative_url }}">
+      <a class="essay-row" href="{{ story.url | relative_url }}" data-stagger-item>
         <span class="essay-row__num">0{{ forloop.index }}</span>
         <div>
           <span class="essay-row__meta">{{ story.location_tag }} · {{ story.frame_target }}</span>
@@ -180,10 +188,10 @@ permalink: /
     <div class="section-header reveal">
       <div class="section-header__main">
         <p class="eyebrow eyebrow--gold">{{ srv.section_chapter }}</p>
-        <h2 id="services-heading">{{ srv.section_heading }}</h2>
+        <h2 id="services-heading" data-split-words>{{ srv.section_heading }}</h2>
         <p class="section-header__lead">{{ srv.section_lead }}</p>
       </div>
-      <a class="btn btn--gold-outline" href="{{ '/inquire/' | relative_url }}">Check Availability</a>
+      <a class="btn btn--gold-outline" href="{{ '/inquire/' | relative_url }}" data-magnetic>Check Availability</a>
     </div>
 
     <div class="discipline-showcase" data-discipline-showcase>
@@ -246,7 +254,7 @@ permalink: /
 <section class="band band--basalt" aria-labelledby="cinema-heading">
   <div class="container">
     <div class="cinema-showcase reveal">
-      <div class="reveal-media reveal">
+      <div class="reveal-media reveal" data-parallax-box>
         <button
           type="button"
           class="film-poster-btn"
@@ -277,48 +285,52 @@ permalink: /
               decoding="async">
           </picture>
           <span class="film-poster-btn__overlay">
-            <span class="film-poster-btn__play" aria-hidden="true">&#9654;</span>
-            <span class="film-poster-btn__label">Click to Enter Screening Room</span>
+            <span class="film-poster-btn__play" aria-hidden="true" data-magnetic>&#9654;</span>
+            <span class="film-poster-btn__label">Enter Screening Room</span>
           </span>
         </button>
       </div>
 
       <div>
         <p class="eyebrow eyebrow--gold">{{ site.data.films.chapter }}</p>
-        <h2 id="cinema-heading">{{ site.data.films.heading }}</h2>
+        <h2 id="cinema-heading" data-split-words>{{ site.data.films.heading }}</h2>
         <hr class="hairline-rule">
         <p class="copy-muted-dark">{{ site.data.films.lead }}</p>
         <p class="copy-gold-soft">
           {{ film_lead.audio_note }} · {{ film_lead.duration }}
         </p>
         <div class="cta-row">
-          <a class="btn btn--gold-outline" href="{{ '/wedding-films/' | relative_url }}">Visit Screening Room</a>
+          <a class="btn btn--gold-outline" href="{{ '/wedding-films/' | relative_url }}" data-magnetic>Visit Screening Room</a>
         </div>
       </div>
     </div>
   </div>
 </section>
 
-<!-- 06 · MEET VISHAL KUMAR (COLLECTOR IVORY) -->
+<!-- 06 · MEET VISHAL KUMAR & CLIENT EMBLEM (COLLECTOR IVORY) -->
 <section class="band band--ivory" aria-labelledby="founder-heading">
   <div class="container">
     <div class="split-asymmetric">
-      <div class="reveal">
-        {% include picture.html
-          slug=h.founder_preview.image.slug
-          alt=h.founder_preview.image.alt
-          width=h.founder_preview.image.width
-          height=h.founder_preview.image.height
-          ratio_class="ratio-4-5"
-          badge="Founder Craft Study"
-          lightbox=true
-          lightbox_group="home-founder"
-          caption=h.founder_preview.image.caption %}
+      <div class="founder-diptych reveal">
+        <div class="founder-diptych__primary" data-parallax-box>
+          {% include picture.html
+            slug=h.founder_preview.image.slug
+            alt=h.founder_preview.image.alt
+            width=h.founder_preview.image.width
+            height=h.founder_preview.image.height
+            ratio_class="ratio-4-5"
+            lightbox=true
+            lightbox_group="home-founder"
+            caption=h.founder_preview.image.caption %}
+        </div>
+        <div class="founder-diptych__emblem">
+          {% include brand-emblem.html sizes="190px" eager=false alt="PHOTO WALE BHAIYA Original Studio Artwork Emblem" %}
+        </div>
       </div>
 
       <div class="reveal">
         <p class="eyebrow eyebrow--muted">{{ h.founder_preview.chapter }}</p>
-        <h2 id="founder-heading">{{ h.founder_preview.heading }}</h2>
+        <h2 id="founder-heading" data-split-words>{{ h.founder_preview.heading }}</h2>
         <p class="founder-subhead">{{ h.founder_preview.subheading }}</p>
         <hr class="hairline-rule">
         <p>{{ h.founder_preview.body }}</p>
@@ -330,8 +342,8 @@ permalink: /
         </ul>
 
         <div class="cta-row">
-          <a class="btn btn--obsidian" href="{{ h.founder_preview.cta_url | relative_url }}">{{ h.founder_preview.cta_label }}</a>
-          <a class="btn btn--ghost-dark" href="{{ site.brand.social.instagram_culture_url }}" target="_blank" rel="noopener noreferrer">
+          <a class="btn btn--obsidian" href="{{ h.founder_preview.cta_url | relative_url }}" data-magnetic>{{ h.founder_preview.cta_label }}</a>
+          <a class="btn btn--ghost-dark" href="{{ site.brand.social.instagram_culture_url }}" target="_blank" rel="noopener noreferrer" data-magnetic>
             Explore {{ site.brand.social.instagram_culture_handle }}
           </a>
         </div>
@@ -347,15 +359,15 @@ permalink: /
       <div class="section-header__main">
         <span class="devanagari-accent" lang="hi">{{ h.varanasi_mastery.devanagari }}</span>
         <p class="eyebrow eyebrow--muted">{{ h.varanasi_mastery.chapter }}</p>
-        <h2 id="kashi-heading">{{ h.varanasi_mastery.heading }}</h2>
+        <h2 id="kashi-heading" data-split-words>{{ h.varanasi_mastery.heading }}</h2>
         <p class="section-header__lead">{{ h.varanasi_mastery.intro }}</p>
       </div>
       <a class="text-link" href="{{ '/wedding-photography/' | relative_url }}">Varanasi Wedding Guide &rarr;</a>
     </div>
 
-    <div class="architectural-triptych">
+    <div class="architectural-triptych" data-stagger-group>
       {% for card in h.varanasi_mastery.cards %}
-      <article class="triptych-col reveal">
+      <article class="triptych-col reveal" data-stagger-item>
         <span class="triptych-col__numeral">{{ card.index }}</span>
         <h3>{{ card.title }}</h3>
         <p>{{ card.text }}</p>
@@ -372,7 +384,7 @@ permalink: /
     <div class="section-header section-header--centered reveal">
       <div class="section-header__main">
         <p class="eyebrow eyebrow--muted">08 · Kind Words</p>
-        <h2 id="reviews-heading">Reflections From Families We Documented</h2>
+        <h2 id="reviews-heading" data-split-words>Reflections From Families We Documented</h2>
       </div>
     </div>
     <div class="architectural-triptych">

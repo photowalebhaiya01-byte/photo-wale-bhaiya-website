@@ -1,5 +1,5 @@
 // ==============================================================================
-// ULTRA-PREMIUM CINEMATIC PRELOADER & PAGE TRANSITION VEIL
+// BESPOKE CINEMATIC PRELOADER (CENTERED ORIGINAL CLIENT LOGO) & PAGE VEIL
 // ==============================================================================
 
 .preloader {
@@ -16,7 +16,7 @@ html.has-preloader {
     display: flex;
     align-items: center;
     justify-content: center;
-    padding: 2rem;
+    padding: 1.75rem;
     color: var(--color-ivory);
     pointer-events: auto;
   }
@@ -27,13 +27,13 @@ html.has-preloader {
   left: 0;
   right: 0;
   height: 50.6%;
-  background: radial-gradient(circle at 50% 50%, #151311 0%, #090807 100%);
-  transition: transform var(--dur-curtain) var(--ease-curtain);
+  background: radial-gradient(circle at 50% 50%, #151310 0%, #070606 100%);
+  transition: transform 780ms var(--ease-curtain);
   will-change: transform;
 
   &--top {
     top: 0;
-    border-bottom: 1px solid rgba(198, 164, 109, 0.18);
+    border-bottom: 1px solid rgba(198, 164, 109, 0.14);
   }
 
   &--bottom {
@@ -48,29 +48,79 @@ html.has-preloader {
   flex-direction: column;
   align-items: center;
   text-align: center;
-  width: min(640px, 92vw);
-  transition: opacity 420ms var(--ease-editorial),
-              transform 560ms var(--ease-editorial);
+  width: min(620px, 92vw);
+  transition: opacity 480ms var(--ease-editorial),
+              transform 580ms var(--ease-editorial);
 }
 
-.preloader__crest {
+.preloader__halo {
+  position: absolute;
+  top: 26%;
+  left: 50%;
+  width: 280px;
+  height: 280px;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(198, 164, 109, 0.24) 0%, rgba(198, 164, 109, 0.05) 48%, transparent 72%);
+  pointer-events: none;
+  animation: pwbAuraPulse 3.2s ease-in-out infinite alternate;
+}
+
+.preloader__logo-wrap {
+  position: relative;
+  padding: 10px;
   margin-bottom: 1.65rem;
+
+  @media (max-width: 600px) {
+    padding: 8px;
+    margin-bottom: 1.35rem;
+  }
 }
 
-.preloader__ring-orbit {
-  transform-origin: 56px 56px;
-  animation: pwbOrbitSpin 16s linear infinite;
+.preloader__logo-frame {
+  position: relative;
+  width: clamp(138px, 21vw, 184px);
+  aspect-ratio: 832 / 1024;
+  overflow: hidden;
+  border: 1px solid rgba(198, 164, 109, 0.55);
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.65);
+  animation: pwbLogoMask 520ms var(--ease-editorial) forwards;
+
+  .client-emblem,
+  img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    display: block;
+  }
 }
 
-.preloader__ring-outer {
-  stroke-dasharray: 290;
-  stroke-dashoffset: 290;
-  animation: pwbRingDraw 850ms var(--ease-editorial) 0ms forwards;
+.preloader__glint {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    115deg,
+    transparent 20%,
+    rgba(224, 199, 158, 0.22) 48%,
+    transparent 74%
+  );
+  transform: translateX(-120%);
+  animation: pwbGoldGlint 1.8s var(--ease-editorial) 300ms forwards;
+  pointer-events: none;
 }
 
-.preloader__ring-inner {
-  opacity: 0.4;
-  animation: pwbFadeIn 500ms ease 0ms forwards;
+.preloader__corner {
+  position: absolute;
+  width: 12px;
+  height: 12px;
+  border-color: var(--color-gold);
+  border-style: solid;
+  border-width: 0;
+
+  &--tl { top: 0; left: 0; border-top-width: 1px; border-left-width: 1px; }
+  &--tr { top: 0; right: 0; border-top-width: 1px; border-right-width: 1px; }
+  &--bl { bottom: 0; left: 0; border-bottom-width: 1px; border-left-width: 1px; }
+  &--br { bottom: 0; right: 0; border-bottom-width: 1px; border-right-width: 1px; }
 }
 
 .preloader__wordmark {
@@ -78,37 +128,32 @@ html.has-preloader {
   flex-direction: column;
   align-items: center;
   gap: 0.45rem;
-  margin-bottom: 1.85rem;
+  margin-bottom: 1.65rem;
 }
 
 .preloader__brand {
   font-family: var(--font-serif);
-  font-size: clamp(1.35rem, 3.2vw, 1.95rem);
-  font-weight: 500;
-  letter-spacing: 0.3em;
+  font-size: clamp(1.3rem, 3vw, 2.05rem);
+  font-weight: 400;
+  letter-spacing: 0.28em;
   text-transform: uppercase;
   color: var(--color-ivory);
-  opacity: 0;
-  transform: translateY(8px);
-  animation: pwbRiseIn 480ms var(--ease-editorial) 40ms forwards;
+  animation: pwbRiseIn 420ms var(--ease-editorial) 0ms both;
 }
 
 .preloader__location {
   font-family: var(--font-sans);
   font-size: 0.625rem;
   font-weight: 500;
-  letter-spacing: 0.34em;
+  letter-spacing: 0.36em;
   text-transform: uppercase;
   color: var(--color-gold-soft);
-  opacity: 0;
-  transform: translateY(6px);
-  animation: pwbRiseIn 480ms var(--ease-editorial) 100ms forwards;
+  animation: pwbRiseIn 420ms var(--ease-editorial) 60ms both;
 }
 
 .preloader__progress-wrap {
-  width: min(260px, 76vw);
-  opacity: 0;
-  animation: pwbFadeIn 420ms ease 60ms forwards;
+  width: min(260px, 74vw);
+  animation: pwbFadeIn 380ms ease 0ms both;
 }
 
 .preloader__meter {
@@ -116,7 +161,7 @@ html.has-preloader {
   height: 1px;
   background-color: rgba(244, 239, 230, 0.14);
   overflow: hidden;
-  margin-bottom: 0.65rem;
+  margin-bottom: 0.6rem;
 }
 
 .preloader__meter-fill {
@@ -126,7 +171,7 @@ html.has-preloader {
   background: linear-gradient(90deg, var(--color-bronze) 0%, var(--color-gold-soft) 100%);
   transform-origin: left center;
   transform: scaleX(0.05);
-  transition: transform 520ms var(--ease-editorial);
+  transition: transform 480ms var(--ease-editorial);
 }
 
 .preloader__telemetry {
@@ -134,7 +179,7 @@ html.has-preloader {
   justify-content: space-between;
   align-items: center;
   font-size: 0.625rem;
-  letter-spacing: 0.18em;
+  letter-spacing: 0.2em;
   text-transform: uppercase;
   color: var(--color-taupe-light);
 }
@@ -142,7 +187,7 @@ html.has-preloader {
 .preloader__subtitle {
   font-family: var(--font-serif);
   font-style: italic;
-  font-size: 0.85rem;
+  font-size: 0.88rem;
   letter-spacing: 0.04em;
   text-transform: none;
   color: var(--color-taupe-light);
@@ -163,7 +208,7 @@ html.has-preloader.is-preloader-done {
 
   .preloader__stage {
     opacity: 0;
-    transform: translateY(-18px) scale(0.96);
+    transform: translateY(-20px) scale(0.96);
   }
 
   .preloader__curtain--top {
@@ -179,7 +224,7 @@ html.has-preloader.is-preloader-gone .preloader {
   display: none;
 }
 
-// Subtle Page Transition Veil for Internal Navigation
+// Smooth Page Transition Veil for Internal Navigation
 .page-veil {
   position: fixed;
   inset: 0;
@@ -195,19 +240,39 @@ html.has-preloader.is-preloader-gone .preloader {
   }
 }
 
-@keyframes pwbOrbitSpin {
+@keyframes pwbLogoMask {
+  from {
+    opacity: 0;
+    transform: scale(0.95);
+  }
   to {
-    transform: rotate(360deg);
+    opacity: 1;
+    transform: scale(1);
   }
 }
 
-@keyframes pwbRingDraw {
+@keyframes pwbGoldGlint {
   to {
-    stroke-dashoffset: 0;
+    transform: translateX(130%);
+  }
+}
+
+@keyframes pwbAuraPulse {
+  from {
+    opacity: 0.55;
+    transform: translate(-50%, -50%) scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(1.08);
   }
 }
 
 @keyframes pwbRiseIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
   to {
     opacity: 1;
     transform: translateY(0);
@@ -215,7 +280,6 @@ html.has-preloader.is-preloader-gone .preloader {
 }
 
 @keyframes pwbFadeIn {
-  to {
-    opacity: 1;
-  }
+  from { opacity: 0; }
+  to { opacity: 1; }
 }

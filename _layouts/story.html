@@ -40,7 +40,7 @@ header_theme: dark
           {% if page.cover_custom_src and page.cover_custom_src != "" %}
             {% include picture.html custom_src=page.cover_custom_src alt=page.cover_alt width=1200 height=1500 ratio_class="ratio-4-5" lightbox=true lightbox_group="story-gallery" caption=page.cover_caption %}
           {% elsif page.cover_slug and page.cover_slug != "" %}
-            {% include picture.html slug=page.cover_slug alt=page.cover_alt width=896 height=1200 ratio_class="ratio-4-5" badge=page.cover_badge caption=page.cover_caption lightbox=true lightbox_group="story-gallery" %}
+            {% include picture.html slug=page.cover_slug alt=page.cover_alt width=896 height=1200 ratio_class="ratio-4-5" caption=page.cover_caption lightbox=true lightbox_group="story-gallery" %}
           {% else %}
             {% include placeholder-plate.html ratio="4-5" tone="dark" slot_code="LEAD PORTRAIT · 4:5" title=page.title prompt=page.cover_prompt spec="Upload lead unwatermarked frame (1600×2000px)" %}
           {% endif %}

@@ -87,21 +87,22 @@ h1, h2, h3, h4 {
   margin: 0;
   font-family: var(--font-serif);
   font-weight: 400;
-  letter-spacing: -0.02em;
+  font-optical-sizing: auto;
+  letter-spacing: -0.024em;
 }
 
 h1 {
-  font-size: clamp(2.75rem, 6.4vw, 6rem);
-  line-height: 1.01;
+  font-size: clamp(2.85rem, 6.8vw, 6.4rem);
+  line-height: 0.99;
 }
 
 h2 {
-  font-size: clamp(2rem, 3.8vw, 3.45rem);
-  line-height: 1.08;
+  font-size: clamp(2.05rem, 3.9vw, 3.55rem);
+  line-height: 1.07;
 }
 
 h3 {
-  font-size: clamp(1.38rem, 2.2vw, 1.9rem);
+  font-size: clamp(1.38rem, 2.1vw, 1.85rem);
   line-height: 1.2;
 }
 
@@ -110,6 +111,16 @@ p {
 
   &:last-child {
     margin-bottom: 0;
+  }
+}
+
+.split-word {
+  display: inline-block;
+  overflow: hidden;
+  vertical-align: bottom;
+
+  &__inner {
+    display: inline-block;
   }
 }
 

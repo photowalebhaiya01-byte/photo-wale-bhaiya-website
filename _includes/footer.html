@@ -3,7 +3,7 @@
     <div class="site-footer__top">
       <div class="site-footer__brand">
         <a class="brand-lockup brand-lockup--footer" href="{{ '/' | relative_url }}">
-          {% include monogram-svg.html size=48 class="brand-lockup__seal" %}
+          <span class="brand-lockup__emblem brand-lockup__emblem--footer">{% include brand-emblem.html sizes="64px" eager=false %}</span>
           <span class="brand-lockup__text">
             <span class="brand-lockup__name">{{ site.brand.name }}</span>
             <span class="brand-lockup__city">{{ site.brand.city }}, {{ site.brand.region }}, {{ site.brand.country }}</span>

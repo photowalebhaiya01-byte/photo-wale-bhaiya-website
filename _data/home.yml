@@ -1,16 +1,14 @@
 hero:
-  eyebrow: "Varanasi · Wedding Photography & Cinema"
+  signature: "Wedding Photography & Cinema · Varanasi, India"
   headline_line_1: "Sacred Vows."
   headline_line_2_prefix: "Eternal"
   headline_line_2_suffix: "Frames."
-  subheadline: >-
-    Intimate editorial wedding photography and atmospheric cinema rooted in
-    Kashi's timeless light—crafted with personal warmth by Vishal Kumar.
+  statement: "Where love becomes art, and every moment becomes timeless."
   primary_cta:
     label: "Explore Stories"
     url: "/stories/"
   secondary_cta:
-    label: "Reserve Dates"
+    label: "Inquire for Dates"
     url: "/inquire/"
   image:
     slug: "varanasi-ghats-dawn"
@@ -18,7 +16,7 @@ hero:
     width: 1376
     height: 768
     is_concept: true
-    concept_badge: "Atmospheric Kashi Frame · Lead Couple Portfolio Updating"
+    concept_note: "Plate 00 · Kashi Dawn — Private Client Galleries Available Upon Consultation"
 
 manifesto:
   chapter: "02 · Editorial Philosophy"
@@ -38,7 +36,7 @@ manifesto:
     alt: "Golden dawn sunlight pouring through carved sandstone arches of a Varanasi heritage courtyard onto scattered rose petals"
     width: 896
     height: 1200
-    caption: "Morning Courtyard Study · Varanasi Heritage Light"
+    caption: "Plate I · Morning Courtyard Light, Varanasi"
   principles:
     - number: "01"
       title: "Emotion Before Poses"
@@ -109,7 +107,7 @@ filmstrip:
       subtitle: "4K Narrative Cinema Rig"
 
 founder_preview:
-  chapter: "06 · Founder & Studio Ethos"
+  chapter: "06 · Founder & Studio Identity"
   heading: "Vishal Kumar — Rooted in Varanasi"
   subheading: "35K+ Cultural Voice Meets Quiet Wedding Restraint"
   body: >-
@@ -119,7 +117,7 @@ founder_preview:
     dawn light, and family traditions shapes every celebration he photographs.
   highlights:
     - "Intimate command of Varanasi morning mist, ghat steps, and heritage architecture"
-    - "Dedicated photography & cinema presence via @photowalebhaiya_01"
+    - "Dedicated wedding & cinema studio via @photowalebhaiya_01"
     - "Direct founder communication from initial inquiry through final delivery"
   cta_label: "Read Vishal's Story"
   cta_url: "/about/"
@@ -128,7 +126,7 @@ founder_preview:
     alt: "Matte black rangefinder camera resting on gold-brocade ivory cloth atop carved Varanasi sandstone beside archival paper and brass pen"
     width: 896
     height: 1200
-    caption: "Studio Craft Study · Replace with Candid Portrait of Vishal"
+    caption: "Studio Craft Study · Camera & Archive, Varanasi"
 
 varanasi_mastery:
   chapter: "07 · Local Craft & Seasonality"

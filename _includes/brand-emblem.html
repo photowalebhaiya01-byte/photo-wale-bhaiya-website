@@ -1,0 +1,19 @@
+{% assign emblem_class = include.class | default: "" %}
+{% assign emblem_eager = include.eager | default: true %}
+<picture class="client-emblem {{ emblem_class }}">
+  <source
+    type="image/avif"
+    srcset="{{ '/assets/images/brand/pwb-client-emblem-416.avif' | relative_url }} 416w, {{ '/assets/images/brand/pwb-client-emblem.avif' | relative_url }} 832w"
+    sizes="{{ include.sizes | default: '220px' }}">
+  <source
+    type="image/webp"
+    srcset="{{ '/assets/images/brand/pwb-client-emblem-416.webp' | relative_url }} 416w, {{ '/assets/images/brand/pwb-client-emblem.webp' | relative_url }} 832w"
+    sizes="{{ include.sizes | default: '220px' }}">
+  <img
+    src="{{ '/assets/images/brand/pwb-client-emblem.jpg' | relative_url }}"
+    alt="{{ include.alt | default: 'PHOTO WALE BHAIYA — Official Varanasi Brand Emblem' }}"
+    width="832"
+    height="1024"
+    loading="{% if emblem_eager %}eager{% else %}lazy{% endif %}"
+    decoding="async">
+</picture>

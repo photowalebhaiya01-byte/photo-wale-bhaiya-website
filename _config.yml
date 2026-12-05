@@ -65,7 +65,7 @@ features:
 
 # Jekyll SEO Tag & Social Card Settings
 author: "Vishal Kumar"
-logo: "/assets/images/brand/favicon.svg"
+logo: "/assets/images/brand/favicon.png"
 social:
   name: "PHOTO WALE BHAIYA"
   links:

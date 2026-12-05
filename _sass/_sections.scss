@@ -73,11 +73,20 @@
     text-align: center;
   }
 
-  &__eyebrow {
-    margin-bottom: 1.35rem;
+  &__signature {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 1rem;
+    margin-bottom: 1.5rem;
+    font-size: 0.6875rem;
+    font-weight: 500;
+    letter-spacing: 0.26em;
+    text-transform: uppercase;
+    color: var(--color-gold-soft);
     opacity: 0;
     transform: translateY(10px);
-    transition: opacity 550ms ease 60ms, transform 550ms var(--ease-editorial) 60ms;
+    transition: opacity 600ms ease 60ms, transform 600ms var(--ease-editorial) 60ms;
 
     .is-hero-ready & {
       opacity: 1;
@@ -85,8 +94,18 @@
     }
   }
 
+  &__sig-line {
+    width: 28px;
+    height: 1px;
+    background-color: var(--line-gold-strong);
+
+    @media (max-width: 520px) {
+      display: none;
+    }
+  }
+
   &__title {
-    margin-bottom: 1.5rem;
+    margin-bottom: 1.45rem;
     color: var(--color-ivory);
     text-shadow: 0 4px 36px rgba(0, 0, 0, 0.45);
 
@@ -96,15 +115,18 @@
     }
   }
 
-  &__sub {
-    max-width: 54ch;
+  &__statement {
+    max-width: 44ch;
     margin: 0 auto;
-    font-size: clamp(1rem, 1.35vw, 1.16rem);
-    line-height: 1.72;
-    color: rgba(244, 239, 230, 0.9);
+    font-family: var(--font-serif);
+    font-style: italic;
+    font-size: clamp(1.18rem, 1.85vw, 1.52rem);
+    line-height: 1.55;
+    letter-spacing: 0.01em;
+    color: rgba(244, 239, 230, 0.92);
     opacity: 0;
     transform: translateY(14px);
-    transition: opacity 600ms ease 140ms, transform 600ms var(--ease-editorial) 140ms;
+    transition: opacity 650ms ease 140ms, transform 650ms var(--ease-editorial) 140ms;
 
     .is-hero-ready & {
       opacity: 1;
@@ -120,7 +142,7 @@
     margin-top: 2.35rem;
     opacity: 0;
     transform: translateY(14px);
-    transition: opacity 600ms ease 200ms, transform 600ms var(--ease-editorial) 200ms;
+    transition: opacity 650ms ease 220ms, transform 650ms var(--ease-editorial) 220ms;
 
     .is-hero-ready & {
       opacity: 1;
@@ -131,11 +153,11 @@
   &__scroll-cue {
     position: absolute;
     left: var(--gutter);
-    bottom: 1.65rem;
+    bottom: 1.55rem;
     z-index: 2;
     display: inline-flex;
     align-items: center;
-    gap: 0.65rem;
+    gap: 0.75rem;
     font-size: 0.625rem;
     letter-spacing: 0.24em;
     text-transform: uppercase;
@@ -147,30 +169,38 @@
     }
   }
 
-  &__scroll-line {
-    width: 34px;
-    height: 1px;
-    background-color: var(--color-gold);
-    transform-origin: left center;
-    animation: scrollCuePulse 2.4s var(--ease-editorial) infinite;
+  &__scroll-stem {
+    position: relative;
+    display: block;
+    width: 1px;
+    height: 36px;
+    background-color: rgba(198, 164, 109, 0.35);
+    overflow: hidden;
   }
 
-  &__concept-tag {
+  &__scroll-drop {
+    position: absolute;
+    left: 0;
+    top: -100%;
+    width: 100%;
+    height: 55%;
+    background-color: var(--color-gold-soft);
+    animation: heroScrollDrop 2.1s var(--ease-editorial) infinite;
+  }
+
+  &__concept-note {
     position: absolute;
     left: 50%;
     transform: translateX(-50%);
-    bottom: 1.55rem;
+    bottom: 1.5rem;
     z-index: 2;
+    margin: 0;
     max-width: calc(100% - 2 * var(--gutter));
     white-space: nowrap;
-    padding: 0.35rem 0.9rem;
-    border: 1px solid var(--line-gold);
-    background: rgba(11, 10, 9, 0.72);
-    backdrop-filter: blur(8px);
-    color: var(--color-gold-soft);
     font-size: 0.625rem;
-    letter-spacing: 0.16em;
+    letter-spacing: 0.18em;
     text-transform: uppercase;
+    color: rgba(244, 239, 230, 0.56);
     text-align: center;
 
     @media (max-width: 1023px) {
@@ -178,9 +208,56 @@
       left: auto;
       transform: none;
       bottom: auto;
-      display: inline-block;
       white-space: normal;
       margin-top: 2rem;
+    }
+  }
+}
+
+@keyframes heroScrollDrop {
+  0% {
+    top: -60%;
+  }
+  100% {
+    top: 110%;
+  }
+}
+
+// Founder Diptych with Client Emblem
+.founder-diptych {
+  position: relative;
+  padding-bottom: 2.5rem;
+
+  &__primary {
+    width: 88%;
+
+    @media (max-width: 640px) {
+      width: 100%;
+    }
+  }
+
+  &__emblem {
+    position: absolute;
+    right: 0;
+    bottom: 0;
+    width: clamp(120px, 28%, 175px);
+    aspect-ratio: 832 / 1024;
+    border: 1px solid var(--line-gold-strong);
+    background-color: var(--color-obsidian);
+    box-shadow: var(--shadow-editorial);
+    overflow: hidden;
+
+    @media (max-width: 640px) {
+      position: relative;
+      margin-top: -3.5rem;
+      margin-left: auto;
+      width: 128px;
+    }
+
+    img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
     }
   }
 }

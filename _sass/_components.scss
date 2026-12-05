@@ -2,26 +2,43 @@
 // REUSABLE EDITORIAL COMPONENTS
 // ==============================================================================
 
-// Buttons
+// Luxury Editorial Buttons with Curtain Wipe Micro-Interaction
 .btn {
+  position: relative;
+  overflow: hidden;
+  z-index: 1;
   display: inline-flex;
   align-items: center;
   justify-content: center;
   gap: 0.55rem;
-  min-height: 46px;
-  padding: 0.78rem 1.65rem;
+  min-height: 48px;
+  padding: 0.82rem 1.8rem;
   border: 1px solid transparent;
   font-family: var(--font-sans);
-  font-size: 0.72rem;
+  font-size: 0.7rem;
   font-weight: 500;
-  letter-spacing: 0.18em;
+  letter-spacing: 0.2em;
   text-transform: uppercase;
   text-decoration: none;
   cursor: pointer;
-  transition: background-color 300ms var(--ease-editorial),
-              color 300ms var(--ease-editorial),
-              border-color 300ms var(--ease-editorial),
-              transform 300ms var(--ease-editorial);
+  transition: color 360ms var(--ease-editorial),
+              border-color 360ms var(--ease-editorial),
+              transform 360ms var(--ease-editorial);
+
+  &::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    transform: scaleX(0);
+    transform-origin: right center;
+    transition: transform 420ms var(--ease-editorial);
+  }
+
+  &:hover::before {
+    transform: scaleX(1);
+    transform-origin: left center;
+  }
 
   &--full {
     width: 100%;
@@ -30,10 +47,13 @@
   &--gold-outline {
     border-color: var(--line-gold-strong);
     color: var(--color-ivory);
-    background: rgba(17, 16, 15, 0.32);
+    background: rgba(11, 10, 9, 0.35);
+
+    &::before {
+      background-color: var(--color-gold);
+    }
 
     &:hover {
-      background-color: var(--color-gold);
       color: var(--color-obsidian);
       border-color: var(--color-gold);
     }
@@ -45,20 +65,26 @@
     border-color: var(--color-gold);
     font-weight: 600;
 
-    &:hover {
+    &::before {
       background-color: var(--color-gold-soft);
+    }
+
+    &:hover {
       border-color: var(--color-gold-soft);
     }
   }
 
   &--outline-light {
-    border-color: rgba(245, 240, 232, 0.38);
+    border-color: rgba(244, 239, 230, 0.38);
     color: var(--color-ivory);
     background: transparent;
 
+    &::before {
+      background-color: rgba(244, 239, 230, 0.12);
+    }
+
     &:hover {
       border-color: var(--color-ivory);
-      background-color: rgba(245, 240, 232, 0.08);
     }
   }
 
@@ -67,20 +93,26 @@
     color: var(--color-ivory);
     border-color: var(--color-obsidian);
 
+    &::before {
+      background-color: var(--color-gold-deep);
+    }
+
     &:hover {
-      background-color: var(--color-basalt);
-      border-color: var(--color-gold);
-      color: var(--color-gold-soft);
+      border-color: var(--color-gold-deep);
+      color: var(--color-ivory);
     }
   }
 
   &--ghost-dark {
     background-color: transparent;
     color: var(--color-obsidian);
-    border-color: rgba(17, 16, 15, 0.35);
+    border-color: rgba(11, 10, 9, 0.35);
+
+    &::before {
+      background-color: var(--color-obsidian);
+    }
 
     &:hover {
-      background-color: var(--color-obsidian);
       color: var(--color-ivory);
       border-color: var(--color-obsidian);
     }
@@ -88,17 +120,21 @@
 
   &--nav-cta {
     min-height: 38px;
-    padding: 0.5rem 1.2rem;
+    padding: 0.48rem 1.25rem;
     border-color: var(--line-gold-strong);
-    font-size: 0.7rem;
+    font-size: 0.6875rem;
 
     .site-header--dark & {
       color: var(--color-ivory);
 
+      &::before {
+        background-color: var(--color-gold);
+      }
+
       &:hover,
       &.is-active {
-        background-color: var(--color-gold);
         color: var(--color-obsidian);
+        border-color: var(--color-gold);
       }
     }
 
@@ -106,9 +142,12 @@
       border-color: var(--color-obsidian);
       color: var(--color-obsidian);
 
+      &::before {
+        background-color: var(--color-obsidian);
+      }
+
       &:hover,
       &.is-active {
-        background-color: var(--color-obsidian);
         color: var(--color-ivory);
       }
     }
