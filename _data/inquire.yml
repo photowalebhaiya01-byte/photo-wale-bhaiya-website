@@ -1,0 +1,56 @@
+eyebrow: "09 · Booking Concierge"
+heading: "Reserve Your Wedding Dates"
+lead: >-
+  Share your celebration dates, venue, or questions below. Vishal reviews every
+  inquiry personally—responding over WhatsApp or a calm planning call so your
+  story receives undivided attention.
+response_note: "Direct Founder Desk · Varanasi, Uttar Pradesh · Personal WhatsApp & Call Support"
+
+services_options:
+  - "Wedding Photography"
+  - "Wedding Photography & Cinematic Film"
+  - "Cinematic Wedding Film Only"
+  - "Milestone / Family Event Coverage"
+  - "Curated Portrait Session"
+  - "Pre-Wedding / Destination Inquiry (Confirm Availability)"
+
+quick_whatsapp_prompts:
+  - label: "Check Wedding Dates"
+    message: "Namaste Vishal ji, we are exploring wedding photography & films in [City / Venue] around [Preferred Dates] and would love to check your availability. Name: "
+  - label: "Request Collection Guide"
+    message: "Namaste Vishal ji, could you share your wedding photography & cinema collection details for our celebration in [City / Venue]? Dates: "
+  - label: "Discuss Pre-Wedding / Portrait Shoot"
+    message: "Namaste Vishal ji, we would love to inquire about availability for a curated portrait / pre-wedding session in Varanasi. Preferred month: "
+
+faqs_wedding:
+  - q: "How far in advance should we inquire for Varanasi wedding dates?"
+    a: >-
+      Varanasi's peak wedding season runs from October through March, with high
+      auspicious concentration between November and February (plus major city
+      congestion around November's Dev Deepawali). Reaching out as soon as your
+      venue or dates are shortlisted allows calm planning around rituals and
+      morning light.
+  - q: "Do you handle multi-day weddings as well as intimate ceremonies?"
+    a: >-
+      Yes. From intimate ghat ceremonies and single-day family celebrations to
+      multi-day rituals covering Haldi, Mehendi, Baraat, Pheras, and Vidaai,
+      coverage is structured around your exact celebration flow. Specific crew
+      allocation and delivery timelines are confirmed clearly during consultation.
+  - q: "Do you travel outside Varanasi for weddings?"
+    a: >-
+      PHOTO WALE BHAIYA is rooted in Varanasi and serves celebrations across
+      Prayagraj, Lucknow, and surrounding Uttar Pradesh districts. Select
+      destination commissions across India can be discussed directly with Vishal
+      based on dates and itinerary.
+  - q: "How are collections, pricing, and deliverables shared?"
+    a: >-
+      Rather than quoting generic per-day figures without context, Vishal shares
+      tailored collection details once he understands your ceremony days, event
+      locations, and whether you require photography, cinema, or heirloom
+      albums. Every confirmed booking receives clear scope and timelines in writing.
+  - q: "How do we confirm availability and book?"
+    a: >-
+      Simply share your couple names, tentative dates, and city/venue via the
+      inquiry concierge or directly on WhatsApp (+91 62020 31810). Vishal will
+      verify availability, schedule a brief call if helpful, and walk you through
+      next steps.

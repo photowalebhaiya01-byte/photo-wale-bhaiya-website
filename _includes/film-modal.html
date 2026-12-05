@@ -1,0 +1,25 @@
+<div class="film-modal" id="pwb-film-modal" role="dialog" aria-modal="true" aria-label="Cinema screening theater" hidden data-film-modal>
+  <div class="film-modal__backdrop" data-film-close></div>
+  <div class="film-modal__dialog">
+    <div class="film-modal__top">
+      <div>
+        <span class="eyebrow eyebrow--gold" data-film-location>Varanasi Cinema</span>
+        <h3 class="film-modal__title" data-film-title>Screening Room</h3>
+      </div>
+      <button type="button" class="film-modal__close" aria-label="Close cinema screening" data-film-close>
+        Close <span aria-hidden="true">&times;</span>
+      </button>
+    </div>
+
+    <div class="film-modal__screen" data-film-screen>
+      <!-- Injected dynamically only on deliberate click -->
+    </div>
+
+    <div class="film-modal__meta">
+      <p class="film-modal__summary" data-film-summary></p>
+      <a class="btn btn--gold-outline" href="{{ '/inquire/?service=Cinematic+Wedding+Film' | relative_url }}">
+        Inquire About Films
+      </a>
+    </div>
+  </div>
+</div>

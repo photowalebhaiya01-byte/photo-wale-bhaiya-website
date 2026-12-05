@@ -1,0 +1,70 @@
+section_chapter: "04 · Curated Offerings"
+section_heading: "Crafted for Celebrations That Matter"
+section_lead: >-
+  Focused exclusively on human storytelling across photography and cinema. Every
+  commission is tailored through direct conversation with Vishal around your
+  rituals, schedule, and locations.
+
+confirmed:
+  - index: "01"
+    title: "Wedding Photography"
+    subtitle: "Multi-Day Editorial & Candid Storytelling"
+    summary: >-
+      Start-to-finish coverage of Haldi, Mehendi, Baraat, sacred Pheras, and
+      Vidaai—balancing unposed documentary moments with calm, timeless portraits.
+    deliverable_note: "Curated digital gallery free of watermarks · Archival album options"
+    link_label: "Explore Wedding Approach"
+    link_url: "/wedding-photography/"
+
+  - index: "02"
+    title: "Cinematic Wedding Films"
+    subtitle: "Narrative Short Films & Ambient Sound"
+    summary: >-
+      Unhurried visual films shaped around natural vows, ambient chanting, and
+      authentic family voices rather than repetitive social templates.
+    deliverable_note: "Click-to-play cinema cuts · Story-driven pacing"
+    link_label: "Enter Screening Room"
+    link_url: "/wedding-films/"
+
+  - index: "03"
+    title: "Milestone & Event Coverage"
+    subtitle: "Engagements, Family Gatherings & Cultural Events"
+    summary: >-
+      Thoughtful photography and film documentation for roka ceremonies,
+      anniversaries, intimate receptions, and private cultural gatherings.
+    deliverable_note: "Varanasi & Uttar Pradesh · Custom coverage hours"
+    link_label: "Inquire for Events"
+    link_url: "/inquire/?service=Event+Coverage"
+
+  - index: "04"
+    title: "Curated Portrait Sessions"
+    subtitle: "Editorial Portraits & Varanasi Visuals"
+    summary: >-
+      Directed individual and couple portrait sessions rooted in Kashi's natural
+      light, sandstone architecture, and quiet riverfront atmosphere.
+    deliverable_note: "Natural-light direction · Clean editorial color grading"
+    link_label: "Request Session Availability"
+    link_url: "/inquire/?service=Curated+Portrait+Session"
+
+consultation_based:
+  heading: "Upon Consultation & Confirmation"
+  note: >-
+    Pre-wedding ghat sessions and outstation destination commissions are arranged
+    selectively based on seasonal dates, travel logistics, and confirmed crew
+    availability directly with Vishal.
+  items:
+    - title: "Pre-Wedding Ghat & Heritage Sessions"
+      status: "Confirm Availability with Vishal"
+      description: >-
+        Dawn boat rides, heritage alley walks, and quiet editorial portraits across
+        Varanasi—available upon direct schedule confirmation.
+      link_label: "View Pre-Wedding Notes"
+      link_url: "/pre-wedding/"
+    - title: "Destination Wedding Commissions"
+      status: "By Consultation"
+      description: >-
+        Travel commissions across Uttar Pradesh (Prayagraj, Lucknow) and
+        heritage properties across India for families seeking Kashi-rooted
+        storytelling.
+      link_label: "Discuss Destination Dates"
+      link_url: "/inquire/?service=Destination+Wedding+Commission"

@@ -1,0 +1,39 @@
+header:
+  - label: "Stories"
+    url: "/stories/"
+  - label: "Weddings"
+    url: "/wedding-photography/"
+  - label: "Films"
+    url: "/wedding-films/"
+  - label: "About"
+    url: "/about/"
+
+header_cta:
+  label: "Inquire"
+  url: "/inquire/"
+
+footer:
+  studio:
+    heading: "The Atelier"
+    links:
+      - label: "Home"
+        url: "/"
+      - label: "Curated Stories"
+        url: "/stories/"
+      - label: "Wedding Photography"
+        url: "/wedding-photography/"
+      - label: "Wedding Films"
+        url: "/wedding-films/"
+      - label: "Pre-Wedding Sessions"
+        url: "/pre-wedding/"
+      - label: "About Vishal"
+        url: "/about/"
+      - label: "Inquire for Dates"
+        url: "/inquire/"
+  services:
+    heading: "Service Areas"
+    items:
+      - "Varanasi · Assi & Dashashwamedh"
+      - "Cantonment · Sigra · Lanka · Sarnath"
+      - "Prayagraj · Lucknow · Uttar Pradesh"
+      - "Pan-India Destination Commissions"

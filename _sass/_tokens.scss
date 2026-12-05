@@ -1,0 +1,55 @@
+// ==============================================================================
+// DESIGN TOKENS — Kashi Dusk & Ivory Parchment (Luxury Edition)
+// ==============================================================================
+
+:root {
+  // Core Surfaces
+  --color-obsidian: #11100F;
+  --color-basalt: #1C1A18;
+  --color-ivory: #F5F0E8;
+  --color-sandstone: #E8DFD1;
+  --color-white: #FCF9F4;
+
+  // Brand Accents & Accessible Inks
+  --color-gold: #C6A46D;
+  --color-gold-soft: #DFC69B;
+  --color-gold-deep: #785B2E; // >= 5.4:1 on Ivory & Sandstone
+  --color-sindoor: #7A2E2A;
+  --color-taupe-light: #ABA094; // >= 6.2:1 on Obsidian / Basalt
+  --color-taupe-dark: #5C5248;  // >= 5.5:1 on Ivory / Sandstone
+
+  // Hairlines & Borders
+  --line-gold: rgba(198, 164, 109, 0.34);
+  --line-gold-strong: rgba(198, 164, 109, 0.65);
+  --line-dark: rgba(17, 16, 15, 0.14);
+  --line-light: rgba(245, 240, 232, 0.14);
+
+  // Elevation & Shadows
+  --shadow-editorial: 0 24px 60px rgba(10, 9, 8, 0.28);
+  --shadow-float: 0 18px 46px rgba(10, 9, 8, 0.42);
+
+  // Typography
+  --font-serif: "Cormorant Garamond", Georgia, "Palatino Linotype", "Book Antiqua", serif;
+  --font-sans: "Plus Jakarta Sans", "Inter", "Segoe UI", system-ui, -apple-system, sans-serif;
+  --font-deva: "Noto Serif Devanagari", serif;
+
+  // Layout & Fluid Spacing
+  --container-max: 1320px;
+  --container-narrow: 780px;
+  --gutter: clamp(1.25rem, 3.2vw, 2.75rem);
+  --section-pad: clamp(4.5rem, 8.5vw, 8rem);
+  --header-height: 78px;
+
+  @media (max-width: 640px) {
+    --header-height: 68px;
+  }
+
+  // Motion Curves
+  --ease-editorial: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-curtain: cubic-bezier(0.76, 0, 0.24, 1);
+  --ease-snappy: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --dur-fast: 260ms;
+  --dur-medium: 480ms;
+  --dur-slow: 780ms;
+  --dur-curtain: 950ms;
+}

@@ -1,0 +1,125 @@
+{% assign concierge = site.data.inquire %}
+{% assign wa_base_encoded = site.brand.whatsapp_prefill | url_encode %}
+<section class="concierge-band band band--obsidian" id="inquire-concierge" aria-labelledby="concierge-heading">
+  <div class="container">
+    <div class="concierge-grid">
+      <div class="concierge-info reveal">
+        <p class="eyebrow eyebrow--gold">{{ concierge.eyebrow }}</p>
+        <h2 id="concierge-heading" class="concierge-info__title">{{ include.heading | default: concierge.heading }}</h2>
+        <p class="concierge-info__lead">{{ include.lead | default: concierge.lead }}</p>
+
+        <div class="concierge-channels">
+          <div class="concierge-channel">
+            <span class="meta-label meta-label--gold">WhatsApp &amp; Direct Telephone</span>
+            <a class="concierge-channel__primary" href="tel:{{ site.brand.phone_tel }}" data-track="click_phone_call">
+              {{ site.brand.phone_display }}
+            </a>
+            <p class="concierge-channel__note">{{ concierge.response_note }}</p>
+          </div>
+
+          <div class="concierge-channel">
+            <span class="meta-label meta-label--gold">One-Tap WhatsApp Inquiries</span>
+            <div class="concierge-quick-links">
+              {% for prompt in concierge.quick_whatsapp_prompts %}
+              {% assign prompt_msg = prompt.message | url_encode %}
+              <a class="concierge-quick-link" href="https://wa.me/{{ site.brand.whatsapp_number }}?text={{ prompt_msg }}" target="_blank" rel="noopener noreferrer" data-track="click_whatsapp">
+                <span>{{ prompt.label }}</span>
+                <span aria-hidden="true">&rarr;</span>
+              </a>
+              {% endfor %}
+            </div>
+          </div>
+
+          <div class="concierge-channel concierge-channel--split">
+            <div>
+              <span class="meta-label meta-label--gold">Wedding Portfolio</span>
+              <a href="{{ site.brand.social.instagram_studio_url }}" target="_blank" rel="noopener noreferrer">{{ site.brand.social.instagram_studio_handle }}</a>
+            </div>
+            <div>
+              <span class="meta-label meta-label--gold">Kashi Culture (35K+)</span>
+              <a href="{{ site.brand.social.instagram_culture_url }}" target="_blank" rel="noopener noreferrer">{{ site.brand.social.instagram_culture_handle }}</a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="concierge-card reveal">
+        <div class="concierge-card__header">
+          <p class="eyebrow eyebrow--dark">Date Availability &amp; Consultation</p>
+          <h3 class="concierge-card__title">Tell Us About Your Celebration</h3>
+          <p class="concierge-card__sub">Complete these five details to prepare a pre-filled WhatsApp inquiry directly for Vishal Kumar.</p>
+        </div>
+
+        <form class="concierge-form" data-concierge-form data-whatsapp="{{ site.brand.whatsapp_number }}" data-endpoint="{{ site.integrations.formspree_endpoint }}" novalidate>
+          <div class="concierge-form__alert" data-form-status role="status" aria-live="polite" hidden></div>
+
+          <div class="concierge-form__row">
+            <div class="field">
+              <label for="inq-names-{{ include.uid | default: 'main' }}">Couple or Host Name(s) <span class="req" aria-hidden="true">*</span></label>
+              <input id="inq-names-{{ include.uid | default: 'main' }}" name="names" type="text" autocomplete="name" placeholder="e.g. Ananya &amp; Rohan" required>
+            </div>
+
+            <div class="field">
+              <label for="inq-dates-{{ include.uid | default: 'main' }}">Preferred Dates / Month <span class="req" aria-hidden="true">*</span></label>
+              <input id="inq-dates-{{ include.uid | default: 'main' }}" name="dates" type="text" placeholder="e.g. 24–26 Nov 2027" required>
+            </div>
+          </div>
+
+          <div class="concierge-form__row">
+            <div class="field">
+              <label for="inq-venue-{{ include.uid | default: 'main' }}">City &amp; Venue (if decided) <span class="req" aria-hidden="true">*</span></label>
+              <input id="inq-venue-{{ include.uid | default: 'main' }}" name="venue" type="text" placeholder="e.g. Varanasi · Taj Ganges / Assi Ghat" required>
+            </div>
+
+            <div class="field">
+              <label for="inq-phone-{{ include.uid | default: 'main' }}">WhatsApp / Phone Number <span class="req" aria-hidden="true">*</span></label>
+              <input id="inq-phone-{{ include.uid | default: 'main' }}" name="phone" type="tel" autocomplete="tel" placeholder="+91 98XXX XXXXX" required>
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="inq-service-{{ include.uid | default: 'main' }}">Celebration Focus</label>
+            <select id="inq-service-{{ include.uid | default: 'main' }}" name="service">
+              {% for opt in concierge.services_options %}
+              <option value="{{ opt }}">{{ opt }}</option>
+              {% endfor %}
+            </select>
+          </div>
+
+          <div class="field">
+            <label for="inq-notes-{{ include.uid | default: 'main' }}">Rituals, Vision or Notes <span class="optional">(Optional)</span></label>
+            <textarea id="inq-notes-{{ include.uid | default: 'main' }}" name="notes" rows="3" placeholder="Share ceremony count, morning ghat ideas, or preferred callback time..."></textarea>
+          </div>
+
+          <div class="concierge-form__actions">
+            <button type="submit" class="btn btn--obsidian btn--full">
+              {% if site.integrations.formspree_endpoint != "" %}
+                Submit Inquiry &amp; Prepare WhatsApp
+              {% else %}
+                Check Date via WhatsApp Concierge
+              {% endif %}
+            </button>
+            <p class="concierge-form__footnote">
+              {% if site.integrations.formspree_endpoint != "" %}
+                Submits directly to studio inbox and opens a pre-formatted WhatsApp thread to {{ site.brand.phone_display }}.
+              {% else %}
+                Static-site direct mode: formats your celebration brief cleanly and opens WhatsApp with {{ site.brand.phone_display }}. No details are shared publicly.
+              {% endif %}
+            </p>
+          </div>
+
+          <div class="concierge-form__result" data-form-result hidden>
+            <p class="concierge-form__result-title">Inquiry Ready for Vishal Kumar</p>
+            <p class="concierge-form__result-copy" data-result-summary></p>
+            <div class="concierge-form__result-links">
+              <a class="btn btn--obsidian" href="#" target="_blank" rel="noopener noreferrer" data-result-wa-link data-track="click_whatsapp">
+                Open Pre-Filled WhatsApp Thread &rarr;
+              </a>
+              <button type="button" class="btn btn--ghost-dark" data-result-copy>Copy Message Text</button>
+            </div>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>

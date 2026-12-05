@@ -1,0 +1,112 @@
+---
+layout: page
+title: "Cinematic Wedding Films"
+description: "Atmospheric wedding cinematography in Varanasi by PHOTO WALE BHAIYA. Natural soundscapes, unhurried editing rhythm, and narrative storytelling."
+eyebrow: "05 · Cinema Screening Room"
+hero_title: "Unhurried Cinema Shaped Around Real Voices"
+lead: >-
+  No forced templates, no harsh audio drops, and zero invasive lighting rigs.
+  Our films weave natural ceremony chants, family blessings, and Varanasi's ambient
+  soundscape into timeless keepsakes.
+header_theme: "dark"
+permalink: /wedding-films/
+---
+<section class="band band--basalt" aria-labelledby="screening-list-heading">
+  <div class="container">
+    <div class="section-header reveal">
+      <div class="section-header__main">
+        <p class="eyebrow eyebrow--gold">Click-to-Play Theater</p>
+        <h2 id="screening-list-heading">Curated Screening Slots</h2>
+        <p class="section-header__lead">
+          Films open inside an uninterrupted obsidian theater only when you click play—preserving
+          mobile bandwidth and calm viewing focus.
+        </p>
+      </div>
+    </div>
+
+    <div class="grid-2">
+      {% for film in site.data.films.items %}
+      {% unless film.id == "film-slot-03" %}
+      <article class="film-card reveal">
+        {% if film.poster_image and film.poster_image != "" %}
+        <button
+          type="button"
+          class="film-poster-btn"
+          data-film-trigger
+          data-cursor="play"
+          data-film-title="{{ film.title | escape }}"
+          data-film-location="{{ film.location | escape }}"
+          data-film-summary="{{ film.summary | escape }}"
+          data-video-type="{{ film.video_type }}"
+          data-video-id="{{ film.video_id }}"
+          data-mp4-url="{{ film.mp4_url }}"
+          aria-label="Open screening room for {{ film.title | escape }}">
+          <picture>
+            <source type="image/avif" srcset="{{ '/assets/images/brand/' | append: film.poster_image | append: '.avif' | relative_url }}">
+            <source type="image/webp" srcset="{{ '/assets/images/brand/' | append: film.poster_image | append: '.webp' | relative_url }}">
+            <img src="{{ '/assets/images/brand/' | append: film.poster_image | append: '.jpg' | relative_url }}" alt="{{ film.title | escape }}" width="1376" height="768" loading="lazy" decoding="async">
+          </picture>
+          <span class="film-poster-btn__overlay">
+            <span class="film-poster-btn__play" aria-hidden="true">&#9654;</span>
+            <span class="film-poster-btn__label">Open Screening</span>
+          </span>
+        </button>
+        {% else %}
+        <button
+          type="button"
+          class="film-poster-btn film-poster-btn--plate"
+          data-film-trigger
+          data-cursor="play"
+          data-film-title="{{ film.title | escape }}"
+          data-film-location="{{ film.location | escape }}"
+          data-film-summary="{{ film.summary | escape }}"
+          data-video-type="{{ film.video_type }}"
+          data-video-id="{{ film.video_id }}"
+          data-mp4-url="{{ film.mp4_url }}"
+          aria-label="Preview cinema slot: {{ film.title | escape }}">
+          {% include placeholder-plate.html ratio="16-9" tone="dark" slot_code=film.slot_code title=film.title prompt=film.slot_prompt %}
+        </button>
+        {% endif %}
+
+        <div class="film-card__meta">
+          <p class="eyebrow eyebrow--gold eyebrow--tight">{{ film.location }} · {{ film.duration }}</p>
+          <h3 class="film-card__title">{{ film.title }}</h3>
+          <p class="film-card__summary">{{ film.summary }}</p>
+          <p class="film-card__audio">{{ film.audio_note }}</p>
+        </div>
+      </article>
+      {% endunless %}
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<section class="band band--obsidian" aria-labelledby="reel-architecture-heading">
+  <div class="container">
+    <div class="split-asymmetric">
+      <div class="reveal reel-frame-wrap">
+        {% assign reel = site.data.films.items | where: "id", "film-slot-03" | first %}
+        {% include placeholder-plate.html ratio="9-16" tone="dark" slot_code=reel.slot_code title=reel.title prompt=reel.slot_prompt spec="Zero text stickers · Clean portrait export" %}
+      </div>
+      <div class="reveal">
+        <p class="eyebrow eyebrow--gold">Mobile Highlight Cuts</p>
+        <h2 id="reel-architecture-heading">Vertical Highlights Without Viral Clutter</h2>
+        <hr class="hairline-rule">
+        <p class="copy-muted-dark">
+          Short vertical films crafted for families and couples—graded for cohesive natural color
+          without loud text banners, clickbait hook captions, or watermark clutter across faces.
+        </p>
+        <p class="copy-muted-dark">
+          To view recent wedding reels or discuss multi-camera cinema coverage for your celebration,
+          connect directly with Vishal on WhatsApp.
+        </p>
+        <div class="cta-row">
+          <a class="btn btn--gold-solid" href="{{ '/inquire/?service=Cinematic+Wedding+Film' | relative_url }}">Inquire About Wedding Films</a>
+          <a class="btn btn--outline-light" href="{{ site.brand.social.instagram_studio_url }}" target="_blank" rel="noopener noreferrer">
+            Follow {{ site.brand.social.instagram_studio_handle }}
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

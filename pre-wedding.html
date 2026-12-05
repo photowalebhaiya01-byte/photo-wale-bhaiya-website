@@ -1,0 +1,69 @@
+---
+layout: page
+title: "Pre-Wedding & Ghat Portrait Sessions"
+description: "Varanasi dawn boat and heritage alley portrait sessions by PHOTO WALE BHAIYA—available upon direct schedule confirmation with Vishal Kumar."
+eyebrow: "By Consultation & Confirmation"
+hero_title: "Dawn Along the Ghats & Heritage Alleys"
+lead: >-
+  Thoughtful couple and portrait sessions framed in Varanasi's soft morning river
+  light, carved sandstone courtyards, and quiet old-city passages.
+header_theme: "dark"
+permalink: /pre-wedding/
+---
+<section class="band band--ivory" aria-labelledby="prewed-status-heading">
+  <div class="container">
+    {% unless site.features.pre_wedding_confirmed %}
+    <div class="heritage-card prewed-notice reveal">
+      <span class="eyebrow eyebrow--muted">Availability Notice · Confirm with Vishal</span>
+      <h2 id="prewed-status-heading">
+        Pre-Wedding &amp; Destination Sessions Arranged Upon Consultation
+      </h2>
+      <p>
+        Dedicated Pre-Wedding and Destination commissions are scheduled selectively
+        around Vishal's wedding calendar, Varanasi dawn boat permits, and seasonal
+        weather windows. Reach out directly via WhatsApp to confirm session scope,
+        locations, and open dates.
+      </p>
+      <a class="btn btn--obsidian" href="{{ '/inquire/?service=Pre-Wedding' | relative_url }}">Confirm Session Availability</a>
+    </div>
+    {% endunless %}
+
+    <div class="split-asymmetric">
+      <div class="reveal">
+        {% include picture.html
+          slug="varanasi-ghats-dawn"
+          alt="Misty dawn view of Varanasi ghats and wooden riverboat on calm Ganga water"
+          width=1376
+          height=768
+          ratio_class="ratio-3-2"
+          badge="Varanasi Dawn Atmosphere"
+          lightbox=true
+          lightbox_group="prewed-gallery"
+          caption="Early-morning riverfront atmosphere across Varanasi's ghats." %}
+      </div>
+
+      <div class="reveal">
+        <p class="eyebrow eyebrow--muted">Locations &amp; Timing</p>
+        <h2>Quiet Beauty Without Forced Posing</h2>
+        <hr class="hairline-rule">
+        <p>
+          Rather than heavily staged props or crowded midday frames, sessions in
+          Varanasi thrive at first light—when morning mist lingers over sandstone steps
+          and wooden boats glide quietly away from the ghats.
+        </p>
+        <ul class="founder-checklist">
+          <li>Early-morning boat logistics planned to catch soft golden light</li>
+          <li>Thoughtful guidance for couples unfamiliar with camera direction</li>
+          <li>Recommended October–March weather windows (avoiding peak festival bottlenecks)</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="grid-2 prewed-grid-spacer">
+      {% include placeholder-plate.html ratio="4-5" tone="light" slot_code="PORTRAIT 01 · 4:5" title="Dawn Boat Portrait Study" prompt="Awaiting confirmed unwatermarked couple portrait from Vishal" %}
+      {% include placeholder-plate.html ratio="4-5" tone="light" slot_code="PORTRAIT 02 · 4:5" title="Sandstone Heritage Courtyard" prompt="Awaiting confirmed unwatermarked couple portrait from Vishal" %}
+    </div>
+  </div>
+</section>
+
+{% include inquiry-concierge.html uid="prewed" heading="Check Pre-Wedding or Portrait Dates" %}

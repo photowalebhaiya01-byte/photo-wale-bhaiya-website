@@ -1,0 +1,110 @@
+---
+layout: default
+header_theme: dark
+---
+<article class="story-essay">
+  <header class="story-hero band band--obsidian">
+    <div class="container">
+      <div class="story-hero__meta">
+        <a class="story-hero__back" href="{{ '/stories/' | relative_url }}">&larr; Back to All Stories</a>
+        {% if page.status == "concept_placeholder" %}
+        <span class="status-pill status-pill--concept">Editorial Blueprint · Awaiting Vishal's Collection</span>
+        {% endif %}
+      </div>
+
+      <div class="story-hero__grid">
+        <div class="story-hero__copy">
+          <p class="eyebrow eyebrow--gold">{{ page.category_label | default: "Wedding Narrative" }} · {{ page.location_tag | default: "Varanasi, India" }}</p>
+          <h1 class="story-hero__title">{{ page.title }}</h1>
+          {% if page.subtitle %}
+          <p class="story-hero__subtitle">{{ page.subtitle }}</p>
+          {% endif %}
+
+          <dl class="story-facts">
+            <div>
+              <dt>Setting</dt>
+              <dd>{{ page.venue_label | default: "Varanasi Heritage & Ghats" }}</dd>
+            </div>
+            <div>
+              <dt>Focus</dt>
+              <dd>{{ page.coverage_scope | default: "Multi-Day Photography & Cinema" }}</dd>
+            </div>
+            <div>
+              <dt>Curated Rhythm</dt>
+              <dd>{{ page.frame_target | default: "40–60 Sequential Frames" }}</dd>
+            </div>
+          </dl>
+        </div>
+
+        <div class="story-hero__lead-media">
+          {% if page.cover_custom_src and page.cover_custom_src != "" %}
+            {% include picture.html custom_src=page.cover_custom_src alt=page.cover_alt width=1200 height=1500 ratio_class="ratio-4-5" lightbox=true lightbox_group="story-gallery" caption=page.cover_caption %}
+          {% elsif page.cover_slug and page.cover_slug != "" %}
+            {% include picture.html slug=page.cover_slug alt=page.cover_alt width=896 height=1200 ratio_class="ratio-4-5" badge=page.cover_badge caption=page.cover_caption lightbox=true lightbox_group="story-gallery" %}
+          {% else %}
+            {% include placeholder-plate.html ratio="4-5" tone="dark" slot_code="LEAD PORTRAIT · 4:5" title=page.title prompt=page.cover_prompt spec="Upload lead unwatermarked frame (1600×2000px)" %}
+          {% endif %}
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <section class="story-body band band--ivory">
+    <div class="container">
+      {% if content and content != "" %}
+      <div class="story-prolog container--narrow">
+        {{ content }}
+      </div>
+      {% endif %}
+
+      {% if page.chapters %}
+      <div class="story-chapters">
+        {% for chapter in page.chapters %}
+        <section class="story-chapter reveal" aria-labelledby="chapter-{{ forloop.index }}">
+          <div class="story-chapter__header">
+            <span class="eyebrow eyebrow--muted">Chapter 0{{ forloop.index }}</span>
+            <h2 id="chapter-{{ forloop.index }}" class="story-chapter__title">{{ chapter.title }}</h2>
+            {% if chapter.note %}
+            <p class="story-chapter__note">{{ chapter.note }}</p>
+            {% endif %}
+          </div>
+
+          <div class="story-sequence story-sequence--{{ chapter.layout | default: 'two-up' }}">
+            {% for frame in chapter.frames %}
+            <div class="story-sequence__item">
+              {% if frame.custom_src and frame.custom_src != "" %}
+                {% include picture.html custom_src=frame.custom_src alt=frame.alt width=frame.width height=frame.height ratio_class=frame.ratio_class caption=frame.caption lightbox=true lightbox_group="story-gallery" %}
+              {% elsif frame.slug and frame.slug != "" %}
+                {% include picture.html slug=frame.slug alt=frame.alt width=frame.width height=frame.height ratio_class=frame.ratio_class badge=frame.badge caption=frame.caption lightbox=true lightbox_group="story-gallery" %}
+              {% else %}
+                {% include placeholder-plate.html ratio=frame.ratio tone="light" slot_code=frame.slot_code title=frame.title prompt=frame.prompt spec=frame.spec %}
+              {% endif %}
+            </div>
+            {% endfor %}
+          </div>
+        </section>
+        {% endfor %}
+      </div>
+      {% endif %}
+    </div>
+  </section>
+
+  {% assign story_wa = "Namaste Vishal ji, we explored '" | append: page.title | append: "' on PHOTO WALE BHAIYA and would love to check availability for our wedding dates." %}
+  {% assign story_wa_encoded = story_wa | url_encode %}
+  <section class="story-cta band band--sandstone">
+    <div class="container container--narrow">
+      <p class="eyebrow eyebrow--muted">Continue the Conversation</p>
+      <h2>Planning a Celebration in Varanasi or Beyond?</h2>
+      <p>
+        Every wedding essay is tailored around your family's rituals, venue lighting, and schedule.
+        Speak directly with Vishal Kumar to discuss dates and photography or cinema coverage.
+      </p>
+      <div class="cta-row">
+        <a class="btn btn--obsidian" href="{{ '/inquire/' | relative_url }}">Check Your Wedding Dates</a>
+        <a class="btn btn--ghost-dark" href="https://wa.me/{{ site.brand.whatsapp_number }}?text={{ story_wa_encoded }}" target="_blank" rel="noopener noreferrer" data-track="click_whatsapp">
+          Message on WhatsApp
+        </a>
+      </div>
+    </div>
+  </section>
+</article>

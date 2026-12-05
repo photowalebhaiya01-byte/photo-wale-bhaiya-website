@@ -1,0 +1,20 @@
+---
+layout: default
+---
+<article class="editorial-page">
+  {% if page.show_page_header != false %}
+  <header class="page-hero band {% if page.header_theme == 'dark' %}band--obsidian{% else %}band--sandstone{% endif %}">
+    <div class="container container--narrow">
+      {% if page.eyebrow %}
+      <p class="eyebrow {% if page.header_theme == 'dark' %}eyebrow--gold{% else %}eyebrow--muted{% endif %}">{{ page.eyebrow }}</p>
+      {% endif %}
+      <h1 class="page-hero__title">{{ page.hero_title | default: page.title }}</h1>
+      {% if page.lead %}
+      <p class="page-hero__lead">{{ page.lead }}</p>
+      {% endif %}
+    </div>
+  </header>
+  {% endif %}
+
+  {{ content }}
+</article>

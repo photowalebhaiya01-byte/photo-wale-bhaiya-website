@@ -1,0 +1,61 @@
+<footer class="site-footer">
+  <div class="container">
+    <div class="site-footer__top">
+      <div class="site-footer__brand">
+        <a class="brand-lockup brand-lockup--footer" href="{{ '/' | relative_url }}">
+          {% include monogram-svg.html size=48 class="brand-lockup__seal" %}
+          <span class="brand-lockup__text">
+            <span class="brand-lockup__name">{{ site.brand.name }}</span>
+            <span class="brand-lockup__city">{{ site.brand.city }}, {{ site.brand.region }}, {{ site.brand.country }}</span>
+          </span>
+        </a>
+        <p class="site-footer__tagline">{{ site.tagline }}</p>
+        <p class="site-footer__note">
+          Boutique wedding photography, atmospheric cinema, and editorial storytelling led by {{ site.brand.founder }}.
+          Rooted in Varanasi and available for select celebrations across Uttar Pradesh and India.
+        </p>
+      </div>
+
+      <div class="site-footer__col">
+        <h2 class="site-footer__heading">{{ site.data.navigation.footer.studio.heading }}</h2>
+        <ul class="site-footer__list">
+          {% for link in site.data.navigation.footer.studio.links %}
+          <li><a href="{{ link.url | relative_url }}">{{ link.label }}</a></li>
+          {% endfor %}
+        </ul>
+      </div>
+
+      <div class="site-footer__col">
+        <h2 class="site-footer__heading">Direct Concierge</h2>
+        <ul class="site-footer__list site-footer__list--contact">
+          <li>
+            <span class="meta-label">WhatsApp &amp; Phone</span>
+            <a href="tel:{{ site.brand.phone_tel }}" data-track="click_phone_call">{{ site.brand.phone_display }}</a>
+          </li>
+          <li>
+            <span class="meta-label">Studio Instagram</span>
+            <a href="{{ site.brand.social.instagram_studio_url }}" target="_blank" rel="noopener noreferrer">{{ site.brand.social.instagram_studio_handle }}</a>
+          </li>
+          <li>
+            <span class="meta-label">Kashi Cultural Journal</span>
+            <a href="{{ site.brand.social.instagram_culture_url }}" target="_blank" rel="noopener noreferrer">{{ site.brand.social.instagram_culture_handle }} <span class="subtle-tag">(35K+ Community)</span></a>
+          </li>
+          <li>
+            <span class="meta-label">Base &amp; Coverage</span>
+            <span>{{ site.brand.city }}, {{ site.brand.region }}, {{ site.brand.country }}</span>
+          </li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="site-footer__areas">
+      <span class="eyebrow">Serving Celebrations Across:</span>
+      <p>{{ site.data.navigation.footer.services.items | join: "  ·  " }}</p>
+    </div>
+
+    <div class="site-footer__bottom">
+      <p>&copy; {{ "now" | date: "%Y" }} {{ site.brand.name }} · {{ site.brand.city }}. Founded by {{ site.brand.founder }}.</p>
+      <p class="site-footer__identity-note">Official Varanasi Atelier ({{ site.brand.social.instagram_studio_handle }})</p>
+    </div>
+  </div>
+</footer>

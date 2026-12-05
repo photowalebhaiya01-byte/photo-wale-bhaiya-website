@@ -1,0 +1,64 @@
+---
+layout: page
+title: "Curated Stories & Editorial Blueprints"
+description: "Explore PHOTO WALE BHAIYA's full wedding essay architecture and curated storytelling format across Varanasi and Uttar Pradesh."
+eyebrow: "Portfolio · Multi-Chapter Essays"
+hero_title: "Stories Told in Full Breath"
+lead: >-
+  Rather than isolated viral clips, every celebration is curated as a full-day
+  or multi-day photographic narrative—honoring quiet morning calm, sacred
+  rituals, and enduring family emotion.
+header_theme: "dark"
+permalink: /stories/
+---
+<section class="band band--ivory" aria-label="Curated Stories Archive">
+  <div class="container">
+    <div class="filter-bar" role="group" aria-label="Filter story types">
+      <button type="button" class="filter-bar__btn is-active" data-filter="all" aria-pressed="true">All Narratives</button>
+      <button type="button" class="filter-bar__btn" data-filter="weddings" aria-pressed="false">Wedding Essays</button>
+      <button type="button" class="filter-bar__btn" data-filter="portraits" aria-pressed="false">Intimate &amp; Portraits</button>
+    </div>
+
+    {% assign sorted_stories = site.stories | sort: "order" %}
+    <div class="grid-2">
+      {% for story in sorted_stories %}
+      <article class="story-card reveal" data-story-category="{{ story.category }}">
+        <a href="{{ story.url | relative_url }}" aria-label="Open {{ story.title | escape }}">
+          {% if story.cover_custom_src and story.cover_custom_src != "" %}
+            {% include picture.html custom_src=story.cover_custom_src alt=story.cover_alt width=1200 height=1500 ratio_class="ratio-4-5" %}
+          {% elsif story.cover_slug and story.cover_slug != "" %}
+            {% include picture.html slug=story.cover_slug alt=story.cover_alt width=896 height=1200 ratio_class="ratio-4-5" badge=story.cover_badge %}
+          {% else %}
+            {% include placeholder-plate.html ratio="4-5" tone="light" slot_code="COVER · 4:5" title=story.title prompt=story.cover_prompt %}
+          {% endif %}
+        </a>
+
+        <div class="story-card__meta">
+          <span class="eyebrow eyebrow--muted eyebrow--tight">{{ story.location_tag }}</span>
+          {% if story.status == "concept_placeholder" %}
+          <span class="status-pill status-pill--light">Editorial Blueprint</span>
+          {% endif %}
+        </div>
+
+        <h2 class="story-card__title story-card__title--archive">
+          <a href="{{ story.url | relative_url }}">{{ story.title }}</a>
+        </h2>
+        <p class="story-card__desc">{{ story.subtitle }}</p>
+        <a class="text-link" href="{{ story.url | relative_url }}">Read Essay Blueprint &rarr;</a>
+      </article>
+      {% endfor %}
+    </div>
+
+    <div class="heritage-card authenticity-callout reveal">
+      <span class="eyebrow eyebrow--muted">Authenticity &amp; Portfolio Standards</span>
+      <h3>Why Concept Blueprints Appear Before Client Galleries</h3>
+      <p>
+        PHOTO WALE BHAIYA refuses to display third-party stock couples or synthetic imagery disguised as past client work.
+        While Vishal Kumar finalizes unwatermarked 40–60 photo ceremony exports from his private client archives,
+        these blueprint essays preserve the genuine design structure and tone studies. Contact Vishal on WhatsApp
+        to preview private client collections directly during consultation.
+      </p>
+      <a class="btn btn--obsidian" href="{{ '/inquire/' | relative_url }}">Request Private Gallery Access</a>
+    </div>
+  </div>
+</section>

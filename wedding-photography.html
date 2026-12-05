@@ -1,0 +1,110 @@
+---
+layout: page
+title: "Wedding Photography in Varanasi"
+description: "Editorial and candid wedding photography in Varanasi by Vishal Kumar. Documenting Haldi, Baraat, Pheras, and Vidaai with honesty and calm."
+eyebrow: "Core Discipline · Varanasi & Uttar Pradesh"
+hero_title: "Wedding Photography Rooted in Emotion"
+lead: >-
+  From early-morning preparation along Varanasi's heritage ghats to late-night
+  Pheras and quiet Vidaai goodbyes, we document multi-day weddings with calm
+  restraint and faithful Indian skin tones.
+header_theme: "dark"
+permalink: /wedding-photography/
+---
+<section class="band band--ivory" aria-labelledby="ritual-approach-heading">
+  <div class="container">
+    <div class="split-asymmetric">
+      <div class="reveal">
+        {% include picture.html
+          slug="banarasi-silk-diya"
+          alt="Warm brass lamp and Banarasi crimson silk brocade with marigold flowers"
+          width=896
+          height=1200
+          ratio_class="ratio-4-5"
+          badge="Ritual Light Study"
+          lightbox=true
+          lightbox_group="wedding-page"
+          caption="Natural candlelight & crimson brocade fidelity — awaiting Vishal's unwatermarked ceremony frames." %}
+      </div>
+
+      <div class="reveal">
+        <p class="eyebrow eyebrow--muted">Ritual-by-Ritual Approach</p>
+        <h2 id="ritual-approach-heading">Every Ceremony Holds Its Own Tempo</h2>
+        <hr class="hairline-rule">
+        <p>
+          Indian weddings move across wildly shifting lighting and emotional
+          temperatures in a single day. Our craft adapts smoothly without turning
+          sacred family moments into staged studio sets.
+        </p>
+
+        <div class="heritage-cards heritage-cards--ritual">
+          <div class="heritage-card heritage-card--padded-sm">
+            <h3>Morning Calm, Haldi &amp; Mehendi</h3>
+            <p>Unobtrusive candid storytelling in daylight courtyards—preserving turmeric laughter, grandmother blessings, and textile textures.</p>
+          </div>
+          <div class="heritage-card heritage-card--padded-sm">
+            <h3>Baraat Energy &amp; Jaimala Poise</h3>
+            <p>Kinetic documentation of celebratory processions followed by clean, balanced framing as garlands are exchanged.</p>
+          </div>
+          <div class="heritage-card heritage-card--padded-sm">
+            <h3>Sacred Pheras, Sindoor &amp; Vidaai</h3>
+            <p>Quiet, respectful presence around the sacred fire using ambient warmth and respectful proximity—protecting deeply personal family tears.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band band--sandstone" aria-labelledby="ritual-slots-heading">
+  <div class="container">
+    <div class="section-header reveal">
+      <div class="section-header__main">
+        <p class="eyebrow eyebrow--muted">Ceremony Cadence</p>
+        <h2 id="ritual-slots-heading">Multi-Ritual Gallery Structure</h2>
+        <p class="section-header__lead">
+          Each delivered wedding essay follows a deliberate four-part visual flow,
+          preserving both intimate family details and architectural Varanasi surroundings.
+        </p>
+      </div>
+      <a class="text-link" href="{{ '/stories/' | relative_url }}">Browse Story Blueprints &rarr;</a>
+    </div>
+
+    <div class="grid-2">
+      {% include placeholder-plate.html ratio="4-5" tone="light" slot_code="RITUAL 01 · 4:5" title="Haldi & Morning Family Blessings" prompt="Daylight candid storytelling slot — awaiting Vishal's unwatermarked gallery export" %}
+      {% include placeholder-plate.html ratio="4-5" tone="light" slot_code="RITUAL 02 · 4:5" title="Pheras, Sindoor & Quiet Vidaai" prompt="Sacred evening firelight slot — awaiting Vishal's unwatermarked gallery export" %}
+    </div>
+  </div>
+</section>
+
+<section class="band band--ivory" aria-labelledby="wedding-faq-heading">
+  <div class="container container--narrow">
+    <div class="section-header reveal">
+      <div class="section-header__main">
+        <p class="eyebrow eyebrow--muted">Frequently Asked Questions</p>
+        <h2 id="wedding-faq-heading">Planning Your Varanasi Wedding Coverage</h2>
+      </div>
+    </div>
+
+    <div class="faq-list">
+      {% for faq in site.data.inquire.faqs_wedding %}
+      <div class="faq-item reveal">
+        <button
+          type="button"
+          class="faq-item__trigger"
+          aria-expanded="{% if forloop.first %}true{% else %}false{% endif %}"
+          aria-controls="faq-panel-{{ forloop.index }}"
+          data-faq-trigger>
+          <span>{{ faq.q }}</span>
+          <span class="faq-item__icon" aria-hidden="true">+</span>
+        </button>
+        <div class="faq-item__panel" id="faq-panel-{{ forloop.index }}"{% unless forloop.first %} hidden{% endunless %}>
+          <p>{{ faq.a }}</p>
+        </div>
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+{% include inquiry-concierge.html uid="wedding" heading="Inquire for Your Wedding Dates" %}

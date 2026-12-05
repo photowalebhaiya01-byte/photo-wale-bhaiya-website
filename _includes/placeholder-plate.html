@@ -1,0 +1,22 @@
+{% assign ratio = include.ratio | default: "4-5" %}
+{% assign tone = include.tone | default: "dark" %}
+<div class="archival-plate archival-plate--{{ ratio }} archival-plate--{{ tone }} {{ include.class }}" role="img" aria-label="{{ include.title | default: 'Awaiting unwatermarked photograph' | escape }}">
+  <div class="archival-plate__inner">
+    <div class="archival-plate__meta-top">
+      <span class="archival-plate__code">{{ include.slot_code | default: "SLOT · 4:5 PORTRAIT" }}</span>
+      <span class="archival-plate__status">Awaiting Original</span>
+    </div>
+
+    <div class="archival-plate__center">
+      {% include monogram-svg.html size=44 class="archival-plate__seal" %}
+      <p class="archival-plate__title">{{ include.title | default: "Curated Portfolio Frame" }}</p>
+      {% if include.prompt %}
+      <p class="archival-plate__prompt">{{ include.prompt }}</p>
+      {% endif %}
+    </div>
+
+    <div class="archival-plate__meta-bottom">
+      <span class="archival-plate__spec">{{ include.spec | default: "Zero watermarks · Natural light & skin fidelity" }}</span>
+    </div>
+  </div>
+</div>

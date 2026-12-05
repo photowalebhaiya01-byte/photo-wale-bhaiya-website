@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="{{ site.lang | default: 'en-IN' }}">
+<head>
+  {% include head.html %}
+</head>
+<body class="page-body {% if page.body_class %}{{ page.body_class }}{% endif %}">
+  {% include preloader.html %}
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  {% include header.html %}
+
+  <main id="main-content" tabindex="-1">
+    {{ content }}
+  </main>
+
+  {% include footer.html %}
+  {% include whatsapp-concierge.html %}
+  {% include mobile-dock.html %}
+
+  <button class="back-to-top" type="button" aria-label="Scroll back to top" data-back-to-top hidden>
+    <svg class="back-to-top__ring" width="44" height="44" viewBox="0 0 44 44" aria-hidden="true">
+      <circle cx="22" cy="22" r="19" fill="none" stroke="currentColor" stroke-opacity="0.2" stroke-width="1"/>
+      <circle class="back-to-top__progress" cx="22" cy="22" r="19" fill="none" stroke="currentColor" stroke-width="1.25" stroke-dasharray="119.38" stroke-dashoffset="119.38"/>
+    </svg>
+    <span class="back-to-top__arrow" aria-hidden="true">&uarr;</span>
+  </button>
+
+  <div class="editorial-cursor" aria-hidden="true" data-cursor-el>
+    <span class="editorial-cursor__dot"></span>
+    <span class="editorial-cursor__ring">
+      <span class="editorial-cursor__label" data-cursor-label></span>
+    </span>
+  </div>
+
+  {% include lightbox.html %}
+  {% include film-modal.html %}
+
+  <script src="{{ '/assets/js/main.js' | relative_url }}" defer></script>
+</body>
+</html>

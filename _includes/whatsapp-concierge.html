@@ -1,0 +1,76 @@
+{% assign wa_default = site.brand.whatsapp_prefill | url_encode %}
+<div class="wa-concierge" data-wa-widget data-whatsapp-number="{{ site.brand.whatsapp_number }}">
+  <div
+    class="wa-concierge__panel"
+    id="wa-concierge-panel"
+    role="dialog"
+    aria-modal="false"
+    aria-labelledby="wa-panel-title"
+    hidden
+    data-wa-panel>
+    <div class="wa-concierge__head">
+      <div class="wa-concierge__identity">
+        {% include monogram-svg.html size=34 class="wa-concierge__seal" %}
+        <div>
+          <p class="wa-concierge__eyebrow">Direct Studio Desk</p>
+          <h2 class="wa-concierge__title" id="wa-panel-title">WhatsApp Concierge</h2>
+        </div>
+      </div>
+      <button type="button" class="wa-concierge__close" aria-label="Close WhatsApp concierge" data-wa-close>
+        <span aria-hidden="true">&times;</span>
+      </button>
+    </div>
+
+    <div class="wa-concierge__body">
+      <p class="wa-concierge__greeting">
+        Namaste — speak directly with <strong>{{ site.brand.founder }}</strong> in {{ site.brand.city }}. Select your celebration focus below to open a tailored message.
+      </p>
+
+      <div class="wa-concierge__categories" role="radiogroup" aria-label="Celebration category">
+        <button type="button" class="wa-cat-chip is-selected" data-wa-cat="Wedding Photography & Cinema" aria-pressed="true">Wedding</button>
+        <button type="button" class="wa-cat-chip" data-wa-cat="Pre-Wedding Ghat Session (Confirm Availability)" aria-pressed="false">Pre-Wedding</button>
+        <button type="button" class="wa-cat-chip" data-wa-cat="Milestone & Family Event Coverage" aria-pressed="false">Event</button>
+        <button type="button" class="wa-cat-chip" data-wa-cat="Curated Portrait / General Inquiry" aria-pressed="false">Other</button>
+      </div>
+
+      <div class="wa-concierge__mini-field">
+        <label for="wa-quick-date">Tentative Date / Venue <span class="optional">(optional)</span></label>
+        <input id="wa-quick-date" type="text" placeholder="e.g. Nov 2027 · Varanasi" data-wa-context-input>
+      </div>
+
+      <div class="wa-concierge__actions">
+        <a
+          class="btn btn--gold-solid btn--full"
+          href="https://wa.me/{{ site.brand.whatsapp_number }}?text={{ wa_default }}"
+          target="_blank"
+          rel="noopener noreferrer"
+          data-wa-send
+          data-track="click_whatsapp">
+          <span>Open WhatsApp Chat</span>
+          <span aria-hidden="true">&rarr;</span>
+        </a>
+        <div class="wa-concierge__secondary">
+          <a href="tel:{{ site.brand.phone_tel }}" data-track="click_phone_call">Call {{ site.brand.phone_display }}</a>
+          <span aria-hidden="true">·</span>
+          <a href="{{ '/inquire/' | relative_url }}">Full Date Form</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <button
+    type="button"
+    class="wa-concierge__trigger"
+    aria-expanded="false"
+    aria-controls="wa-concierge-panel"
+    aria-label="Open WhatsApp enquiry concierge"
+    data-wa-toggle>
+    <span class="wa-concierge__pulse" aria-hidden="true"></span>
+    <svg class="wa-concierge__icon" width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+      <path d="M12 2.25C6.615 2.25 2.25 6.615 2.25 12c0 1.88.532 3.636 1.454 5.128L2.5 21.5l4.496-1.178A9.71 9.71 0 0 0 12 21.75c5.385 0 9.75-4.365 9.75-9.75S17.385 2.25 12 2.25Z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>
+      <path d="M8.9 8.65c.2-.45.4-.46.6-.47h.52c.17 0 .4.07.6.52.22.48.72 1.75.78 1.88.07.13.11.29.02.47-.09.18-.14.29-.27.45-.14.16-.28.35-.4.47-.14.14-.28.29-.12.56.16.27.71 1.17 1.52 1.9 1.05.93 1.93 1.22 2.21 1.36.28.14.44.11.6-.07.17-.18.7-.82.89-1.1.19-.28.37-.23.62-.14.25.09 1.6.75 1.87.89.28.14.46.2.53.32.07.12.07.68-.17 1.34-.23.66-1.36 1.27-1.88 1.33-.48.06-1.08.08-1.75-.13-.41-.13-.93-.31-1.6-.6-2.8-1.2-4.63-4.02-4.77-4.2-.14-.19-1.14-1.52-1.14-2.9 0-1.38.72-2.06.98-2.34Z" fill="currentColor"/>
+    </svg>
+    <span class="wa-concierge__label">Concierge</span>
+    <span class="wa-concierge__tooltip" role="presentation">Inquire via WhatsApp · {{ site.brand.phone_display }}</span>
+  </button>
+</div>

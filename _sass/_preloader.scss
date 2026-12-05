@@ -1,0 +1,169 @@
+// ==============================================================================
+// SIGNATURE CINEMATIC PRELOADER
+// ==============================================================================
+
+.preloader {
+  display: none;
+}
+
+html.has-preloader {
+  overflow: hidden;
+
+  .preloader {
+    position: fixed;
+    inset: 0;
+    z-index: 5000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 2rem;
+    color: var(--color-ivory);
+    pointer-events: auto;
+  }
+}
+
+.preloader__curtain {
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 50.5%;
+  background-color: var(--color-obsidian);
+  transition: transform var(--dur-curtain) var(--ease-curtain);
+  will-change: transform;
+
+  &--top {
+    top: 0;
+    border-bottom: 1px solid rgba(198, 164, 109, 0.16);
+  }
+
+  &--bottom {
+    bottom: 0;
+  }
+}
+
+.preloader__stage {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  transition: opacity 450ms var(--ease-editorial),
+              transform 550ms var(--ease-editorial);
+}
+
+.preloader__crest {
+  margin-bottom: 1.5rem;
+}
+
+.preloader__ring-outer {
+  stroke-dasharray: 252;
+  stroke-dashoffset: 252;
+  animation: pwbRingDraw 850ms var(--ease-editorial) 40ms forwards;
+}
+
+.preloader__ring-inner {
+  opacity: 0;
+  animation: pwbFadeIn 500ms ease 240ms forwards;
+}
+
+.preloader__wordmark {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.4rem;
+  margin-bottom: 1.5rem;
+}
+
+.preloader__brand {
+  font-family: var(--font-serif);
+  font-size: clamp(1.35rem, 3vw, 1.9rem);
+  font-weight: 500;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+  opacity: 0;
+  transform: translateY(10px);
+  animation: pwbRiseIn 520ms var(--ease-editorial) 120ms forwards;
+}
+
+.preloader__tagline {
+  font-family: var(--font-serif);
+  font-size: clamp(1rem, 1.8vw, 1.25rem);
+  font-style: italic;
+  color: var(--color-gold-soft);
+  opacity: 0;
+  transform: translateY(8px);
+  animation: pwbRiseIn 520ms var(--ease-editorial) 240ms forwards;
+}
+
+.preloader__meter {
+  width: min(220px, 60vw);
+  height: 1px;
+  background-color: rgba(245, 240, 232, 0.14);
+  overflow: hidden;
+  margin-bottom: 0.85rem;
+}
+
+.preloader__meter-fill {
+  display: block;
+  width: 100%;
+  height: 100%;
+  background-color: var(--color-gold);
+  transform-origin: left center;
+  transform: scaleX(0.08);
+  transition: transform 650ms var(--ease-editorial);
+}
+
+.preloader__coords {
+  font-size: 0.625rem;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: var(--color-taupe-light);
+  opacity: 0;
+  animation: pwbFadeIn 700ms ease 480ms forwards;
+}
+
+// Exit choreography
+html.has-preloader.is-preloader-done {
+  overflow: visible;
+
+  .preloader {
+    pointer-events: none;
+  }
+
+  .preloader__stage {
+    opacity: 0;
+    transform: translateY(-16px) scale(0.97);
+  }
+
+  .preloader__curtain--top {
+    transform: translateY(-102%);
+  }
+
+  .preloader__curtain--bottom {
+    transform: translateY(102%);
+  }
+}
+
+html.has-preloader.is-preloader-gone .preloader {
+  display: none;
+}
+
+@keyframes pwbRingDraw {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes pwbRiseIn {
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes pwbFadeIn {
+  to {
+    opacity: 1;
+  }
+}

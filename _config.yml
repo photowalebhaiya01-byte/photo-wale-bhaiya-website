@@ -1,0 +1,111 @@
+# ==============================================================================
+# PHOTO WALE BHAIYA — Jekyll Site Configuration
+# Brand by Vishal Kumar · Varanasi, Uttar Pradesh, India
+# ==============================================================================
+
+title: "PHOTO WALE BHAIYA — Luxury Wedding Photography & Cinematic Films | Varanasi"
+tagline: "Sacred Vows. Eternal Frames."
+description: >-
+  Boutique wedding photography and atmospheric cinematography studio in Varanasi,
+  founded by Vishal Kumar. Unposed emotional heirlooms crafted across Kashi,
+  Uttar Pradesh, and destination celebrations across India.
+
+# NOTE: photowalebhaiya.com belongs to an unrelated business in Gwalior.
+# Update `url` below once Vishal finalizes domain registration (e.g. photowalebhaiya.in or photowalebhaiyastudio.com).
+url: "https://photowalebhaiya.in"
+baseurl: ""
+lang: "en-IN"
+permalink: pretty
+
+# Brand & Contact Facts (Verified Sources Only)
+brand:
+  name: "PHOTO WALE BHAIYA"
+  short_name: "PWB"
+  alternate_name: "Photo Wale Bhaiya Varanasi"
+  founder: "Vishal Kumar"
+  founder_first_name: "Vishal"
+  city: "Varanasi"
+  region: "Uttar Pradesh"
+  country: "India"
+  country_code: "IN"
+  phone_display: "+91 62020 31810"
+  phone_tel: "+916202031810"
+  whatsapp_number: "916202031810"
+  whatsapp_prefill: "Namaste Vishal ji, we discovered PHOTO WALE BHAIYA via your website and would love to check your availability for our celebration in [City / Venue] on [Preferred Dates]. Name: "
+  email: "" # Leave blank until Vishal confirms custom email (e.g., hello@photowalebhaiya.in)
+  studio_address_public: false # Keep false until walk-in storefront with signage is confirmed (GBP SAB safety)
+  service_areas:
+    - "Varanasi"
+    - "Assi Ghat"
+    - "Dashashwamedh"
+    - "Cantonment"
+    - "Sigra"
+    - "Lanka"
+    - "Sarnath"
+    - "Prayagraj"
+    - "Lucknow"
+    - "Uttar Pradesh"
+    - "Pan-India Commissions"
+  social:
+    instagram_studio_handle: "@photowalebhaiya_01"
+    instagram_studio_url: "https://www.instagram.com/photowalebhaiya_01/"
+    instagram_culture_handle: "@banaraswalebhaiya_"
+    instagram_culture_url: "https://www.instagram.com/banaraswalebhaiya_/"
+    instagram_culture_note: "35,000+ followers · 829 Kashi heritage stories"
+
+# Optional External Integrations (Add IDs/endpoints when provisioned)
+integrations:
+  formspree_endpoint: "" # e.g., "https://formspree.io/f/your-form-id"
+  ga4_measurement_id: "" # e.g., "G-XXXXXXXXXX"
+
+# Content Feature Gates (Maintain Epistemic Honesty Until Client Handover)
+features:
+  pre_wedding_confirmed: false # Set to true once Vishal confirms Pre-Wedding & Destination packages & supplies galleries
+  show_verified_reviews: false # Remains hidden until genuine client quotes exist in _data/testimonials.yml
+
+# Jekyll SEO Tag & Social Card Settings
+author: "Vishal Kumar"
+logo: "/assets/images/brand/favicon.svg"
+social:
+  name: "PHOTO WALE BHAIYA"
+  links:
+    - "https://www.instagram.com/photowalebhaiya_01/"
+    - "https://www.instagram.com/banaraswalebhaiya_/"
+
+defaults:
+  - scope:
+      path: ""
+    values:
+      image: "/assets/images/brand/og-cover.jpg"
+  - scope:
+      path: ""
+      type: "stories"
+    values:
+      layout: "story"
+
+# Collections
+collections:
+  stories:
+    output: true
+    permalink: /stories/:slug/
+
+# Build Settings
+markdown: kramdown
+highlighter: rouge
+sass:
+  sass_dir: _sass
+  style: compressed
+
+plugins:
+  - jekyll-seo-tag
+  - jekyll-sitemap
+
+exclude:
+  - Gemfile
+  - Gemfile.lock
+  - README.md
+  - CONTENT-GUIDE.md
+  - PHOTO_WALE_BHAIYA_Brand_Digital_Growth_Strategy.pptx
+  - PHOTO_WALE_BHAIYA_Executive_Brand_Book.pdf
+  - node_modules
+  - vendor

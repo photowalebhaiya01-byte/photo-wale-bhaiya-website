@@ -1,0 +1,112 @@
+hero:
+  eyebrow: "Varanasi · Wedding Photography & Cinema"
+  headline_prefix: "Sacred Vows."
+  headline_emphasis: "Eternal"
+  headline_suffix: "Frames."
+  subheadline: >-
+    Intimate editorial wedding photography and atmospheric cinema rooted in
+    Kashi's timeless light—crafted with personal warmth by Vishal Kumar.
+  primary_cta:
+    label: "Explore Stories"
+    url: "/stories/"
+  secondary_cta:
+    label: "Check Your Date"
+    url: "/inquire/"
+  image:
+    slug: "varanasi-ghats-dawn"
+    alt: "Morning river mist drifting across the sandstone ghats and temple spires of Varanasi with a moored wooden boat on calm Ganga waters"
+    width: 1376
+    height: 768
+    is_concept: true
+    concept_badge: "Concept Visual · Replace with Vishal's Lead Wedding Frame"
+
+manifesto:
+  chapter: "02 · Editorial Philosophy"
+  devanagari: "काशी · स्मृति"
+  heading: "True Emotion Never Fades With Trends"
+  paragraphs:
+    - >-
+      Most wedding coverage chases tomorrow's feed algorithm. We photograph
+      weddings for how deeply they will move a family thirty years from now.
+    - >-
+      Founded in Varanasi by Vishal Kumar, PHOTO WALE BHAIYA brings together
+      quiet editorial composition and the approachable warmth of family trust—preserving
+      unguarded tears, sacred chants along the ghats, and fleeting generational glances
+      without artificial watermarks or staged spectacle.
+  principles:
+    - number: "01"
+      title: "Emotion Before Poses"
+      detail: "Unscripted laughter, quiet prayers, and unguarded family embrace take precedence over rigid checklists."
+    - number: "02"
+      title: "Calmly Protective Presence"
+      detail: "True to the name 'Bhaiya', we move alongside families with respectful patience during emotional, fast-moving rituals."
+    - number: "03"
+      title: "Archival Color Fidelity"
+      detail: "Honest Indian skin tones, Banarasi silk richness, and clean deep shadows built to age gracefully in linen albums."
+
+stories_preview:
+  chapter: "03 · Curated Visual Narratives"
+  heading: "Stories Told in Full Breath"
+  lead: >-
+    Rather than isolated social clips, each celebration is curated as a cohesive
+    multi-chapter essay—honoring morning calm, ritual intensity, and quiet portraiture.
+  cta_label: "View Story Blueprints"
+  cta_url: "/stories/"
+  showcase_album:
+    title: "Bespoke Archival Presentation"
+    subtitle: "Heirloom linen-bound keepsake volumes & basalt archival storage concept"
+    image_slug: "heirloom-linen-album"
+    image_alt: "Ivory linen wedding album embossed in gold foil reading PHOTO WALE BHAIYA Varanasi beside a dark basalt keepsake box"
+    width: 1376
+    height: 768
+    caption: "Brand Presentation Concept · Tactile Heirloom Volume"
+  ritual_study:
+    title: "Ritual Palette & Natural Light Study"
+    subtitle: "Warm brass flame, crimson Banarasi silk, and marigold stillness—visual tone study awaiting couple portfolios"
+    image_slug: "banarasi-silk-diya"
+    image_alt: "Hammered brass diya flickering beside crimson and gold brocade Banarasi silk and marigold petals on dark stone"
+    width: 896
+    height: 1200
+    caption: "Tone & Atmosphere Study · Awaiting Unwatermarked Couple Frame"
+
+founder_preview:
+  chapter: "05 · Founder & Studio Ethos"
+  heading: "Vishal Kumar — Rooted in Varanasi"
+  subheading: "35K+ Cultural Voice Meets Quiet Wedding Restraint"
+  body: >-
+    Beyond wedding photography, Vishal documents the living pulse of Kashi
+    through @banaraswalebhaiya_—a cultural journal followed by more than 35,000
+    people across 829 chronicles. That lived familiarity with Varanasi's ghats,
+    dawn light, and family traditions shapes every celebration he photographs.
+  highlights:
+    - "Intimate command of Varanasi morning mist, ghat steps, and heritage architecture"
+    - "Dedicated photography & cinema presence via @photowalebhaiya_01"
+    - "Direct founder communication from initial inquiry through final delivery"
+  cta_label: "Read Vishal's Story"
+  cta_url: "/about/"
+  image:
+    slug: "camera-craft-study"
+    alt: "Matte black rangefinder camera resting on gold-brocade ivory cloth atop carved Varanasi sandstone beside archival paper and brass pen"
+    width: 896
+    height: 1200
+    caption: "Studio Craft Study · Replace with Candid Portrait of Vishal"
+
+varanasi_mastery:
+  chapter: "06 · Local Craft & Seasonality"
+  devanagari: "बनारस · प्रकाश"
+  heading: "Navigating Kashi's Light, Ghats & Celebrations"
+  intro: >-
+    Shooting in Varanasi requires far more than camera equipment. From timing
+    boat portraits before dawn at Assi Ghat to working gracefully inside heritage
+    courtyards without intrusive lighting rigs, local intuition protects the mood
+    of your wedding day.
+  cards:
+    - index: "I"
+      title: "Ghat & Riverboat Timing"
+      text: "Knowing the exact early-morning window when river mist softens sandstone arches and boat movement remains serene."
+    - index: "II"
+      title: "Heritage Venue Sensibility"
+      text: "Respectful coordination for intimate celebrations across riverside palaces, heritage courtyards, and Cantonment lawns such as Taj Ganges, BrijRama Palace, and Guleria Kothi."
+    - index: "III"
+      title: "Seasonal Awareness (Oct–Mar)"
+      text: "Anticipating crisp 18°C–28°C winter evenings, November Dev Deepawali access congestion, and December–January morning fog for smooth family schedules."

@@ -1,0 +1,91 @@
+{% assign header_mode = page.header_theme | default: layout.header_theme | default: "light" %}
+<header class="site-header site-header--{{ header_mode }}" data-header data-header-theme="{{ header_mode }}">
+  <div class="site-header__inner container">
+    <a class="brand-lockup" href="{{ '/' | relative_url }}" aria-label="{{ site.brand.name }} — Home">
+      {% include monogram-svg.html size=40 class="brand-lockup__seal" %}
+      <span class="brand-lockup__text">
+        <span class="brand-lockup__name">{{ site.brand.name }}</span>
+        <span class="brand-lockup__city">{{ site.brand.city }} · {{ site.brand.country }}</span>
+      </span>
+    </a>
+
+    <nav class="site-nav" aria-label="Primary Navigation">
+      <ul class="site-nav__list">
+        {% for item in site.data.navigation.header %}
+        {% assign is_active = false %}
+        {% if page.url == item.url or (item.url != "/" and page.url contains item.url) %}
+          {% assign is_active = true %}
+        {% endif %}
+        <li class="site-nav__item">
+          <a class="site-nav__link{% if is_active %} is-active{% endif %}" href="{{ item.url | relative_url }}"{% if is_active %} aria-current="page"{% endif %}>
+            {{ item.label }}
+          </a>
+        </li>
+        {% endfor %}
+        <li class="site-nav__item site-nav__item--cta">
+          <a class="btn btn--nav-cta{% if page.url == site.data.navigation.header_cta.url %} is-active{% endif %}" href="{{ site.data.navigation.header_cta.url | relative_url }}">
+            {{ site.data.navigation.header_cta.label }}
+          </a>
+        </li>
+      </ul>
+    </nav>
+
+    <button class="menu-toggle" type="button" aria-label="Open navigation menu" aria-expanded="false" aria-controls="mobile-nav-drawer" data-menu-open>
+      <span class="menu-toggle__label">Menu</span>
+      <span class="menu-toggle__lines" aria-hidden="true">
+        <span></span>
+        <span></span>
+      </span>
+    </button>
+  </div>
+  <div class="scroll-progress" aria-hidden="true">
+    <span class="scroll-progress__bar" data-scroll-progress></span>
+  </div>
+</header>
+
+<div class="mobile-drawer" id="mobile-nav-drawer" aria-hidden="true" hidden data-mobile-drawer>
+  <div class="mobile-drawer__backdrop" data-menu-close></div>
+  <div class="mobile-drawer__panel" role="dialog" aria-modal="true" aria-label="Site Navigation">
+    <div class="mobile-drawer__top">
+      <a class="brand-lockup brand-lockup--drawer" href="{{ '/' | relative_url }}">
+        {% include monogram-svg.html size=38 class="brand-lockup__seal" %}
+        <span class="brand-lockup__text">
+          <span class="brand-lockup__name">{{ site.brand.name }}</span>
+          <span class="brand-lockup__city">{{ site.brand.city }}</span>
+        </span>
+      </a>
+      <button class="mobile-drawer__close" type="button" aria-label="Close navigation menu" data-menu-close>
+        Close
+      </button>
+    </div>
+
+    <nav class="mobile-drawer__nav" aria-label="Mobile Navigation">
+      <ul>
+        <li><a href="{{ '/' | relative_url }}"{% if page.url == "/" %} aria-current="page"{% endif %}>Home</a></li>
+        {% for item in site.data.navigation.header %}
+        <li><a href="{{ item.url | relative_url }}"{% if page.url contains item.url %} aria-current="page"{% endif %}>{{ item.label }}</a></li>
+        {% endfor %}
+        <li><a href="{{ '/pre-wedding/' | relative_url }}"{% if page.url contains '/pre-wedding/' %} aria-current="page"{% endif %}>Pre-Wedding Sessions</a></li>
+        <li><a href="{{ '/inquire/' | relative_url }}"{% if page.url contains '/inquire/' %} aria-current="page"{% endif %}>Inquire for Dates</a></li>
+      </ul>
+    </nav>
+
+    <div class="mobile-drawer__footer">
+      <p class="eyebrow">Direct Concierge · {{ site.brand.city }}</p>
+      <div class="mobile-drawer__actions">
+        {% assign wa_encoded = site.brand.whatsapp_prefill | url_encode %}
+        <a class="btn btn--gold-solid btn--full" href="https://wa.me/{{ site.brand.whatsapp_number }}?text={{ wa_encoded }}" target="_blank" rel="noopener noreferrer" data-track="click_whatsapp">
+          WhatsApp {{ site.brand.phone_display }}
+        </a>
+        <a class="btn btn--outline-light btn--full" href="tel:{{ site.brand.phone_tel }}" data-track="click_phone_call">
+          Call Vishal Directly
+        </a>
+      </div>
+      <div class="mobile-drawer__socials">
+        <a href="{{ site.brand.social.instagram_studio_url }}" target="_blank" rel="noopener noreferrer">{{ site.brand.social.instagram_studio_handle }}</a>
+        <span aria-hidden="true">·</span>
+        <a href="{{ site.brand.social.instagram_culture_url }}" target="_blank" rel="noopener noreferrer">{{ site.brand.social.instagram_culture_handle }}</a>
+      </div>
+    </div>
+  </div>
+</div>

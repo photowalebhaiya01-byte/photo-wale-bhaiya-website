@@ -1,0 +1,16 @@
+# ==============================================================================
+# AUTHENTIC CLIENT TESTIMONIALS
+# Strict Epistemic Rule: Never publish fabricated quotes, ratings, or couple names.
+# When Vishal collects verified written client reviews with publication permission,
+# set `features.show_verified_reviews: true` in _config.yml and append entries under `published:`.
+# ==============================================================================
+
+published: []
+
+# Example entry format once verified:
+# published:
+#   - quote: "Exact verbatim quote approved by the couple."
+#     couple: "Couple First Names"
+#     celebration: "Multi-Day Wedding Photography & Film"
+#     location: "Varanasi, Uttar Pradesh"
+#     season: "Month Year"

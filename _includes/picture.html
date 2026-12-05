@@ -1,0 +1,93 @@
+{% assign img_slug = include.slug %}
+{% assign img_custom = include.custom_src %}
+{% assign img_alt = include.alt | default: "PHOTO WALE BHAIYA — Varanasi Editorial Visual" %}
+{% assign img_w = include.width | default: 1376 %}
+{% assign img_h = include.height | default: 768 %}
+{% assign img_sizes = include.sizes | default: "(max-width: 767px) 100vw, 50vw" %}
+{% assign img_class = include.class | default: "" %}
+{% assign is_hero = include.priority | default: false %}
+{% assign ratio_class = include.ratio_class | default: "" %}
+
+{% if img_slug == "varanasi-ghats-dawn" or img_slug == "heirloom-linen-album" %}
+  {% assign small_w = 688 %}
+  {% assign full_w = 1376 %}
+  {% assign img_w = 1376 %}
+  {% assign img_h = 768 %}
+{% elsif img_slug == "camera-craft-study" or img_slug == "banarasi-silk-diya" %}
+  {% assign small_w = 448 %}
+  {% assign full_w = 896 %}
+  {% assign img_w = 896 %}
+  {% assign img_h = 1200 %}
+{% elsif img_w > img_h %}
+  {% assign small_w = 688 %}
+  {% assign full_w = 1376 %}
+{% else %}
+  {% assign small_w = 448 %}
+  {% assign full_w = 896 %}
+{% endif %}
+
+<figure class="editorial-frame {{ ratio_class }} {{ img_class }} reveal-media">
+  <div class="editorial-frame__media">
+    {% if include.lightbox_src or include.lightbox %}
+    <button
+      type="button"
+      class="editorial-frame__zoom-trigger"
+      data-lightbox-trigger
+      data-cursor="view"
+      data-lightbox-group="{{ include.lightbox_group | default: 'gallery' }}"
+      data-lightbox-src="{{ include.lightbox_src | default: img_custom | default: '/assets/images/brand/' | append: img_slug | append: '.jpg' | relative_url }}"
+      data-lightbox-caption="{{ include.caption | default: img_alt | escape }}"
+      aria-label="Enlarge frame: {{ img_alt | escape }}">
+    {% endif %}
+
+    {% if img_custom and img_custom != "" %}
+    <img
+      src="{{ img_custom | relative_url }}"
+      alt="{{ img_alt | escape }}"
+      width="{{ img_w }}"
+      height="{{ img_h }}"
+      loading="{% if is_hero %}eager{% else %}lazy{% endif %}"
+      decoding="async"
+      {% if is_hero %}fetchpriority="high"{% endif %}>
+    {% else %}
+    <picture>
+      <source
+        type="image/avif"
+        srcset="{{ '/assets/images/brand/' | append: img_slug | append: '-' | append: small_w | append: '.avif' | relative_url }} {{ small_w }}w, {{ '/assets/images/brand/' | append: img_slug | append: '.avif' | relative_url }} {{ full_w }}w"
+        sizes="{{ img_sizes }}">
+      <source
+        type="image/webp"
+        srcset="{{ '/assets/images/brand/' | append: img_slug | append: '-' | append: small_w | append: '.webp' | relative_url }} {{ small_w }}w, {{ '/assets/images/brand/' | append: img_slug | append: '.webp' | relative_url }} {{ full_w }}w"
+        sizes="{{ img_sizes }}">
+      <img
+        src="{{ '/assets/images/brand/' | append: img_slug | append: '.jpg' | relative_url }}"
+        srcset="{{ '/assets/images/brand/' | append: img_slug | append: '-' | append: small_w | append: '.jpg' | relative_url }} {{ small_w }}w, {{ '/assets/images/brand/' | append: img_slug | append: '.jpg' | relative_url }} {{ full_w }}w"
+        sizes="{{ img_sizes }}"
+        alt="{{ img_alt | escape }}"
+        width="{{ img_w }}"
+        height="{{ img_h }}"
+        loading="{% if is_hero %}eager{% else %}lazy{% endif %}"
+        decoding="async"
+        {% if is_hero %}fetchpriority="high"{% endif %}>
+    </picture>
+    {% endif %}
+
+    {% if include.lightbox_src or include.lightbox %}
+    <span class="editorial-frame__reticle" aria-hidden="true">
+      <span class="reticle-corner reticle-corner--tl"></span>
+      <span class="reticle-corner reticle-corner--tr"></span>
+      <span class="reticle-corner reticle-corner--bl"></span>
+      <span class="reticle-corner reticle-corner--br"></span>
+      <span class="reticle-label">View Frame</span>
+    </span>
+    </button>
+    {% endif %}
+
+    {% if include.badge %}
+    <span class="editorial-frame__badge">{{ include.badge }}</span>
+    {% endif %}
+  </div>
+  {% if include.caption %}
+  <figcaption class="editorial-frame__caption">{{ include.caption }}</figcaption>
+  {% endif %}
+</figure>
