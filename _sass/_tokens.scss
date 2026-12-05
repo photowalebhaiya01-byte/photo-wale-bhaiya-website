@@ -1,32 +1,34 @@
 // ==============================================================================
-// DESIGN TOKENS — Kashi Dusk & Ivory Parchment (Luxury Edition)
+// DESIGN TOKENS — Deep Cinematic Obsidian, Burnished Bronze & Collector Ivory
 // ==============================================================================
 
 :root {
   // Core Surfaces
-  --color-obsidian: #11100F;
-  --color-basalt: #1C1A18;
-  --color-ivory: #F5F0E8;
-  --color-sandstone: #E8DFD1;
+  --color-obsidian: #0B0A09;
+  --color-charcoal: #141210;
+  --color-basalt: #1D1A17;
+  --color-ivory: #F4EFE6;
+  --color-sandstone: #E7DFD2;
   --color-white: #FCF9F4;
 
   // Brand Accents & Accessible Inks
   --color-gold: #C6A46D;
-  --color-gold-soft: #DFC69B;
-  --color-gold-deep: #785B2E; // >= 5.4:1 on Ivory & Sandstone
+  --color-gold-soft: #E0C79E;
+  --color-gold-deep: #785B2E; // WCAG AA >= 5.5:1 on Ivory & Sandstone
+  --color-bronze: #9D7F51;
   --color-sindoor: #7A2E2A;
-  --color-taupe-light: #ABA094; // >= 6.2:1 on Obsidian / Basalt
-  --color-taupe-dark: #5C5248;  // >= 5.5:1 on Ivory / Sandstone
+  --color-taupe-light: #AFA497; // WCAG AA >= 6.4:1 on Obsidian/Charcoal
+  --color-taupe-dark: #574D43;  // WCAG AA >= 5.8:1 on Ivory/Sandstone
 
-  // Hairlines & Borders
-  --line-gold: rgba(198, 164, 109, 0.34);
-  --line-gold-strong: rgba(198, 164, 109, 0.65);
-  --line-dark: rgba(17, 16, 15, 0.14);
-  --line-light: rgba(245, 240, 232, 0.14);
+  // Hairlines
+  --line-gold: rgba(198, 164, 109, 0.28);
+  --line-gold-strong: rgba(198, 164, 109, 0.62);
+  --line-dark: rgba(11, 10, 9, 0.14);
+  --line-light: rgba(244, 239, 230, 0.13);
 
-  // Elevation & Shadows
-  --shadow-editorial: 0 24px 60px rgba(10, 9, 8, 0.28);
-  --shadow-float: 0 18px 46px rgba(10, 9, 8, 0.42);
+  // Elevation
+  --shadow-editorial: 0 28px 70px rgba(0, 0, 0, 0.45);
+  --shadow-float: 0 22px 54px rgba(0, 0, 0, 0.56);
 
   // Typography
   --font-serif: "Cormorant Garamond", Georgia, "Palatino Linotype", "Book Antiqua", serif;
@@ -34,22 +36,21 @@
   --font-deva: "Noto Serif Devanagari", serif;
 
   // Layout & Fluid Spacing
-  --container-max: 1320px;
+  --container-max: 1380px;
   --container-narrow: 780px;
-  --gutter: clamp(1.25rem, 3.2vw, 2.75rem);
-  --section-pad: clamp(4.5rem, 8.5vw, 8rem);
+  --gutter: clamp(1.25rem, 3.5vw, 3.25rem);
+  --section-pad: clamp(4.75rem, 9vw, 8.5rem);
   --header-height: 78px;
 
   @media (max-width: 640px) {
-    --header-height: 68px;
+    --header-height: 66px;
   }
 
   // Motion Curves
-  --ease-editorial: cubic-bezier(0.22, 1, 0.36, 1);
-  --ease-curtain: cubic-bezier(0.76, 0, 0.24, 1);
-  --ease-snappy: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --ease-editorial: cubic-bezier(0.19, 1, 0.22, 1);
+  --ease-curtain: cubic-bezier(0.77, 0, 0.175, 1);
   --dur-fast: 260ms;
-  --dur-medium: 480ms;
-  --dur-slow: 780ms;
+  --dur-medium: 520ms;
+  --dur-slow: 850ms;
   --dur-curtain: 950ms;
 }

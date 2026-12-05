@@ -13,7 +13,7 @@ permalink: /pre-wedding/
 <section class="band band--ivory" aria-labelledby="prewed-status-heading">
   <div class="container">
     {% unless site.features.pre_wedding_confirmed %}
-    <div class="heritage-card prewed-notice reveal">
+    <div class="prewed-notice reveal">
       <span class="eyebrow eyebrow--muted">Availability Notice · Confirm with Vishal</span>
       <h2 id="prewed-status-heading">
         Pre-Wedding &amp; Destination Sessions Arranged Upon Consultation
@@ -60,8 +60,30 @@ permalink: /pre-wedding/
     </div>
 
     <div class="grid-2 prewed-grid-spacer">
-      {% include placeholder-plate.html ratio="4-5" tone="light" slot_code="PORTRAIT 01 · 4:5" title="Dawn Boat Portrait Study" prompt="Awaiting confirmed unwatermarked couple portrait from Vishal" %}
-      {% include placeholder-plate.html ratio="4-5" tone="light" slot_code="PORTRAIT 02 · 4:5" title="Sandstone Heritage Courtyard" prompt="Awaiting confirmed unwatermarked couple portrait from Vishal" %}
+      <div class="reveal">
+        {% include picture.html
+          slug="varanasi-courtyard-arch"
+          alt="Morning sunlight pouring through sandstone palace arches onto scattered crimson rose petals"
+          width=896
+          height=1200
+          ratio_class="ratio-4-5"
+          badge="Courtyard Light Study"
+          lightbox=true
+          lightbox_group="prewed-gallery"
+          caption="Carved sandstone courtyard lighting for quiet portrait sessions." %}
+      </div>
+      <div class="reveal">
+        {% include picture.html
+          slug="ganga-twilight-diyas"
+          alt="Twilight along sandstone ghat steps illuminated by glowing brass oil lamps overlooking dark river water"
+          width=1376
+          height=768
+          ratio_class="ratio-4-5"
+          badge="Twilight Atmosphere"
+          lightbox=true
+          lightbox_group="prewed-gallery"
+          caption="Soft dusk mist and brass oil lamps along the Ganga." %}
+      </div>
     </div>
   </div>
 </section>

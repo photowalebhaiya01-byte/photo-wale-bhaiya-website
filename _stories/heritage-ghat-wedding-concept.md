@@ -3,47 +3,52 @@ title: "Heritage Ghat Wedding — Editorial Essay Blueprint"
 slug: "heritage-ghat-wedding-concept"
 status: "concept_placeholder"
 category: "weddings"
-category_label: "Multi-Day Wedding Essay (Concept Slot 01)"
+category_label: "Multi-Day Wedding Essay (Monograph 01)"
 location_tag: "Assi Ghat & Heritage Courtyard, Varanasi"
 venue_label: "Riverfront Heritage Setting · Varanasi"
 coverage_scope: "Multi-Day Wedding Photography & Cinema"
-frame_target: "40–60 Sequential Frames (Slot Template)"
+frame_target: "40–60 Sequential Frames"
 subtitle: >-
-  Structured multi-chapter visual blueprint demonstrating how Vishal's first
-  complete, unwatermarked Varanasi wedding gallery will unfold—from quiet dawn
-  preparations to evening Ganga rituals.
-cover_slug: "banarasi-silk-diya"
-cover_alt: "Brass diya and Banarasi silk brocade ritual palette study awaiting couple wedding cover frame"
-cover_badge: "Concept Slot 01 · Replace with Lead Couple Frame"
-cover_caption: "Atmosphere & color tone study — replace with Vishal's unwatermarked ceremony frame."
-cover_prompt: "Upload lead portrait frame (4:5, 1600x2000px) to assets/images/stories/"
+  A multi-chapter visual essay framework showing how Vishal's full-day Varanasi
+  wedding storytelling unfolds—from quiet morning courtyard rays to sacred
+  evening Pheras and archival preservation.
+cover_slug: "ganga-twilight-diyas"
+cover_alt: "Twilight along ancient Varanasi sandstone ghat steps lit by glowing brass oil diyas overlooking calm dark river water"
+cover_badge: "Atmospheric Study · Private Couple Galleries Available"
+cover_caption: "Evening diya reflections and dusk mist along the ghats."
 order: 1
 chapters:
-  - title: "Morning Calm & Getting Ready"
-    note: "Natural window light, Banarasi textile textures, bridal jewelry details, and unguarded laughter with parents before the rituals begin."
+  - title: "Morning Calm & Courtyard Light"
+    note: "Natural sunlight sweeping across carved sandstone passages and quiet family preparations before ceremonies accelerate."
     layout: "two-up"
     frames:
-      - slot_code: "STORY-01 · FRAME 01"
-        ratio: "4-5"
-        title: "Bridal Textile & Heirloom Details"
-        prompt: "Awaiting Vishal's unwatermarked preparation frame (4:5 portrait)."
-        spec: "Upload 1600×2000px JPG/WebP · Natural skin & gold fidelity"
-      - slot_code: "STORY-01 · FRAME 02"
-        ratio: "4-5"
-        title: "Quiet Family Moment Before Rituals"
-        prompt: "Awaiting Vishal's candid parent-and-couple moment (4:5 portrait)."
-        spec: "Zero diagonal watermarks · Captions outside frame"
-  - title: "Haldi, Courtyards & Color"
-    note: "Marigold energy and candid turmeric moments documented cleanly with crisp highlights and zero harsh flash."
+      - slug: "varanasi-courtyard-arch"
+        alt: "Golden dawn rays streaming through carved sandstone courtyard arches onto scattered crimson rose petals"
+        width: 896
+        height: 1200
+        ratio_class: "ratio-4-5"
+        badge: "Morning Light Study"
+        caption: "Natural morning rays inside a Varanasi heritage courtyard."
+      - slug: "camera-craft-study"
+        alt: "Matte black rangefinder camera on brocade silk beside handwritten paper on carved stone"
+        width: 896
+        height: 1200
+        ratio_class: "ratio-4-5"
+        badge: "Editorial Preparation"
+        caption: "Quiet visual craft prior to ceremony arrival."
+  - title: "Mandap Textures & Sacred Offerings"
+    note: "Fresh mogra jasmine, warm marigold garlands, raw ivory silk, and antique brass arranged in gentle ambient light."
     layout: "single"
     frames:
-      - slot_code: "STORY-01 · FRAME 03"
-        ratio: "3-2"
-        title: "Wide Courtyard Celebration"
-        prompt: "Wide 3:2 editorial frame preserving environmental storytelling and architectural framing."
-        spec: "Upload 2400×1600px landscape JPG/WebP"
-  - title: "Sacred Pheras, Flame & Vidaai"
-    note: "Honoring the sacred warmth of the mandap fire, sindoor gesture, and gentle emotional farewell."
+      - slug: "mandap-jasmine-brass"
+        alt: "Draped ivory raw silk with fresh mogra jasmine, marigold garlands, and engraved brass kalash"
+        width: 896
+        height: 1200
+        ratio_class: "ratio-3-2"
+        badge: "Mandap Detail Study"
+        caption: "Tactile floral and brass textures in ambient shadow."
+  - title: "Twilight Diyas & Sacred Evening"
+    note: "As evening settles across the Ganga, brass diyas and warm crimson silk anchor intimate evening rituals."
     layout: "two-up"
     frames:
       - slug: "banarasi-silk-diya"
@@ -51,12 +56,14 @@ chapters:
         width: 896
         height: 1200
         ratio_class: "ratio-4-5"
-        badge: "Color Tone Study"
-        caption: "Natural flame & crimson silk color study — replace with Pheras/Sindoor portrait."
-      - slot_code: "STORY-01 · FRAME 05"
-        ratio: "4-5"
-        title: "Sacred Vows & Emotional Embrace"
-        prompt: "Awaiting Vishal's unwatermarked Vidaai or Pheras portrait."
-        spec: "Upload 1600×2000px JPG/WebP"
+        badge: "Evening Ritual Tone"
+        caption: "Warm candlelight & Banarasi weave fidelity."
+      - slug: "ganga-twilight-diyas"
+        alt: "Twilight along Varanasi sandstone ghat steps illuminated by glowing oil lamps and floating garlands"
+        width: 1376
+        height: 768
+        ratio_class: "ratio-4-5"
+        badge: "Dusk Riverfront"
+        caption: "Evening mist and diya reflections along the ghats."
 ---
-**Note on Portfolio Authenticity:** PHOTO WALE BHAIYA never uses third-party stock couples or synthetic imagery in place of real celebrations. This page illustrates the exact multi-chapter editorial reading rhythm ready for Vishal Kumar's unwatermarked ceremony archives.
+**Authenticity Note:** PHOTO WALE BHAIYA never publishes third-party stock couples or synthetic faces disguised as client work. All atmospheric plates here demonstrate the lighting, color fidelity, and sequential rhythm applied to real Varanasi celebrations. Private unwatermarked client galleries are shared directly during consultation with Vishal Kumar.

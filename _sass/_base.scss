@@ -1,5 +1,5 @@
 // ==============================================================================
-// BASE, EDITORIAL TYPOGRAPHY & PROGRESSIVE REVEALS
+// BASE, MONUMENTAL EDITORIAL TYPOGRAPHY & MOTION REVEALS
 // ==============================================================================
 
 *,
@@ -16,10 +16,10 @@ html {
 
 body {
   margin: 0;
-  background-color: var(--color-ivory);
-  color: var(--color-obsidian);
+  background-color: var(--color-obsidian);
+  color: var(--color-ivory);
   font-family: var(--font-sans);
-  font-size: clamp(1rem, 1.05vw, 1.0625rem);
+  font-size: clamp(0.98rem, 1.05vw, 1.0625rem);
   line-height: 1.75;
   overflow-x: clip;
   text-rendering: optimizeLegibility;
@@ -87,22 +87,22 @@ h1, h2, h3, h4 {
   margin: 0;
   font-family: var(--font-serif);
   font-weight: 400;
-  letter-spacing: -0.015em;
+  letter-spacing: -0.02em;
 }
 
 h1 {
-  font-size: clamp(2.55rem, 5.5vw, 5.25rem);
-  line-height: 1.04;
+  font-size: clamp(2.75rem, 6.4vw, 6rem);
+  line-height: 1.01;
 }
 
 h2 {
-  font-size: clamp(1.95rem, 3.6vw, 3.2rem);
-  line-height: 1.12;
+  font-size: clamp(2rem, 3.8vw, 3.45rem);
+  line-height: 1.08;
 }
 
 h3 {
-  font-size: clamp(1.4rem, 2.1vw, 1.85rem);
-  line-height: 1.22;
+  font-size: clamp(1.38rem, 2.2vw, 1.9rem);
+  line-height: 1.2;
 }
 
 p {
@@ -118,7 +118,7 @@ p {
   font-family: var(--font-sans);
   font-size: 0.6875rem;
   font-weight: 500;
-  letter-spacing: 0.22em;
+  letter-spacing: 0.24em;
   text-transform: uppercase;
   line-height: 1.5;
 
@@ -143,9 +143,9 @@ p {
   display: inline-block;
   margin-bottom: 0.75rem;
   font-family: var(--font-deva);
-  font-size: 0.95rem;
+  font-size: 1rem;
   letter-spacing: 0.08em;
-  opacity: 0.82;
+  opacity: 0.85;
 }
 
 .meta-label {
@@ -153,7 +153,7 @@ p {
   margin-bottom: 0.25rem;
   font-size: 0.6875rem;
   font-weight: 500;
-  letter-spacing: 0.18em;
+  letter-spacing: 0.2em;
   text-transform: uppercase;
   color: var(--color-taupe-dark);
 }
@@ -163,10 +163,10 @@ p {
 }
 
 .hairline-rule {
-  width: 48px;
+  width: 56px;
   height: 1px;
   border: 0;
-  margin: 1.5rem 0;
+  margin: 1.65rem 0;
   background-color: var(--color-gold);
 }
 
@@ -175,10 +175,68 @@ p {
   margin-right: auto;
 }
 
-// Progressive Editorial Scroll Reveals
+// Band Tonal Override
+.band {
+  position: relative;
+  padding-top: var(--section-pad);
+  padding-bottom: var(--section-pad);
+}
+
+.band--obsidian {
+  background-color: var(--color-obsidian);
+  color: var(--color-ivory);
+}
+
+.band--charcoal {
+  background-color: var(--color-charcoal);
+  color: var(--color-ivory);
+}
+
+.band--basalt {
+  background-color: var(--color-basalt);
+  color: var(--color-ivory);
+}
+
+.band--ivory {
+  background-color: var(--color-ivory);
+  color: var(--color-obsidian);
+}
+
+.band--sandstone {
+  background-color: var(--color-sandstone);
+  color: var(--color-obsidian);
+}
+
+// Split-line typography mask animation
+.line-mask {
+  display: block;
+  overflow: hidden;
+
+  &__inner {
+    display: block;
+    transition: transform 950ms var(--ease-editorial), opacity 800ms ease;
+  }
+}
+
+.js-reveal-ready .line-mask__inner {
+  transform: translateY(108%);
+  opacity: 0;
+}
+
+.js-reveal-ready.is-hero-ready .line-mask__inner,
+.js-reveal-ready .is-visible .line-mask__inner {
+  transform: translateY(0);
+  opacity: 1;
+}
+
+.js-reveal-ready.is-hero-ready .line-mask:nth-child(2) .line-mask__inner {
+  transition-delay: 110ms;
+}
+
+// Progressive Scroll Reveals
 .js-reveal-ready .reveal {
   opacity: 0;
-  transform: translateY(18px);
+  transform: translateY(22px);
   transition: opacity var(--dur-slow) var(--ease-editorial),
               transform var(--dur-slow) var(--ease-editorial);
 }
@@ -190,14 +248,14 @@ p {
 
 // Curtain Clip-Path Media Reveal
 .js-reveal-ready .reveal-media .editorial-frame__media {
-  clip-path: inset(6% 0 0 0);
-  opacity: 0.15;
+  clip-path: inset(8% 0 0 0);
+  opacity: 0.1;
   transition: clip-path var(--dur-curtain) var(--ease-curtain),
               opacity var(--dur-slow) var(--ease-editorial);
 
   img {
-    transform: scale(1.06);
-    transition: transform 1100ms var(--ease-editorial);
+    transform: scale(1.07);
+    transition: transform 1200ms var(--ease-editorial);
   }
 }
 
@@ -224,6 +282,7 @@ p {
   }
 
   .js-reveal-ready .reveal,
+  .js-reveal-ready .line-mask__inner,
   .js-reveal-ready .reveal-media .editorial-frame__media {
     opacity: 1;
     transform: none;

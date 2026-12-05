@@ -8,12 +8,17 @@
 {% assign is_hero = include.priority | default: false %}
 {% assign ratio_class = include.ratio_class | default: "" %}
 
-{% if img_slug == "varanasi-ghats-dawn" or img_slug == "heirloom-linen-album" %}
+{% if img_slug == "varanasi-ghats-dawn" or img_slug == "heirloom-linen-album" or img_slug == "ganga-twilight-diyas" %}
   {% assign small_w = 688 %}
   {% assign full_w = 1376 %}
   {% assign img_w = 1376 %}
   {% assign img_h = 768 %}
-{% elsif img_slug == "camera-craft-study" or img_slug == "banarasi-silk-diya" %}
+{% elsif img_slug == "cinema-lens-study" %}
+  {% assign small_w = 688 %}
+  {% assign full_w = 1376 %}
+  {% assign img_w = 1376 %}
+  {% assign img_h = 923 %}
+{% elsif img_slug == "camera-craft-study" or img_slug == "banarasi-silk-diya" or img_slug == "mandap-jasmine-brass" or img_slug == "varanasi-courtyard-arch" %}
   {% assign small_w = 448 %}
   {% assign full_w = 896 %}
   {% assign img_w = 896 %}

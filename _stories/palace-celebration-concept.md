@@ -3,23 +3,22 @@ title: "Riverside Heritage Celebration — Editorial Essay Blueprint"
 slug: "palace-celebration-concept"
 status: "concept_placeholder"
 category: "weddings"
-category_label: "Heritage Celebration (Concept Slot 02)"
+category_label: "Heritage Celebration (Monograph 02)"
 location_tag: "Cantonment & Riverside Lawns, Varanasi"
-venue_label: "Varanasi Heritage Hotel / Lawn Setting"
+venue_label: "Varanasi Heritage Hotel & Palace Lawns"
 coverage_scope: "Candid Photography & Atmospheric Short Film"
-frame_target: "40–60 Sequential Frames (Slot Template)"
+frame_target: "40–60 Sequential Frames"
 subtitle: >-
-  Designed for multi-day heritage hotel and lawn weddings in Varanasi—pairing
-  architectural poise with deep emotional warmth across evening ceremonies.
-cover_slug: "varanasi-ghats-dawn"
-cover_alt: "Golden dawn mist drifting over Varanasi ghat spires and wooden boat on calm Ganga waters"
-cover_badge: "Concept Slot 02 · Varanasi Venue Architecture Study"
-cover_caption: "Architectural light study — replace with Vishal's real hotel/palace celebration frame."
-cover_prompt: "Upload 4:5 lead couple frame from a Varanasi heritage celebration."
+  Designed for multi-day heritage hotel and palace weddings across Varanasi—pairing
+  architectural poise with deep emotional warmth across evening celebrations.
+cover_slug: "banarasi-silk-diya"
+cover_alt: "Hammered brass diya flickering beside crimson and gold brocade Banarasi silk and marigold petals"
+cover_badge: "Ritual & Venue Palette Study"
+cover_caption: "Crimson silk and natural flame study along carved dark stone."
 order: 2
 chapters:
-  - title: "Architectural Setting & Evening Dusk"
-    note: "Establishing the mood of the celebration venue as twilight settles over Kashi's sandstone and garden lawns."
+  - title: "Architectural Setting & Dawn Horizon"
+    note: "Establishing the mood of Kashi's historic riverfront before guests gather on terrace lawns."
     layout: "single"
     frames:
       - slug: "varanasi-ghats-dawn"
@@ -27,22 +26,26 @@ chapters:
         width: 1376
         height: 768
         ratio_class: "ratio-3-2"
-        badge: "Location Study"
-        caption: "Atmospheric establishing visual — replace with wide venue/baraat frame."
-  - title: "Baraat Rhythm & Intimate Portraiture"
-    note: "Balancing joyful procession movement with composed twilight portraits of the couple before evening festivities."
+        badge: "Establishing Frame"
+        caption: "Morning river mist softening sandstone heritage spires."
+  - title: "Twilight Lamps & Heritage Courtyard"
+    note: "Blending ambient stone arches and evening lamps into cohesive, timeless imagery."
     layout: "two-up"
     frames:
-      - slot_code: "STORY-02 · FRAME 02"
-        ratio: "4-5"
-        title: "Twilight Couple Portrait"
-        prompt: "Awaiting Vishal's unwatermarked evening portrait frame."
-        spec: "Upload 1600×2000px portrait"
-      - slot_code: "STORY-02 · FRAME 03"
-        ratio: "4-5"
-        title: "Joyful Baraat & Family Gathering"
-        prompt: "Awaiting Vishal's candid Baraat frame."
-        spec: "Upload 1600×2000px portrait"
+      - slug: "ganga-twilight-diyas"
+        alt: "Glowing brass oil lamps along sandstone ghat steps at dusk"
+        width: 1376
+        height: 768
+        ratio_class: "ratio-4-5"
+        badge: "Twilight Study"
+        caption: "Controlled shadow depth along dusk ghats."
+      - slug: "varanasi-courtyard-arch"
+        alt: "Carved sandstone arches lit by diagonal morning sunlight and rose petals"
+        width: 896
+        height: 1200
+        ratio_class: "ratio-4-5"
+        badge: "Courtyard Geometry"
+        caption: "Architectural framing in natural light."
   - title: "Bespoke Archival Preservation"
     note: "Every full wedding collection is crafted to live beyond phone screens in tactile ivory linen albums and keepsake boxes."
     layout: "single"
@@ -53,6 +56,6 @@ chapters:
         height: 768
         ratio_class: "ratio-16-9"
         badge: "Heirloom Presentation Concept"
-        caption: "Tactile ivory linen album and archival box craftsmanship."
+        caption: "Tactile ivory linen album and archival basalt keepsake craftsmanship."
 ---
-**Venue-Led Storytelling:** When Vishal uploads real multi-day galleries from celebrations across Varanasi hotels and riverside estates, updating the YAML front matter automatically populates both this essay and local venue SEO metadata.
+**Venue-Led Storytelling:** Designed for seamless presentation of real celebrations across Taj Ganges, BrijRama Palace, Guleria Kothi, and heritage estates across Uttar Pradesh.

@@ -1,5 +1,5 @@
 // ==============================================================================
-// NAVIGATION, HEADER, MOBILE DRAWER & STICKY DOCK
+// NAVIGATION, HEADER, MOBILE DRAWER & MONUMENTAL FOOTER
 // ==============================================================================
 
 .site-header {
@@ -11,34 +11,34 @@
   height: var(--header-height);
   display: flex;
   align-items: center;
-  transition: background-color 350ms var(--ease-editorial),
-              border-color 350ms var(--ease-editorial),
-              color 350ms var(--ease-editorial),
-              backdrop-filter 350ms var(--ease-editorial);
+  transition: background-color 420ms var(--ease-editorial),
+              border-color 420ms var(--ease-editorial),
+              color 420ms var(--ease-editorial),
+              backdrop-filter 420ms var(--ease-editorial);
 }
 
 .site-header--dark {
-  background: linear-gradient(180deg, rgba(17, 16, 15, 0.72) 0%, rgba(17, 16, 15, 0) 100%);
+  background: linear-gradient(180deg, rgba(11, 10, 9, 0.72) 0%, rgba(11, 10, 9, 0) 100%);
   color: var(--color-ivory);
   border-bottom: 1px solid rgba(198, 164, 109, 0.14);
 
   &.is-scrolled {
-    background: rgba(17, 16, 15, 0.92);
-    backdrop-filter: blur(12px);
-    -webkit-backdrop-filter: blur(12px);
+    background: rgba(11, 10, 9, 0.88);
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
     border-bottom-color: var(--line-gold);
   }
 }
 
 .site-header--light {
-  background: rgba(245, 240, 232, 0.9);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
+  background: rgba(244, 239, 230, 0.9);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
   color: var(--color-obsidian);
   border-bottom: 1px solid var(--line-dark);
 
   &.is-scrolled {
-    background: rgba(245, 240, 232, 0.96);
+    background: rgba(244, 239, 230, 0.96);
     border-bottom-color: rgba(120, 91, 46, 0.25);
   }
 }
@@ -54,7 +54,7 @@
 .brand-lockup {
   display: inline-flex;
   align-items: center;
-  gap: 0.75rem;
+  gap: 0.78rem;
   text-decoration: none;
   min-height: 44px;
   min-width: 0;
@@ -62,11 +62,16 @@
   &__seal {
     flex-shrink: 0;
     color: var(--color-gold);
+    transition: transform 500ms var(--ease-editorial);
 
     @media (max-width: 480px) {
       width: 32px;
       height: 32px;
     }
+  }
+
+  &:hover &__seal {
+    transform: rotate(18deg);
   }
 
   .site-header--light & &__seal {
@@ -84,28 +89,28 @@
     font-family: var(--font-serif);
     font-size: clamp(0.86rem, 1.35vw, 1.2rem);
     font-weight: 500;
-    letter-spacing: clamp(0.08em, 0.25vw, 0.16em);
+    letter-spacing: clamp(0.08em, 0.25vw, 0.18em);
     text-transform: uppercase;
   }
 
   &__city {
     margin-top: 0.16rem;
     font-size: clamp(0.55rem, 1vw, 0.625rem);
-    letter-spacing: clamp(0.12em, 0.3vw, 0.22em);
+    letter-spacing: clamp(0.12em, 0.3vw, 0.24em);
     text-transform: uppercase;
     opacity: 0.78;
   }
 }
 
 .site-nav {
-  @media (max-width: 900px) {
+  @media (max-width: 920px) {
     display: none;
   }
 
   &__list {
     display: flex;
     align-items: center;
-    gap: 2rem;
+    gap: 2.25rem;
     list-style: none;
     margin: 0;
     padding: 0;
@@ -115,13 +120,24 @@
     position: relative;
     display: inline-flex;
     align-items: center;
+    gap: 0.45rem;
     min-height: 44px;
-    font-size: 0.75rem;
+    font-size: 0.7rem;
     font-weight: 500;
-    letter-spacing: 0.18em;
+    letter-spacing: 0.2em;
     text-transform: uppercase;
     text-decoration: none;
-    opacity: 0.84;
+    opacity: 0.8;
+
+    &::before {
+      content: "";
+      width: 4px;
+      height: 4px;
+      border-radius: 50%;
+      background-color: var(--color-gold);
+      transform: scale(0);
+      transition: transform 300ms var(--ease-editorial);
+    }
 
     &::after {
       content: "";
@@ -132,8 +148,8 @@
       height: 1px;
       background-color: var(--color-gold);
       transform: scaleX(0);
-      transform-origin: left;
-      transition: transform 350ms var(--ease-editorial);
+      transform-origin: right;
+      transition: transform 420ms var(--ease-editorial);
     }
 
     &:hover,
@@ -142,7 +158,12 @@
 
       &::after {
         transform: scaleX(1);
+        transform-origin: left;
       }
+    }
+
+    &.is-active::before {
+      transform: scale(1);
     }
   }
 }
@@ -154,15 +175,14 @@
   min-height: 44px;
   padding: 0.45rem 0.9rem;
   background: transparent;
-  border: 1px solid currentColor;
-  border-color: var(--line-gold-strong);
+  border: 1px solid var(--line-gold-strong);
   cursor: pointer;
   font-size: 0.7rem;
   font-weight: 500;
   letter-spacing: 0.18em;
   text-transform: uppercase;
 
-  @media (max-width: 900px) {
+  @media (max-width: 920px) {
     display: inline-flex;
   }
 
@@ -177,7 +197,6 @@
       width: 100%;
       height: 1px;
       background-color: currentColor;
-      transition: transform 300ms var(--ease-editorial);
     }
   }
 }
@@ -216,7 +235,8 @@
   &__backdrop {
     position: absolute;
     inset: 0;
-    background: rgba(17, 16, 15, 0.75);
+    background: rgba(11, 10, 9, 0.85);
+    backdrop-filter: blur(8px);
   }
 
   &__panel {
@@ -231,6 +251,7 @@
     padding: 1.25rem var(--gutter) 2rem;
     background-color: var(--color-obsidian);
     color: var(--color-ivory);
+    animation: drawerSlideIn 420ms var(--ease-editorial) forwards;
   }
 
   &__top {
@@ -265,9 +286,10 @@
     a {
       display: flex;
       align-items: center;
+      justify-content: space-between;
       min-height: 54px;
       font-family: var(--font-serif);
-      font-size: 1.75rem;
+      font-size: 1.8rem;
       text-decoration: none;
 
       &[aria-current="page"] {
@@ -304,12 +326,25 @@
   }
 }
 
-// Footer
+@keyframes drawerSlideIn {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+// Monumental Obsidian Footer
 .site-footer {
+  position: relative;
+  overflow: hidden;
   background-color: var(--color-obsidian);
   color: var(--color-ivory);
   border-top: 1px solid var(--line-gold);
-  padding-top: clamp(3.5rem, 6vw, 5rem);
+  padding-top: clamp(4rem, 7vw, 6rem);
   padding-bottom: clamp(4.75rem, 6vw, 5.5rem);
 
   @media (max-width: 767px) {
@@ -317,10 +352,12 @@
   }
 
   &__top {
+    position: relative;
+    z-index: 1;
     display: grid;
     grid-template-columns: minmax(0, 1.4fr) repeat(2, minmax(0, 1fr));
     gap: 2.5rem 3rem;
-    padding-bottom: 2.5rem;
+    padding-bottom: 2.75rem;
     border-bottom: 1px solid var(--line-light);
 
     @media (max-width: 860px) {
@@ -332,7 +369,7 @@
     margin-top: 1.1rem;
     margin-bottom: 0.65rem;
     font-family: var(--font-serif);
-    font-size: 1.5rem;
+    font-size: 1.65rem;
     font-style: italic;
     color: var(--color-gold-soft);
   }
@@ -348,7 +385,7 @@
     font-family: var(--font-sans);
     font-size: 0.7rem;
     font-weight: 500;
-    letter-spacing: 0.2em;
+    letter-spacing: 0.22em;
     text-transform: uppercase;
     color: var(--color-gold);
   }
@@ -389,6 +426,8 @@
   }
 
   &__areas {
+    position: relative;
+    z-index: 1;
     padding: 1.5rem 0;
     border-bottom: 1px solid var(--line-light);
     font-size: 0.9rem;
@@ -401,6 +440,8 @@
   }
 
   &__bottom {
+    position: relative;
+    z-index: 1;
     display: flex;
     flex-wrap: wrap;
     justify-content: space-between;
@@ -408,5 +449,19 @@
     padding-top: 1.5rem;
     font-size: 0.85rem;
     color: var(--color-taupe-light);
+  }
+
+  &__monument {
+    margin-top: 2.5rem;
+    font-family: var(--font-serif);
+    font-size: clamp(2.4rem, 9.2vw, 8.2rem);
+    font-weight: 400;
+    line-height: 0.9;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    text-align: center;
+    color: rgba(244, 239, 230, 0.045);
+    user-select: none;
+    pointer-events: none;
   }
 }

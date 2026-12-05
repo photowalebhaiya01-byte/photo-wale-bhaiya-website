@@ -8,9 +8,10 @@ permalink: /
 {% assign h = site.data.home %}
 {% assign srv = site.data.services %}
 {% assign film_lead = site.data.films.items.first %}
+{% assign sorted_stories = site.stories | sort: "order" %}
 
-<!-- 01 · FULL-BLEED CINEMATIC HERO -->
-<section class="hero" aria-labelledby="hero-title">
+<!-- 01 · FULL-BLEED CINEMA HERO -->
+<section class="hero" aria-labelledby="hero-title" data-hero>
   <div class="hero__media" data-hero-media>
     <picture>
       <source
@@ -35,11 +36,15 @@ permalink: /
     </picture>
   </div>
   <div class="hero__scrim" aria-hidden="true"></div>
+  <div class="hero__frame-corners" aria-hidden="true">
+    <span></span><span></span><span></span><span></span>
+  </div>
 
   <div class="hero__content">
-    <p class="eyebrow eyebrow--gold">{{ h.hero.eyebrow }}</p>
+    <p class="eyebrow eyebrow--gold hero__eyebrow">{{ h.hero.eyebrow }}</p>
     <h1 id="hero-title" class="hero__title">
-      {{ h.hero.headline_prefix }} <em>{{ h.hero.headline_emphasis }}</em> {{ h.hero.headline_suffix }}
+      <span class="line-mask"><span class="line-mask__inner">{{ h.hero.headline_line_1 }}</span></span>
+      <span class="line-mask"><span class="line-mask__inner"><em>{{ h.hero.headline_line_2_prefix }}</em> {{ h.hero.headline_line_2_suffix }}</span></span>
     </h1>
     <p class="hero__sub">{{ h.hero.subheadline }}</p>
     <div class="hero__actions">
@@ -66,107 +71,110 @@ permalink: /
   </div>
 </div>
 
-<!-- 02 · EDITORIAL MANIFESTO (WARM IVORY) -->
-<section class="band band--ivory" id="manifesto-section" aria-labelledby="manifesto-heading">
+<!-- 02 · ASYMMETRIC EDITORIAL MANIFESTO (WARM CHARCOAL) -->
+<section class="band band--charcoal" id="manifesto-section" aria-labelledby="manifesto-heading">
   <div class="container">
-    <div class="manifesto reveal">
-      <span class="devanagari-accent" lang="hi">{{ h.manifesto.devanagari }}</span>
-      <p class="eyebrow eyebrow--muted">{{ h.manifesto.chapter }}</p>
-      <h2 id="manifesto-heading" class="manifesto__heading">{{ h.manifesto.heading }}</h2>
-      <hr class="hairline-rule hairline-rule--center">
-      <div class="manifesto__copy">
-        {% for para in h.manifesto.paragraphs %}
-        <p>{{ para }}</p>
-        {% endfor %}
-      </div>
-
-      <div class="manifesto__pillars">
-        {% for p in h.manifesto.principles %}
-        <div class="manifesto__pillar">
-          <span class="manifesto__pillar-num">{{ p.number }}</span>
-          <h3>{{ p.title }}</h3>
-          <p>{{ p.detail }}</p>
-        </div>
-        {% endfor %}
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- 03 · CURATED VISUAL NARRATIVES (SANDSTONE LINEN) -->
-<section class="band band--sandstone" aria-labelledby="stories-heading">
-  <div class="container">
-    <div class="section-header reveal">
-      <div class="section-header__main">
-        <p class="eyebrow eyebrow--muted">{{ h.stories_preview.chapter }}</p>
-        <h2 id="stories-heading">{{ h.stories_preview.heading }}</h2>
-        <p class="section-header__lead">{{ h.stories_preview.lead }}</p>
-      </div>
-      <a class="text-link" href="{{ h.stories_preview.cta_url | relative_url }}">{{ h.stories_preview.cta_label }} &rarr;</a>
-    </div>
-
-    <div class="story-showcase-grid">
-      <article class="story-card reveal">
+    <div class="manifesto-editorial">
+      <div class="manifesto-editorial__media reveal">
         {% include picture.html
-          slug=h.stories_preview.ritual_study.image_slug
-          alt=h.stories_preview.ritual_study.image_alt
-          width=h.stories_preview.ritual_study.width
-          height=h.stories_preview.ritual_study.height
+          slug=h.manifesto.image.slug
+          alt=h.manifesto.image.alt
+          width=h.manifesto.image.width
+          height=h.manifesto.image.height
           ratio_class="ratio-4-5"
-          badge="Concept Slot 01 · Ritual Palette"
+          badge="Kashi Dawn Light"
           lightbox=true
-          lightbox_group="home-showcase"
-          caption=h.stories_preview.ritual_study.caption %}
-        <div class="story-card__meta">
-          <span class="eyebrow eyebrow--muted eyebrow--tight">Heritage Ghat Story Blueprint</span>
-          <span class="status-pill status-pill--light">Awaiting Collection</span>
+          lightbox_group="home-manifesto"
+          caption=h.manifesto.image.caption %}
+      </div>
+
+      <div class="manifesto-editorial__content reveal">
+        <span class="manifesto-editorial__watermark" lang="hi" aria-hidden="true">{{ h.manifesto.devanagari }}</span>
+        <p class="eyebrow eyebrow--gold">{{ h.manifesto.chapter }}</p>
+        <h2 id="manifesto-heading" class="manifesto-editorial__heading">{{ h.manifesto.heading }}</h2>
+        <hr class="hairline-rule">
+        <div class="manifesto-editorial__body">
+          {% for para in h.manifesto.paragraphs %}
+          <p>{{ para }}</p>
+          {% endfor %}
         </div>
-        <h3 class="story-card__title">
-          <a href="{{ '/stories/heritage-ghat-wedding-concept/' | relative_url }}">{{ h.stories_preview.ritual_study.title }}</a>
-        </h3>
-        <p class="story-card__desc">{{ h.stories_preview.ritual_study.subtitle }}</p>
-        <a class="text-link" href="{{ '/stories/heritage-ghat-wedding-concept/' | relative_url }}">Open Story Blueprint &rarr;</a>
-      </article>
 
-      <div class="story-showcase-stack">
-        <article class="story-card reveal">
-          {% include picture.html
-            slug=h.stories_preview.showcase_album.image_slug
-            alt=h.stories_preview.showcase_album.image_alt
-            width=h.stories_preview.showcase_album.width
-            height=h.stories_preview.showcase_album.height
-            ratio_class="ratio-3-2"
-            badge="Heirloom Print Application"
-            lightbox=true
-            lightbox_group="home-showcase"
-            caption=h.stories_preview.showcase_album.caption %}
-          <div class="story-card__meta">
-            <span class="eyebrow eyebrow--muted eyebrow--tight">Archival Keepsake Craft</span>
-            <span class="status-pill status-pill--light">Varanasi Atelier</span>
+        <div class="manifesto-editorial__pillars">
+          {% for p in h.manifesto.principles %}
+          <div class="manifesto-editorial__pillar">
+            <span class="manifesto-editorial__pillar-num">{{ p.number }}</span>
+            <h3>{{ p.title }}</h3>
+            <p>{{ p.detail }}</p>
           </div>
-          <h3 class="story-card__title">
-            <a href="{{ '/stories/palace-celebration-concept/' | relative_url }}">{{ h.stories_preview.showcase_album.title }}</a>
-          </h3>
-          <p class="story-card__desc">{{ h.stories_preview.showcase_album.subtitle }}</p>
-          <a class="text-link" href="{{ '/stories/palace-celebration-concept/' | relative_url }}">Explore Heritage Essay Format &rarr;</a>
-        </article>
-
-        <aside class="editorial-index-callout reveal">
-          <span class="eyebrow eyebrow--muted eyebrow--tight">Portfolio Slot 03 · Intimate Narrative</span>
-          <h3>Intimate Kashi Rituals &amp; Dawn Portraits</h3>
-          <p class="editorial-index-callout__desc">
-            Every published story unfolds in sequential chapters—morning calm, ritual intensity, sacred Pheras, and archival portraiture—free of watermarks.
-          </p>
-          <div class="cta-row editorial-index-callout__cta">
-            <a class="text-link" href="{{ '/stories/intimate-banaras-elopement-concept/' | relative_url }}">Inspect Slot 03 Blueprint &rarr;</a>
-          </div>
-        </aside>
+          {% endfor %}
+        </div>
       </div>
     </div>
   </div>
 </section>
 
-<!-- 04 · SERVICES MATRIX (OBSIDIAN CHARCOAL) -->
+<!-- 03 · HORIZONTAL EXHIBITION FILMSTRIP & STORY LEDGER (COLLECTOR IVORY) -->
+<section class="band band--ivory" aria-labelledby="stories-heading">
+  <div class="container">
+    <div class="filmstrip-header reveal">
+      <div class="section-header__main">
+        <p class="eyebrow eyebrow--muted">{{ h.filmstrip.chapter }}</p>
+        <h2 id="stories-heading">{{ h.filmstrip.heading }}</h2>
+        <p class="section-header__lead">{{ h.filmstrip.lead }}</p>
+      </div>
+      <div class="filmstrip-header__controls" aria-label="Scroll lookbook strip">
+        <button type="button" class="filmstrip-btn" aria-label="Scroll left" data-strip-prev>&larr;</button>
+        <button type="button" class="filmstrip-btn" aria-label="Scroll right" data-strip-next>&rarr;</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="filmstrip-track" data-filmstrip role="region" aria-label="Varanasi Exhibition Lookbook">
+    {% for plate in h.filmstrip.plates %}
+    <article class="filmstrip-item filmstrip-item--{{ plate.orientation }} reveal">
+      {% if plate.orientation == "portrait" %}
+        {% assign ratio_cls = "ratio-4-5" %}
+      {% else %}
+        {% assign ratio_cls = "ratio-3-2" %}
+      {% endif %}
+      {% include picture.html
+        slug=plate.slug
+        alt=plate.alt
+        width=plate.width
+        height=plate.height
+        ratio_class=ratio_cls
+        priority=true
+        lightbox=true
+        lightbox_group="home-filmstrip"
+        caption=plate.title %}
+      <div class="filmstrip-item__meta">
+        <div>
+          <h3 class="filmstrip-item__title">{{ plate.title }}</h3>
+          <p class="filmstrip-item__sub">{{ plate.subtitle }}</p>
+        </div>
+        <span class="filmstrip-item__index">{{ plate.index }}</span>
+      </div>
+    </article>
+    {% endfor %}
+  </div>
+
+  <div class="container">
+    <div class="essay-ledger reveal" aria-label="Curated Multi-Chapter Essay Blueprints">
+      {% for story in sorted_stories %}
+      <a class="essay-row" href="{{ story.url | relative_url }}">
+        <span class="essay-row__num">0{{ forloop.index }}</span>
+        <div>
+          <span class="essay-row__meta">{{ story.location_tag }} · {{ story.frame_target }}</span>
+          <div class="essay-row__title">{{ story.title }}</div>
+        </div>
+        <span class="essay-row__arrow">Inspect Essay &rarr;</span>
+      </a>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<!-- 04 · INTERACTIVE DISCIPLINES SHOWCASE (OBSIDIAN) -->
 <section class="band band--obsidian" aria-labelledby="services-heading">
   <div class="container">
     <div class="section-header reveal">
@@ -178,40 +186,57 @@ permalink: /
       <a class="btn btn--gold-outline" href="{{ '/inquire/' | relative_url }}">Check Availability</a>
     </div>
 
-    <div class="services-ledger">
-      {% for item in srv.confirmed %}
-      <article class="service-row reveal">
-        <div>
-          <div class="service-row__top">
-            <span class="service-row__num">{{ item.index }}</span>
-            <span class="service-row__sub">{{ item.subtitle }}</span>
+    <div class="discipline-showcase" data-discipline-showcase>
+      <div class="discipline-showcase__list">
+        {% for item in srv.confirmed %}
+        <article class="discipline-row reveal{% if forloop.first %} is-active{% endif %}" data-discipline-row="{{ forloop.index0 }}">
+          <div class="discipline-row__head">
+            <span class="discipline-row__num">{{ item.index }}</span>
+            <span class="discipline-row__sub">{{ item.subtitle }}</span>
           </div>
-          <h3 class="service-row__title">{{ item.title }}</h3>
-          <p class="service-row__desc">{{ item.summary }}</p>
-        </div>
-        <div>
-          <p class="service-row__note">{{ item.deliverable_note }}</p>
-          <a class="text-link link-gold" href="{{ item.link_url | relative_url }}">{{ item.link_label }} &rarr;</a>
-        </div>
-      </article>
-      {% endfor %}
-    </div>
-
-    <div class="services-consultation reveal">
-      <div class="services-consultation__head">
-        <span class="eyebrow eyebrow--gold">Additional Commissions</span>
-        <h3>{{ srv.consultation_based.heading }}</h3>
-        <p>{{ srv.consultation_based.note }}</p>
-      </div>
-      <div class="services-consultation__grid">
-        {% for c in srv.consultation_based.items %}
-        <div>
-          <span class="services-consultation__badge">{{ c.status }}</span>
-          <h4>{{ c.title }}</h4>
-          <p class="consultation-desc">{{ c.description }}</p>
-          <a class="text-link link-ivory" href="{{ c.link_url | relative_url }}">{{ c.link_label }} &rarr;</a>
-        </div>
+          <h3 class="discipline-row__title">{{ item.title }}</h3>
+          <p class="discipline-row__desc">{{ item.summary }}</p>
+          <div class="discipline-row__foot">
+            <span>{{ item.deliverable_note }}</span>
+            <a class="text-link link-gold" href="{{ item.link_url | relative_url }}">{{ item.link_label }} &rarr;</a>
+          </div>
+        </article>
         {% endfor %}
+
+        <div class="services-consultation reveal">
+          <div class="services-consultation__head">
+            <span class="eyebrow eyebrow--gold">Additional Commissions</span>
+            <h3>{{ srv.consultation_based.heading }}</h3>
+            <p>{{ srv.consultation_based.note }}</p>
+          </div>
+          <div class="services-consultation__grid">
+            {% for c in srv.consultation_based.items %}
+            <div>
+              <span class="services-consultation__badge">{{ c.status }}</span>
+              <h4>{{ c.title }}</h4>
+              <p class="consultation-desc">{{ c.description }}</p>
+              <a class="text-link link-ivory" href="{{ c.link_url | relative_url }}">{{ c.link_label }} &rarr;</a>
+            </div>
+            {% endfor %}
+          </div>
+        </div>
+      </div>
+
+      <div class="discipline-showcase__preview" aria-hidden="true">
+        <div class="discipline-showcase__stage">
+          {% assign disc_slugs = "banarasi-silk-diya,cinema-lens-study,mandap-jasmine-brass,varanasi-courtyard-arch" | split: "," %}
+          {% assign disc_alts = "Banarasi silk and diya wedding study,Anamorphic cinema camera and film reels,Mandap jasmine and brass kalash detail,Varanasi sandstone courtyard morning portrait light" | split: "," %}
+          {% for slug in disc_slugs %}
+          <div class="discipline-showcase__slide{% if forloop.first %} is-active{% endif %}" data-discipline-slide="{{ forloop.index0 }}">
+            <picture>
+              <source type="image/avif" srcset="{{ '/assets/images/brand/' | append: slug | append: '.avif' | relative_url }}">
+              <source type="image/webp" srcset="{{ '/assets/images/brand/' | append: slug | append: '.webp' | relative_url }}">
+              <img src="{{ '/assets/images/brand/' | append: slug | append: '.jpg' | relative_url }}" alt="{{ disc_alts[forloop.index0] }}" width="896" height="1200" loading="lazy" decoding="async">
+            </picture>
+          </div>
+          {% endfor %}
+        </div>
+        <p class="discipline-showcase__stage-caption" data-discipline-caption>{{ srv.confirmed.first.title }} — {{ srv.confirmed.first.subtitle }}</p>
       </div>
     </div>
   </div>
@@ -245,7 +270,7 @@ permalink: /
               sizes="(max-width: 900px) 100vw, 60vw">
             <img
               src="{{ '/assets/images/brand/' | append: film_lead.poster_image | append: '.jpg' | relative_url }}"
-              alt="16:9 cinema poster frame overlooking Varanasi ghats at dawn"
+              alt="Twilight along Varanasi sandstone ghat steps lit by brass diyas"
               width="1376"
               height="768"
               loading="lazy"
@@ -253,7 +278,7 @@ permalink: /
           </picture>
           <span class="film-poster-btn__overlay">
             <span class="film-poster-btn__play" aria-hidden="true">&#9654;</span>
-            <span class="film-poster-btn__label">Click to Open Screening Room</span>
+            <span class="film-poster-btn__label">Click to Enter Screening Room</span>
           </span>
         </button>
       </div>
@@ -274,7 +299,7 @@ permalink: /
   </div>
 </section>
 
-<!-- 06 · MEET VISHAL KUMAR (WARM IVORY) -->
+<!-- 06 · MEET VISHAL KUMAR (COLLECTOR IVORY) -->
 <section class="band band--ivory" aria-labelledby="founder-heading">
   <div class="container">
     <div class="split-asymmetric">
@@ -315,7 +340,7 @@ permalink: /
   </div>
 </section>
 
-<!-- 07 · KASHI LIGHT & SEASONAL MASTERY (SANDSTONE LINEN) -->
+<!-- 07 · ARCHITECTURAL TRIPTYCH — KASHI LIGHT & SEASONAL MASTERY (SANDSTONE) -->
 <section class="band band--sandstone" aria-labelledby="kashi-heading">
   <div class="container">
     <div class="section-header reveal">
@@ -328,10 +353,10 @@ permalink: /
       <a class="text-link" href="{{ '/wedding-photography/' | relative_url }}">Varanasi Wedding Guide &rarr;</a>
     </div>
 
-    <div class="heritage-cards">
+    <div class="architectural-triptych">
       {% for card in h.varanasi_mastery.cards %}
-      <article class="heritage-card reveal">
-        <span class="heritage-card__roman">{{ card.index }}</span>
+      <article class="triptych-col reveal">
+        <span class="triptych-col__numeral">{{ card.index }}</span>
         <h3>{{ card.title }}</h3>
         <p>{{ card.text }}</p>
       </article>
@@ -350,9 +375,9 @@ permalink: /
         <h2 id="reviews-heading">Reflections From Families We Documented</h2>
       </div>
     </div>
-    <div class="grid-2">
+    <div class="architectural-triptych">
       {% for review in site.data.testimonials.published %}
-      <blockquote class="heritage-card review-quote reveal">
+      <blockquote class="triptych-col review-quote reveal">
         <p class="review-quote__text">“{{ review.quote }}”</p>
         <footer class="review-quote__meta">
           <strong>{{ review.couple }}</strong> · {{ review.celebration }} · {{ review.location }}

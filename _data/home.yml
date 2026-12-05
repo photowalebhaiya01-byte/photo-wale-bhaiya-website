@@ -1,8 +1,8 @@
 hero:
   eyebrow: "Varanasi · Wedding Photography & Cinema"
-  headline_prefix: "Sacred Vows."
-  headline_emphasis: "Eternal"
-  headline_suffix: "Frames."
+  headline_line_1: "Sacred Vows."
+  headline_line_2_prefix: "Eternal"
+  headline_line_2_suffix: "Frames."
   subheadline: >-
     Intimate editorial wedding photography and atmospheric cinema rooted in
     Kashi's timeless light—crafted with personal warmth by Vishal Kumar.
@@ -10,7 +10,7 @@ hero:
     label: "Explore Stories"
     url: "/stories/"
   secondary_cta:
-    label: "Check Your Date"
+    label: "Reserve Dates"
     url: "/inquire/"
   image:
     slug: "varanasi-ghats-dawn"
@@ -18,11 +18,11 @@ hero:
     width: 1376
     height: 768
     is_concept: true
-    concept_badge: "Concept Visual · Replace with Vishal's Lead Wedding Frame"
+    concept_badge: "Atmospheric Kashi Frame · Lead Couple Portfolio Updating"
 
 manifesto:
   chapter: "02 · Editorial Philosophy"
-  devanagari: "काशी · स्मृति"
+  devanagari: "काशी"
   heading: "True Emotion Never Fades With Trends"
   paragraphs:
     - >-
@@ -33,44 +33,83 @@ manifesto:
       quiet editorial composition and the approachable warmth of family trust—preserving
       unguarded tears, sacred chants along the ghats, and fleeting generational glances
       without artificial watermarks or staged spectacle.
+  image:
+    slug: "varanasi-courtyard-arch"
+    alt: "Golden dawn sunlight pouring through carved sandstone arches of a Varanasi heritage courtyard onto scattered rose petals"
+    width: 896
+    height: 1200
+    caption: "Morning Courtyard Study · Varanasi Heritage Light"
   principles:
     - number: "01"
       title: "Emotion Before Poses"
       detail: "Unscripted laughter, quiet prayers, and unguarded family embrace take precedence over rigid checklists."
     - number: "02"
       title: "Calmly Protective Presence"
-      detail: "True to the name 'Bhaiya', we move alongside families with respectful patience during emotional, fast-moving rituals."
+      detail: "True to the name 'Bhaiya', we move alongside families with respectful patience during emotional rituals."
     - number: "03"
       title: "Archival Color Fidelity"
       detail: "Honest Indian skin tones, Banarasi silk richness, and clean deep shadows built to age gracefully in linen albums."
 
-stories_preview:
-  chapter: "03 · Curated Visual Narratives"
-  heading: "Stories Told in Full Breath"
+filmstrip:
+  chapter: "03 · Visual Anthology"
+  heading: "Curated Exhibition Studies"
   lead: >-
-    Rather than isolated social clips, each celebration is curated as a cohesive
-    multi-chapter essay—honoring morning calm, ritual intensity, and quiet portraiture.
-  cta_label: "View Story Blueprints"
+    Light, architecture, sacred flame, and tactile heirloom craft across Varanasi.
+    Private full-day couple galleries from Vishal's archives are shared directly during consultation.
+  cta_label: "Explore Full Essays"
   cta_url: "/stories/"
-  showcase_album:
-    title: "Bespoke Archival Presentation"
-    subtitle: "Heirloom linen-bound keepsake volumes & basalt archival storage concept"
-    image_slug: "heirloom-linen-album"
-    image_alt: "Ivory linen wedding album embossed in gold foil reading PHOTO WALE BHAIYA Varanasi beside a dark basalt keepsake box"
-    width: 1376
-    height: 768
-    caption: "Brand Presentation Concept · Tactile Heirloom Volume"
-  ritual_study:
-    title: "Ritual Palette & Natural Light Study"
-    subtitle: "Warm brass flame, crimson Banarasi silk, and marigold stillness—visual tone study awaiting couple portfolios"
-    image_slug: "banarasi-silk-diya"
-    image_alt: "Hammered brass diya flickering beside crimson and gold brocade Banarasi silk and marigold petals on dark stone"
-    width: 896
-    height: 1200
-    caption: "Tone & Atmosphere Study · Awaiting Unwatermarked Couple Frame"
+  plates:
+    - index: "01"
+      orientation: "portrait"
+      slug: "banarasi-silk-diya"
+      alt: "Hammered brass diya flickering beside crimson and gold brocade Banarasi silk and marigold petals"
+      width: 896
+      height: 1200
+      title: "Crimson & Brass Stillness"
+      subtitle: "Ritual Firelight · Kashi"
+    - index: "02"
+      orientation: "landscape"
+      slug: "ganga-twilight-diyas"
+      alt: "Twilight along Varanasi sandstone ghat steps lit by glowing brass oil lamps overlooking calm dark river water"
+      width: 1376
+      height: 768
+      title: "Dusk Along the Steps"
+      subtitle: "Twilight Ganga Reflections"
+    - index: "03"
+      orientation: "portrait"
+      slug: "mandap-jasmine-brass"
+      alt: "Ivory silk mandap drape with cascading fresh mogra jasmine, marigold garlands, and engraved brass kalash"
+      width: 896
+      height: 1200
+      title: "Mogra, Silk & Kalash"
+      subtitle: "Mandap Sacred Textures"
+    - index: "04"
+      orientation: "landscape"
+      slug: "heirloom-linen-album"
+      alt: "Ivory linen wedding album embossed in gold foil reading PHOTO WALE BHAIYA Varanasi beside a dark keepsake box"
+      width: 1376
+      height: 768
+      title: "Heirloom Linen Editions"
+      subtitle: "Tactile Archival Keepsakes"
+    - index: "05"
+      orientation: "portrait"
+      slug: "varanasi-courtyard-arch"
+      alt: "Morning sunlight streaming through carved sandstone courtyard arches onto scattered rose petals"
+      width: 896
+      height: 1200
+      title: "Cusped Stone & Dawn Rays"
+      subtitle: "Heritage Palace Light"
+    - index: "06"
+      orientation: "landscape"
+      slug: "cinema-lens-study"
+      alt: "Matte black cinema camera rig with anamorphic lens and brass film reels beside handwritten paper on slate stone"
+      width: 1376
+      height: 923
+      title: "Anamorphic Storytelling"
+      subtitle: "4K Narrative Cinema Rig"
 
 founder_preview:
-  chapter: "05 · Founder & Studio Ethos"
+  chapter: "06 · Founder & Studio Ethos"
   heading: "Vishal Kumar — Rooted in Varanasi"
   subheading: "35K+ Cultural Voice Meets Quiet Wedding Restraint"
   body: >-
@@ -92,7 +131,7 @@ founder_preview:
     caption: "Studio Craft Study · Replace with Candid Portrait of Vishal"
 
 varanasi_mastery:
-  chapter: "06 · Local Craft & Seasonality"
+  chapter: "07 · Local Craft & Seasonality"
   devanagari: "बनारस · प्रकाश"
   heading: "Navigating Kashi's Light, Ghats & Celebrations"
   intro: >-

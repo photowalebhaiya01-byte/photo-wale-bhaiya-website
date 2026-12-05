@@ -16,7 +16,7 @@ permalink: /wedding-films/
     <div class="section-header reveal">
       <div class="section-header__main">
         <p class="eyebrow eyebrow--gold">Click-to-Play Theater</p>
-        <h2 id="screening-list-heading">Curated Screening Slots</h2>
+        <h2 id="screening-list-heading">Curated Screening Room</h2>
         <p class="section-header__lead">
           Films open inside an uninterrupted obsidian theater only when you click play—preserving
           mobile bandwidth and calm viewing focus.
@@ -25,10 +25,8 @@ permalink: /wedding-films/
     </div>
 
     <div class="grid-2">
-      {% for film in site.data.films.items %}
-      {% unless film.id == "film-slot-03" %}
+      {% for film in site.data.films.items limit: 2 %}
       <article class="film-card reveal">
-        {% if film.poster_image and film.poster_image != "" %}
         <button
           type="button"
           class="film-poster-btn"
@@ -51,22 +49,6 @@ permalink: /wedding-films/
             <span class="film-poster-btn__label">Open Screening</span>
           </span>
         </button>
-        {% else %}
-        <button
-          type="button"
-          class="film-poster-btn film-poster-btn--plate"
-          data-film-trigger
-          data-cursor="play"
-          data-film-title="{{ film.title | escape }}"
-          data-film-location="{{ film.location | escape }}"
-          data-film-summary="{{ film.summary | escape }}"
-          data-video-type="{{ film.video_type }}"
-          data-video-id="{{ film.video_id }}"
-          data-mp4-url="{{ film.mp4_url }}"
-          aria-label="Preview cinema slot: {{ film.title | escape }}">
-          {% include placeholder-plate.html ratio="16-9" tone="dark" slot_code=film.slot_code title=film.title prompt=film.slot_prompt %}
-        </button>
-        {% endif %}
 
         <div class="film-card__meta">
           <p class="eyebrow eyebrow--gold eyebrow--tight">{{ film.location }} · {{ film.duration }}</p>
@@ -75,7 +57,6 @@ permalink: /wedding-films/
           <p class="film-card__audio">{{ film.audio_note }}</p>
         </div>
       </article>
-      {% endunless %}
       {% endfor %}
     </div>
   </div>
@@ -83,23 +64,41 @@ permalink: /wedding-films/
 
 <section class="band band--obsidian" aria-labelledby="reel-architecture-heading">
   <div class="container">
+    {% assign craft_film = site.data.films.items.last %}
     <div class="split-asymmetric">
-      <div class="reveal reel-frame-wrap">
-        {% assign reel = site.data.films.items | where: "id", "film-slot-03" | first %}
-        {% include placeholder-plate.html ratio="9-16" tone="dark" slot_code=reel.slot_code title=reel.title prompt=reel.slot_prompt spec="Zero text stickers · Clean portrait export" %}
+      <div class="reveal">
+        <button
+          type="button"
+          class="film-poster-btn"
+          data-film-trigger
+          data-cursor="play"
+          data-film-title="{{ craft_film.title | escape }}"
+          data-film-location="{{ craft_film.location | escape }}"
+          data-film-summary="{{ craft_film.summary | escape }}"
+          data-video-type="{{ craft_film.video_type }}"
+          data-video-id="{{ craft_film.video_id }}"
+          data-mp4-url="{{ craft_film.mp4_url }}"
+          aria-label="Open screening room for {{ craft_film.title | escape }}">
+          <picture>
+            <source type="image/avif" srcset="{{ '/assets/images/brand/' | append: craft_film.poster_image | append: '.avif' | relative_url }}">
+            <source type="image/webp" srcset="{{ '/assets/images/brand/' | append: craft_film.poster_image | append: '.webp' | relative_url }}">
+            <img src="{{ '/assets/images/brand/' | append: craft_film.poster_image | append: '.jpg' | relative_url }}" alt="Boutique cinema camera with anamorphic prime lens and brass film reels" width="1376" height="923" loading="lazy" decoding="async">
+          </picture>
+          <span class="film-poster-btn__overlay">
+            <span class="film-poster-btn__play" aria-hidden="true">&#9654;</span>
+            <span class="film-poster-btn__label">Open Screening</span>
+          </span>
+        </button>
       </div>
       <div class="reveal">
-        <p class="eyebrow eyebrow--gold">Mobile Highlight Cuts</p>
-        <h2 id="reel-architecture-heading">Vertical Highlights Without Viral Clutter</h2>
+        <p class="eyebrow eyebrow--gold">Anamorphic &amp; Ambient Sound</p>
+        <h2 id="reel-architecture-heading">{{ craft_film.title }}</h2>
         <hr class="hairline-rule">
         <p class="copy-muted-dark">
-          Short vertical films crafted for families and couples—graded for cohesive natural color
-          without loud text banners, clickbait hook captions, or watermark clutter across faces.
+          {{ craft_film.summary }} Short highlight cuts and multi-minute wedding
+          films are graded cleanly without viral hook text banners or intrusive camera rigs.
         </p>
-        <p class="copy-muted-dark">
-          To view recent wedding reels or discuss multi-camera cinema coverage for your celebration,
-          connect directly with Vishal on WhatsApp.
-        </p>
+        <p class="copy-gold-soft">{{ craft_film.audio_note }}</p>
         <div class="cta-row">
           <a class="btn btn--gold-solid" href="{{ '/inquire/?service=Cinematic+Wedding+Film' | relative_url }}">Inquire About Wedding Films</a>
           <a class="btn btn--outline-light" href="{{ site.brand.social.instagram_studio_url }}" target="_blank" rel="noopener noreferrer">

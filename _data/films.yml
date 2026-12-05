@@ -4,19 +4,17 @@ lead: >-
   Real voices, sacred mantras, river breeze, and unhurried editing rhythm.
   Films open in a quiet obsidian theater on click—never forcing unexpected sound.
 
-# To activate a real film: set `status: published`, supply `video_type` ("youtube" | "vimeo" | "mp4"),
-# and provide `video_id` or `mp4_url`, plus a clean 16:9 poster image in `poster_slug` / `poster_path`.
 items:
   - id: "film-slot-01"
     status: "concept"
-    title: "Kashi Dawn & Evening Vows — Cinema Showreel Slot"
-    duration: "Awaiting Clean Master Export"
+    title: "Kashi Dawn & Evening Vows — Cinema Showreel"
+    duration: "Private Screening Preview"
     location: "Varanasi, Uttar Pradesh"
     audio_note: "Original Ceremony Audio & Ambient Bansuri Direction"
     summary: >-
-      Screening slot reserved for Vishal's flagship 1080p/4K wedding highlight
-      film without social hook stickers or heavy background drops.
-    poster_image: "varanasi-ghats-dawn"
+      Flagship narrative cinema reel crafted around ambient ghat chanting,
+      river reflections, and genuine family soundbites without harsh audio drops.
+    poster_image: "ganga-twilight-diyas"
     poster_is_concept: true
     video_type: ""
     video_id: ""
@@ -25,33 +23,29 @@ items:
   - id: "film-slot-02"
     status: "concept"
     title: "Multi-Day Heritage Celebration — Narrative Short Film"
-    duration: "Awaiting Clean Master Export"
-    location: "Varanasi Heritage Venue"
+    duration: "Editorial Director Cut"
+    location: "Varanasi Heritage Courtyard"
     audio_note: "Natural Vows & Family Soundbites"
     summary: >-
-      Long-form editorial trailer showcasing morning rituals, emotional Vidaai
-      moments, and intimate portrait frames.
-    poster_image: ""
+      Long-form editorial trailer showcasing morning courtyard light, unscripted
+      rituals, and intimate sunset portraits.
+    poster_image: "varanasi-ghats-dawn"
     poster_is_concept: true
-    slot_code: "FILM-02 · 16:9 POSTER"
-    slot_prompt: "Upload clean 16:9 film still (1920×1080) and Vimeo/YouTube/MP4 URL in _data/films.yml"
     video_type: ""
     video_id: ""
     mp4_url: ""
 
   - id: "film-slot-03"
     status: "concept"
-    title: "Vertical Highlight Reel — Editorial Cut"
-    duration: "Awaiting Clean Master Export"
-    location: "Ghat & Courtyard Rituals"
-    audio_note: "Ambient Rhythm · Zero Viral Hook Overlays"
+    title: "Behind the Anamorphic Lens — Craft & Sound"
+    duration: "Studio Cinema Philosophy"
+    location: "Kashi Studio & Location"
+    audio_note: "Handheld Intimacy · Zero Intrusive Lighting"
     summary: >-
-      Dedicated portrait-format highlight cut designed for mobile storytelling
-      without diagonal watermarks or clickbait caption banners.
-    poster_image: ""
+      How minimal prime-lens movement preserves emotional privacy around the
+      mandap and sacred evening rituals.
+    poster_image: "cinema-lens-study"
     poster_is_concept: true
-    slot_code: "REEL-01 · 9:16 VERTICAL"
-    slot_prompt: "Upload clean 9:16 cinema still (1080×1920) and vertical MP4 link in _data/films.yml"
     video_type: ""
     video_id: ""
     mp4_url: ""

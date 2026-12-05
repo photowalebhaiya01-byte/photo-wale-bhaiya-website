@@ -13,66 +13,96 @@ permalink: /wedding-photography/
 ---
 <section class="band band--ivory" aria-labelledby="ritual-approach-heading">
   <div class="container">
-    <div class="split-asymmetric">
-      <div class="reveal">
-        {% include picture.html
-          slug="banarasi-silk-diya"
-          alt="Warm brass lamp and Banarasi crimson silk brocade with marigold flowers"
-          width=896
-          height=1200
-          ratio_class="ratio-4-5"
-          badge="Ritual Light Study"
-          lightbox=true
-          lightbox_group="wedding-page"
-          caption="Natural candlelight & crimson brocade fidelity — awaiting Vishal's unwatermarked ceremony frames." %}
+    <div class="section-header reveal">
+      <div class="section-header__main">
+        <p class="eyebrow eyebrow--muted">Interactive Ritual Monograph</p>
+        <h2 id="ritual-approach-heading">Every Ceremony Holds Its Own Tempo</h2>
+        <p class="section-header__lead">
+          Select each wedding chapter below to explore how light, proximity, and patience shift across a multi-day celebration.
+        </p>
+      </div>
+    </div>
+
+    <div class="ritual-switcher reveal" data-ritual-switcher>
+      <div class="ritual-switcher__tabs" role="tablist" aria-label="Wedding ceremony chapters">
+        <button type="button" class="ritual-switcher__tab is-active" role="tab" aria-selected="true" data-ritual-tab="0">
+          <span class="ritual-switcher__num">01 · Dawn &amp; Preparation</span>
+          <span class="ritual-switcher__title">Morning Calm &amp; Courtyard Rays</span>
+          <p class="ritual-switcher__desc">Unobtrusive window-light framing—preserving quiet family hugs, textile folds, and heirloom details.</p>
+        </button>
+
+        <button type="button" class="ritual-switcher__tab" role="tab" aria-selected="false" data-ritual-tab="1">
+          <span class="ritual-switcher__num">02 · Color &amp; Rituals</span>
+          <span class="ritual-switcher__title">Haldi, Marigold &amp; Heritage Courtyards</span>
+          <p class="ritual-switcher__desc">Warm turmeric energy and candid blessings captured with balanced highlights and natural skin fidelity.</p>
+        </button>
+
+        <button type="button" class="ritual-switcher__tab" role="tab" aria-selected="false" data-ritual-tab="2">
+          <span class="ritual-switcher__num">03 · Mandap &amp; Vows</span>
+          <span class="ritual-switcher__title">Sacred Offerings, Silk &amp; Mantras</span>
+          <p class="ritual-switcher__desc">Respectful distance around the mandap—never interrupting sacred prayers with harsh commercial strobes.</p>
+        </button>
+
+        <button type="button" class="ritual-switcher__tab" role="tab" aria-selected="false" data-ritual-tab="3">
+          <span class="ritual-switcher__num">04 · Twilight &amp; Vidaai</span>
+          <span class="ritual-switcher__title">Diyas, Deep Shadows &amp; Quiet Tears</span>
+          <p class="ritual-switcher__desc">Intimate evening warmth, riverfront stillness, and unguarded emotional farewells crafted to endure decades.</p>
+        </button>
       </div>
 
-      <div class="reveal">
-        <p class="eyebrow eyebrow--muted">Ritual-by-Ritual Approach</p>
-        <h2 id="ritual-approach-heading">Every Ceremony Holds Its Own Tempo</h2>
-        <hr class="hairline-rule">
-        <p>
-          Indian weddings move across wildly shifting lighting and emotional
-          temperatures in a single day. Our craft adapts smoothly without turning
-          sacred family moments into staged studio sets.
-        </p>
-
-        <div class="heritage-cards heritage-cards--ritual">
-          <div class="heritage-card heritage-card--padded-sm">
-            <h3>Morning Calm, Haldi &amp; Mehendi</h3>
-            <p>Unobtrusive candid storytelling in daylight courtyards—preserving turmeric laughter, grandmother blessings, and textile textures.</p>
-          </div>
-          <div class="heritage-card heritage-card--padded-sm">
-            <h3>Baraat Energy &amp; Jaimala Poise</h3>
-            <p>Kinetic documentation of celebratory processions followed by clean, balanced framing as garlands are exchanged.</p>
-          </div>
-          <div class="heritage-card heritage-card--padded-sm">
-            <h3>Sacred Pheras, Sindoor &amp; Vidaai</h3>
-            <p>Quiet, respectful presence around the sacred fire using ambient warmth and respectful proximity—protecting deeply personal family tears.</p>
-          </div>
+      <div class="ritual-switcher__stage">
+        {% assign rit_slugs = "varanasi-courtyard-arch,banarasi-silk-diya,mandap-jasmine-brass,ganga-twilight-diyas" | split: "," %}
+        {% assign rit_caps = "01 · Morning Courtyard Light — Dawn stillness before rituals unfold|02 · Crimson Silk & Brass — Natural color depth without harsh saturation|03 · Mandap Jasmine & Kalash — Sacred ambient light and unhurried focus|04 · Twilight Ghat Diyas — Deep shadow control across evening vows" | split: "|" %}
+        {% for slug in rit_slugs %}
+        <div class="ritual-switcher__panel{% if forloop.first %} is-active{% endif %}" data-ritual-panel="{{ forloop.index0 }}">
+          <picture>
+            <source type="image/avif" srcset="{{ '/assets/images/brand/' | append: slug | append: '.avif' | relative_url }}">
+            <source type="image/webp" srcset="{{ '/assets/images/brand/' | append: slug | append: '.webp' | relative_url }}">
+            <img src="{{ '/assets/images/brand/' | append: slug | append: '.jpg' | relative_url }}" alt="{{ rit_caps[forloop.index0] }}" width="896" height="1200" loading="lazy" decoding="async">
+          </picture>
+          <span class="ritual-switcher__stage-caption">{{ rit_caps[forloop.index0] }}</span>
         </div>
+        {% endfor %}
       </div>
     </div>
   </div>
 </section>
 
-<section class="band band--sandstone" aria-labelledby="ritual-slots-heading">
+<section class="band band--sandstone" aria-labelledby="ritual-diptych-heading">
   <div class="container">
     <div class="section-header reveal">
       <div class="section-header__main">
-        <p class="eyebrow eyebrow--muted">Ceremony Cadence</p>
-        <h2 id="ritual-slots-heading">Multi-Ritual Gallery Structure</h2>
-        <p class="section-header__lead">
-          Each delivered wedding essay follows a deliberate four-part visual flow,
-          preserving both intimate family details and architectural Varanasi surroundings.
-        </p>
+        <p class="eyebrow eyebrow--muted">Tactile Craft &amp; Keepsakes</p>
+        <h2 id="ritual-diptych-heading">From Digital Galleries to Linen Heirlooms</h2>
       </div>
-      <a class="text-link" href="{{ '/stories/' | relative_url }}">Browse Story Blueprints &rarr;</a>
+      <a class="text-link" href="{{ '/stories/' | relative_url }}">Inspect Story Blueprints &rarr;</a>
     </div>
 
     <div class="grid-2">
-      {% include placeholder-plate.html ratio="4-5" tone="light" slot_code="RITUAL 01 · 4:5" title="Haldi & Morning Family Blessings" prompt="Daylight candid storytelling slot — awaiting Vishal's unwatermarked gallery export" %}
-      {% include placeholder-plate.html ratio="4-5" tone="light" slot_code="RITUAL 02 · 4:5" title="Pheras, Sindoor & Quiet Vidaai" prompt="Sacred evening firelight slot — awaiting Vishal's unwatermarked gallery export" %}
+      <div class="reveal">
+        {% include picture.html
+          slug="mandap-jasmine-brass"
+          alt="Draped ivory silk mandap corner with mogra jasmine garlands and antique brass kalash"
+          width=896
+          height=1200
+          ratio_class="ratio-4-5"
+          badge="Ritual Fidelity"
+          lightbox=true
+          lightbox_group="wedding-diptych"
+          caption="Mogra, silk, and warm flame preserved with zero watermarks." %}
+      </div>
+      <div class="reveal">
+        {% include picture.html
+          slug="heirloom-linen-album"
+          alt="Ivory linen wedding album embossed in gold foil beside dark basalt archival box"
+          width=1376
+          height=768
+          ratio_class="ratio-4-5"
+          badge="Archival Editions"
+          lightbox=true
+          lightbox_group="wedding-diptych"
+          caption="Custom ivory linen volumes & keepsake boxes upon consultation." %}
+      </div>
     </div>
   </div>
 </section>

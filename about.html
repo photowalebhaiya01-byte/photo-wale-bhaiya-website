@@ -38,18 +38,39 @@ permalink: /about/
           for Haldi, Pheras, or a quiet dawn walk along the Ganga, they are welcoming
           someone who protects their privacy, calms tense schedules, and listens deeply.
         </p>
-        <p>
-          Alongside dedicated wedding and event work on
-          <a href="{{ site.brand.social.instagram_studio_url }}" target="_blank" rel="noopener noreferrer">{{ site.brand.social.instagram_studio_handle }}</a>,
-          Vishal chronicles Varanasi's ghats, architecture, and daily soul through
-          <a href="{{ site.brand.social.instagram_culture_url }}" target="_blank" rel="noopener noreferrer">{{ site.brand.social.instagram_culture_handle }}</a>—a
-          city journal followed by more than 35,000 readers and viewers across 829 posts.
-        </p>
-        <p>
-          That dual life—observing Kashi's light every morning while documenting deeply
-          personal celebrations—teaches patience. It teaches when to step close for a tear
-          and when to step back so a sacred ritual remains undisturbed.
-        </p>
+
+        <div class="worlds-switcher" data-worlds-switcher>
+          <div class="worlds-switcher__tabs" role="tablist" aria-label="Vishal Kumar's Two Worlds">
+            <button type="button" class="worlds-switcher__btn is-active" role="tab" aria-selected="true" data-world-tab="0">
+              {{ site.brand.social.instagram_studio_handle }} · Wedding Atelier
+            </button>
+            <button type="button" class="worlds-switcher__btn" role="tab" aria-selected="false" data-world-tab="1">
+              {{ site.brand.social.instagram_culture_handle }} · 35K+ Kashi Journal
+            </button>
+          </div>
+
+          <div class="worlds-switcher__panel" data-world-panel="0">
+            <p>
+              Dedicated strictly to timeless wedding photography, narrative cinema,
+              and family milestone storytelling—curated cleanly without commercial
+              watermarks or viral feed clutter.
+            </p>
+            <a class="text-link" href="{{ site.brand.social.instagram_studio_url }}" target="_blank" rel="noopener noreferrer">
+              Visit {{ site.brand.social.instagram_studio_handle }} &rarr;
+            </a>
+          </div>
+
+          <div class="worlds-switcher__panel" data-world-panel="1" hidden>
+            <p>
+              Vishal's living chronicle of Varanasi's ghats, morning river mist,
+              architecture, and local culture—followed by more than 35,000 readers
+              across 829 posts. That daily intimacy shapes his calm command of Kashi light.
+            </p>
+            <a class="text-link" href="{{ site.brand.social.instagram_culture_url }}" target="_blank" rel="noopener noreferrer">
+              Visit {{ site.brand.social.instagram_culture_handle }} &rarr;
+            </a>
+          </div>
+        </div>
       </div>
     </div>
   </div>
@@ -64,25 +85,25 @@ permalink: /about/
       </div>
     </div>
 
-    <div class="heritage-cards">
-      <article class="heritage-card reveal">
-        <span class="heritage-card__roman">01</span>
+    <div class="architectural-triptych">
+      <article class="triptych-col reveal">
+        <span class="triptych-col__numeral">01</span>
         <h3>Direct Founder Guidance</h3>
         <p>
           From your initial WhatsApp message and date verification through timeline
           advice and final delivery expectations, you communicate directly with Vishal.
         </p>
       </article>
-      <article class="heritage-card reveal">
-        <span class="heritage-card__roman">02</span>
+      <article class="triptych-col reveal">
+        <span class="triptych-col__numeral">02</span>
         <h3>Zero Intrusive Spectacle</h3>
         <p>
           We prioritize natural movement and ambient lighting wherever possible—never
           interrupting prayers or treating guests like stage extras.
         </p>
       </article>
-      <article class="heritage-card reveal">
-        <span class="heritage-card__roman">03</span>
+      <article class="triptych-col reveal">
+        <span class="triptych-col__numeral">03</span>
         <h3>Clear Scope Confirmed Upfront</h3>
         <p>
           Crew sizing, shooting hours, travel logistics, and post-production delivery
@@ -108,7 +129,7 @@ permalink: /about/
         </p>
         <div class="cta-row">
           <a class="btn btn--obsidian" href="{{ '/inquire/' | relative_url }}">Schedule a Conversation</a>
-          <a class="btn btn--ghost-dark" href="{{ '/stories/' | relative_url }}">Explore Story Blueprints</a>
+          <a class="btn btn--ghost-dark" href="{{ '/stories/' | relative_url }}">Explore Story Essays</a>
         </div>
       </div>
       <div class="reveal">
