@@ -29,12 +29,16 @@
   });
 
   // ============================================================================
-  // 1. SIGNATURE CLIENT-LOGO PRELOADER & HERO CHOREOGRAPHY
+  // 1. BESPOKE CINEMA PRELOADER — APERTURE UNMASK, CHARACTER STAGGER & DISSOLVE
   // ============================================================================
   (function initPreloader() {
     var preloader = document.querySelector("[data-preloader]");
-    var bar = document.querySelector("[data-preloader-bar]");
+    var datumEl = document.querySelector("[data-preloader-datum]");
     var pctEl = document.querySelector("[data-preloader-pct]");
+    var apertureEl = document.querySelector("[data-preloader-aperture]");
+    var matEl = document.querySelector("[data-preloader-mat]");
+    var brandEl = document.querySelector("[data-preloader-brand]");
+    var locEl = document.querySelector("[data-preloader-location]");
     var veil = document.querySelector("[data-page-veil]");
     var isActive = docEl.classList.contains("has-preloader");
 
@@ -43,7 +47,7 @@
     }
 
     function forceDismissImmediate() {
-      docEl.classList.remove("has-preloader");
+      docEl.classList.remove("has-preloader", "js-gsap-preloader");
       docEl.classList.add("is-preloader-done", "is-preloader-gone");
       if (veil) veil.classList.remove("is-leaving");
       triggerHeroEntrance();
@@ -61,22 +65,94 @@
       return;
     }
 
+    // Character-by-character GSAP opening title choreography when available
+    var gsapAvail = typeof window.gsap !== "undefined";
+    var tl = null;
+    if (gsapAvail) {
+      docEl.classList.add("js-gsap-preloader");
+      var g = window.gsap;
+      tl = g.timeline();
+
+      if (matEl) {
+        tl.fromTo(
+          matEl,
+          { opacity: 0, clipPath: "inset(14% 0% 14% 0%)", scale: 0.96, y: 12 },
+          { opacity: 1, clipPath: "inset(0% 0% 0% 0%)", scale: 1, y: 0, duration: 0.72, ease: "power3.out" },
+          0
+        );
+      }
+
+      if (apertureEl) {
+        tl.fromTo(
+          apertureEl,
+          { scale: 1.045, filter: "brightness(0.72)" },
+          { scale: 1, filter: "brightness(1)", duration: 0.78, ease: "power3.out" },
+          0
+        );
+      }
+
+      if (brandEl) {
+        var rawBrand = brandEl.textContent.trim();
+        brandEl.setAttribute("aria-label", rawBrand);
+        brandEl.innerHTML = rawBrand
+          .split("")
+          .map(function (ch) {
+            if (ch === " ") {
+              return '<span class="preloader__char-mask" aria-hidden="true"><span class="preloader__char">&nbsp;</span></span>';
+            }
+            return '<span class="preloader__char-mask" aria-hidden="true"><span class="preloader__char">' + ch + "</span></span>";
+          })
+          .join("");
+
+        var chars = brandEl.querySelectorAll(".preloader__char");
+        tl.fromTo(
+          chars,
+          { yPercent: 112, opacity: 0 },
+          { yPercent: 0, opacity: 1, duration: 0.46, stagger: 0.013, ease: "power3.out" },
+          0.12
+        );
+      }
+
+      if (locEl) {
+        tl.fromTo(
+          locEl,
+          { y: 8, opacity: 0 },
+          { y: 0, opacity: 1, duration: 0.48, ease: "power3.out" },
+          0.4
+        );
+      }
+    }
+
     var startTime = Date.now();
-    var minShowMs = 1150;
-    var hardCapMs = 1900;
-    var targetRatio = 0.24;
-    var displayRatio = 0.05;
+    var minShowMs = 1750;
+    var hardCapMs = 3100;
+    var targetRatio = 0.25;
+    var displayRatio = 0.04;
     var finished = false;
     var counterRaf = null;
+    var introDoneAt = null;
+
+    var introDonePromise = new Promise(function (resolve) {
+      function markIntroDone() {
+        introDoneAt = Date.now();
+        targetRatio = Math.max(targetRatio, 0.96);
+        resolve();
+      }
+      if (tl) {
+        tl.eventCallback("onComplete", markIntroDone);
+      } else {
+        window.setTimeout(markIntroDone, 950);
+      }
+    });
 
     function renderTelemetry() {
-      displayRatio += (targetRatio - displayRatio) * 0.14;
-      if (bar) {
-        bar.style.transform = "scaleX(" + Math.min(1, displayRatio).toFixed(4) + ")";
+      displayRatio += (targetRatio - displayRatio) * 0.16;
+      if (datumEl) {
+        datumEl.style.transform = "scaleX(" + Math.min(1, displayRatio).toFixed(4) + ")";
       }
       if (pctEl) {
         var val = Math.min(100, Math.round(displayRatio * 100));
-        pctEl.textContent = (val < 10 ? "0" : "") + val + "%";
+        pctEl.textContent = (val < 10 ? "0" : "") + val;
       }
       if (!finished || displayRatio < 0.995) {
         counterRaf = window.requestAnimationFrame(renderTelemetry);
@@ -84,7 +160,7 @@
     }
     counterRaf = window.requestAnimationFrame(renderTelemetry);
 
-    function dismissPreloader() {
+    function dismissPreloader(forceImmediate) {
       if (finished) return;
       finished = true;
       targetRatio = 1;
@@ -92,18 +168,23 @@
         sessionStorage.setItem("pwb_intro_seen", "1");
       } catch (e) {}
 
-      var elapsed = Date.now() - startTime;
-      var wait = Math.max(0, minShowMs - elapsed);
+      var wait = 0;
+      if (!forceImmediate) {
+        var now = Date.now();
+        var minFromStart = Math.max(0, minShowMs - (now - startTime));
+        var minFromIntro = introDoneAt ? Math.max(0, 520 - (now - introDoneAt)) : 0;
+        wait = Math.max(minFromStart, minFromIntro);
+      }
 
       window.setTimeout(function () {
-        if (bar) bar.style.transform = "scaleX(1)";
-        if (pctEl) pctEl.textContent = "100%";
+        if (datumEl) datumEl.style.transform = "scaleX(1)";
+        if (pctEl) pctEl.textContent = "100";
         if (counterRaf) window.cancelAnimationFrame(counterRaf);
         docEl.classList.add("is-preloader-done");
-        window.setTimeout(triggerHeroEntrance, 180);
+        window.setTimeout(triggerHeroEntrance, 160);
         window.setTimeout(function () {
           docEl.classList.add("is-preloader-gone");
-        }, 780);
+        }, 940);
       }, wait);
     }
 
@@ -132,12 +213,16 @@
     var fontsReady =
       document.fonts && document.fonts.ready
         ? document.fonts.ready.catch(function () {}).then(function () {
-            targetRatio = Math.max(targetRatio, 0.94);
+            targetRatio = Math.max(targetRatio, 0.9);
           })
         : Promise.resolve();
 
-    Promise.all([assetsReady, fontsReady]).then(dismissPreloader);
-    window.setTimeout(dismissPreloader, hardCapMs);
+    Promise.all([assetsReady, fontsReady, introDonePromise]).then(function () {
+      dismissPreloader(false);
+    });
+    window.setTimeout(function () {
+      dismissPreloader(true);
+    }, hardCapMs);
   })();
 
   // ============================================================================

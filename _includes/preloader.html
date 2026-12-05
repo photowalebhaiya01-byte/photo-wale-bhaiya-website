@@ -1,34 +1,24 @@
 <div class="preloader" id="pwb-preloader" role="status" aria-live="polite" aria-label="Loading PHOTO WALE BHAIYA" data-preloader>
-  <div class="preloader__curtain preloader__curtain--top" aria-hidden="true"></div>
-  <div class="preloader__curtain preloader__curtain--bottom" aria-hidden="true"></div>
+  <div class="preloader__canvas" aria-hidden="true" data-preloader-bg>
+    <div class="preloader__atmosphere"></div>
+    <div class="preloader__light-sweep"></div>
+  </div>
 
   <div class="preloader__stage" data-preloader-stage>
-    <div class="preloader__halo" aria-hidden="true"></div>
-
-    <div class="preloader__logo-wrap" data-preloader-logo>
-      <div class="preloader__logo-frame">
-        {% include brand-emblem.html sizes="200px" alt="PHOTO WALE BHAIYA Official Studio Logo" %}
-        <span class="preloader__glint" aria-hidden="true"></span>
+    <div class="preloader__emblem-mat" data-preloader-mat>
+      <div class="preloader__emblem-aperture" data-preloader-aperture>
+        {% include brand-emblem.html sizes="(max-width: 600px) 170px, 230px" alt="PHOTO WALE BHAIYA Official Studio Logo" %}
       </div>
-      <span class="preloader__corner preloader__corner--tl" aria-hidden="true"></span>
-      <span class="preloader__corner preloader__corner--tr" aria-hidden="true"></span>
-      <span class="preloader__corner preloader__corner--bl" aria-hidden="true"></span>
-      <span class="preloader__corner preloader__corner--br" aria-hidden="true"></span>
     </div>
 
-    <div class="preloader__wordmark" data-preloader-wordmark>
-      <span class="preloader__brand">{{ site.brand.name }}</span>
-      <span class="preloader__location">VARANASI · INDIA</span>
+    <div class="preloader__titles">
+      <p class="preloader__brand" data-preloader-brand>{{ site.brand.name }}</p>
+      <p class="preloader__location" data-preloader-location>VARANASI · INDIA</p>
     </div>
 
-    <div class="preloader__progress-wrap" aria-hidden="true">
-      <div class="preloader__meter">
-        <span class="preloader__meter-fill" data-preloader-bar></span>
-      </div>
-      <div class="preloader__telemetry">
-        <span class="preloader__subtitle">{{ site.tagline }}</span>
-        <span class="preloader__percent" data-preloader-pct>00%</span>
-      </div>
+    <div class="preloader__exposure" aria-hidden="true" data-preloader-exposure>
+      <span class="preloader__datum" data-preloader-datum></span>
+      <span class="preloader__count" data-preloader-pct>00</span>
     </div>
   </div>
 </div>

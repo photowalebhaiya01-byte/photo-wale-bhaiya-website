@@ -19,8 +19,15 @@
     position: absolute;
     inset: -5% 0;
     z-index: 0;
-    transform: translate3d(0, var(--hero-parallax, 0px), 0) scale(1.04);
-    will-change: transform;
+    transform: translate3d(0, var(--hero-parallax, 0px), 0) scale(1.08);
+    filter: brightness(0.78);
+    transition: transform 1500ms var(--ease-editorial), filter 1200ms var(--ease-editorial);
+    will-change: transform, filter;
+
+    .is-hero-ready & {
+      transform: translate3d(0, var(--hero-parallax, 0px), 0) scale(1.02);
+      filter: brightness(1);
+    }
 
     picture,
     img {
