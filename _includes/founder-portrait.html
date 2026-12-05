@@ -1,0 +1,77 @@
+{% assign fp_group = include.lightbox_group | default: "founder-portrait" %}
+{% assign fp_show_seal = include.show_seal | default: true %}
+{% assign fp_index = include.folio_code | default: "FOLIO VI" %}
+{% assign fp_alt = "Vishal Kumar, founder of PHOTO WALE BHAIYA, photographed holding his Certificate of Appreciation at the Uttar Pradesh Creators Impact Summit 2026" %}
+{% assign fp_caption = "Vishal Kumar — Founder & Creative Director, PHOTO WALE BHAIYA · Certificate of Appreciation, U.P. Creators Impact Summit 2026, Varanasi." %}
+
+<div class="founder-monolith reveal" data-founder-monolith>
+  <div class="founder-monolith__plate">
+    <div class="founder-monolith__head" aria-hidden="true">
+      <span class="founder-monolith__meta">{{ fp_index }} · FOUNDER PORTRAIT</span>
+      <span class="founder-monolith__coords">25.3176° N · VARANASI</span>
+    </div>
+
+    <div class="founder-monolith__viewport">
+      <div class="founder-monolith__corners" aria-hidden="true">
+        <span></span><span></span><span></span><span></span>
+      </div>
+
+      <button
+        type="button"
+        class="founder-monolith__zoom"
+        data-lightbox-trigger
+        data-cursor="view"
+        data-lightbox-group="{{ fp_group }}"
+        data-lightbox-src="{{ '/assets/images/brand/vishal-kumar-founder.jpg' | relative_url }}"
+        data-lightbox-caption="{{ fp_caption | escape }}"
+        aria-label="Inspect full authentic portrait of Vishal Kumar">
+        <picture class="founder-monolith__picture">
+          <source
+            type="image/avif"
+            srcset="{{ '/assets/images/brand/vishal-kumar-founder-270.avif' | relative_url }} 270w, {{ '/assets/images/brand/vishal-kumar-founder.avif' | relative_url }} 406w"
+            sizes="(max-width: 600px) 340px, 406px">
+          <source
+            type="image/webp"
+            srcset="{{ '/assets/images/brand/vishal-kumar-founder-270.webp' | relative_url }} 270w, {{ '/assets/images/brand/vishal-kumar-founder.webp' | relative_url }} 406w"
+            sizes="(max-width: 600px) 340px, 406px">
+          <img
+            src="{{ '/assets/images/brand/vishal-kumar-founder.jpg' | relative_url }}"
+            srcset="{{ '/assets/images/brand/vishal-kumar-founder-270.jpg' | relative_url }} 270w, {{ '/assets/images/brand/vishal-kumar-founder.jpg' | relative_url }} 406w"
+            sizes="(max-width: 600px) 340px, 406px"
+            alt="{{ fp_alt | escape }}"
+            width="406"
+            height="545"
+            loading="lazy"
+            decoding="async">
+        </picture>
+
+        <span class="founder-monolith__reticle" aria-hidden="true">
+          <span class="founder-monolith__reticle-pill">Inspect Portrait</span>
+        </span>
+      </button>
+    </div>
+
+    <div class="founder-monolith__plaque">
+      <div class="founder-monolith__identity">
+        <p class="founder-monolith__name">{{ site.brand.founder }}</p>
+        <p class="founder-monolith__title">Founder &amp; Creative Director · {{ site.brand.name }}</p>
+      </div>
+      <p class="founder-monolith__record">
+        Uttar Pradesh Creators Impact Summit 2026 · Varanasi, U.P.
+      </p>
+    </div>
+  </div>
+
+  {% if fp_show_seal %}
+  <div class="founder-monolith__seal" data-founder-seal aria-label="PHOTO WALE BHAIYA Studio Emblem">
+    <div class="founder-monolith__seal-frame">
+      {% include brand-emblem.html sizes="130px" eager=false alt="PHOTO WALE BHAIYA Original Studio Artwork Emblem" %}
+    </div>
+    <span class="founder-monolith__seal-label">STUDIO SEAL · {{ site.brand.short_name }}</span>
+    <div class="founder-monolith__seal-info">
+      <span class="founder-monolith__seal-heading">{{ site.brand.name }}</span>
+      <span class="founder-monolith__seal-sub">{{ site.brand.social.instagram_studio_handle }} · {{ site.brand.social.instagram_culture_handle }}</span>
+    </div>
+  </div>
+  {% endif %}
+</div>

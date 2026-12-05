@@ -107,26 +107,39 @@ filmstrip:
       subtitle: "4K Narrative Cinema Rig"
 
 founder_preview:
-  chapter: "06 · Founder & Studio Identity"
-  heading: "Vishal Kumar — Rooted in Varanasi"
-  subheading: "35K+ Cultural Voice Meets Quiet Wedding Restraint"
-  body: >-
-    Beyond wedding photography, Vishal documents the living pulse of Kashi
-    through @banaraswalebhaiya_—a cultural journal followed by more than 35,000
-    people across 829 chronicles. That lived familiarity with Varanasi's ghats,
-    dawn light, and family traditions shapes every celebration he photographs.
-  highlights:
-    - "Intimate command of Varanasi morning mist, ghat steps, and heritage architecture"
-    - "Dedicated wedding & cinema studio via @photowalebhaiya_01"
-    - "Direct founder communication from initial inquiry through final delivery"
+  chapter: "06 · Founder & Creative Director"
+  watermark: "काशी"
+  heading_lead: "Vishal Kumar —"
+  heading_accent: "The Eye Behind Photo Wale Bhaiya"
+  quote: >-
+    “Calling someone ‘Bhaiya’ in an Indian home means more than commissioning a camera—it means
+    trusting a guardian with moments that will outlive everyone in the room.”
+  paragraphs:
+    - >-
+      Founded in Varanasi by Vishal Kumar, PHOTO WALE BHAIYA brings together quiet editorial
+      discipline and the warmth of family trust—documenting weddings, intimate rituals, and
+      cinema without staged noise or intrusive spectacle.
+    - >-
+      Alongside the wedding atelier (@photowalebhaiya_01), Vishal leads @banaraswalebhaiya_,
+      a living visual chronicle of Kashi's ghats, architecture, and dawn light followed by over
+      35,000 readers across 829 chronicles. Pictured here at the Uttar Pradesh Creators Impact
+      Summit 2026, he brings that same lived cultural fluency to every celebration he directs.
+  dossier:
+    - code: "01"
+      label: "Creative Stewardship"
+      detail: "Direct consultation, visual direction, and personal oversight with Vishal from inquiry to delivery."
+    - code: "02"
+      label: "Cultural Origin"
+      detail: "Rooted in Varanasi (25.3176° N · 82.9739° E); accepting select celebrations across Uttar Pradesh & India."
+    - code: "03"
+      label: "Community Recognition"
+      detail: "Awarded Certificate of Appreciation at the Uttar Pradesh Creators Impact Summit 2026 (Sultanpur, U.P.)."
+  signature_name: "Vishal Kumar"
+  signature_role: "Founder & Principal Storyteller · Varanasi, India"
   cta_label: "Read Vishal's Story"
   cta_url: "/about/"
-  image:
-    slug: "camera-craft-study"
-    alt: "Matte black rangefinder camera resting on gold-brocade ivory cloth atop carved Varanasi sandstone beside archival paper and brass pen"
-    width: 896
-    height: 1200
-    caption: "Studio Craft Study · Camera & Archive, Varanasi"
+  secondary_label: "Inquire With Vishal"
+  secondary_url: "/inquire/"
 
 varanasi_mastery:
   chapter: "07 · Local Craft & Seasonality"

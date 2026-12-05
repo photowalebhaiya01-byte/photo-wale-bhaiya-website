@@ -11,36 +11,28 @@ lead: >-
 header_theme: "dark"
 permalink: /about/
 ---
-<section class="band band--ivory" aria-labelledby="about-vishal-heading">
+<section class="band band--ivory" id="about-founder-section" aria-labelledby="about-vishal-heading">
   <div class="container">
-    <div class="split-asymmetric">
-      <div class="founder-diptych reveal">
-        <div class="founder-diptych__primary" data-parallax-box>
-          {% include picture.html
-            slug="camera-craft-study"
-            alt="Rangefinder camera resting on brocade fabric atop carved Varanasi stone"
-            width=896
-            height=1200
-            ratio_class="ratio-4-5"
-            lightbox=true
-            lightbox_group="about-gallery"
-            caption="Studio craft study — Varanasi natural daylight." %}
-        </div>
-        <div class="founder-diptych__emblem">
-          {% include brand-emblem.html sizes="200px" eager=false alt="PHOTO WALE BHAIYA Official Studio Crest" %}
-        </div>
+    <div class="founder-atelier founder-atelier--about" data-founder-atelier>
+      <div class="founder-atelier__stage">
+        {% include founder-portrait.html lightbox_group="about-founder" show_seal=true folio_code="DOSSIER I" %}
       </div>
 
-      <div class="reveal">
+      <div class="founder-atelier__content reveal">
         <span class="devanagari-accent" lang="hi">काशी से कहानी</span>
-        <p class="eyebrow eyebrow--muted">The Story Behind The Name</p>
-        <h2 id="about-vishal-heading">Why "Photo Wale Bhaiya" Earns Family Trust</h2>
+        <p class="eyebrow eyebrow--muted">Founder &amp; The Meaning Behind The Name</p>
+        <h2 id="about-vishal-heading" class="founder-atelier__heading" data-split-words>Why “Photo Wale Bhaiya” Earns Family Trust</h2>
         <hr class="hairline-rule">
         <p>
-          In Indian households, calling someone <em>"Bhaiya"</em> carries immediate warmth,
+          In Indian households, calling someone <em>“Bhaiya”</em> carries immediate warmth,
           respect, and dependability. When families welcome Vishal Kumar into their home
           for Haldi, Pheras, or a quiet dawn walk along the Ganga, they are welcoming
           someone who protects their privacy, calms tense schedules, and listens deeply.
+        </p>
+        <p>
+          Pictured with his Certificate of Appreciation at the Uttar Pradesh Creators Impact
+          Summit 2026, Vishal brings both grounded local stewardship and genuine artistic restraint
+          to every celebration documented from his Varanasi studio.
         </p>
 
         <div class="worlds-switcher" data-worlds-switcher>

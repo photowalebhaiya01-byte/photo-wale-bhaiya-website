@@ -307,45 +307,53 @@ permalink: /
   </div>
 </section>
 
-<!-- 06 · MEET VISHAL KUMAR & CLIENT EMBLEM (COLLECTOR IVORY) -->
-<section class="band band--ivory" aria-labelledby="founder-heading">
+<!-- 06 · FOUNDER ATELIER — VISHAL KUMAR (COLLECTOR IVORY) -->
+<section class="band band--ivory" id="founder-section" aria-labelledby="founder-heading">
   <div class="container">
-    <div class="split-asymmetric">
-      <div class="founder-diptych reveal">
-        <div class="founder-diptych__primary" data-parallax-box>
-          {% include picture.html
-            slug=h.founder_preview.image.slug
-            alt=h.founder_preview.image.alt
-            width=h.founder_preview.image.width
-            height=h.founder_preview.image.height
-            ratio_class="ratio-4-5"
-            lightbox=true
-            lightbox_group="home-founder"
-            caption=h.founder_preview.image.caption %}
-        </div>
-        <div class="founder-diptych__emblem">
-          {% include brand-emblem.html sizes="190px" eager=false alt="PHOTO WALE BHAIYA Original Studio Artwork Emblem" %}
-        </div>
+    <div class="founder-atelier" data-founder-atelier>
+      <div class="founder-atelier__stage">
+        {% include founder-portrait.html lightbox_group="home-founder" show_seal=true folio_code="FOLIO VI" %}
       </div>
 
-      <div class="reveal">
+      <div class="founder-atelier__content reveal">
+        <span class="founder-atelier__watermark" lang="hi" aria-hidden="true">{{ h.founder_preview.watermark }}</span>
         <p class="eyebrow eyebrow--muted">{{ h.founder_preview.chapter }}</p>
-        <h2 id="founder-heading" data-split-words>{{ h.founder_preview.heading }}</h2>
-        <p class="founder-subhead">{{ h.founder_preview.subheading }}</p>
-        <hr class="hairline-rule">
-        <p>{{ h.founder_preview.body }}</p>
+        <h2 id="founder-heading" class="founder-atelier__heading" data-split-words>
+          {{ h.founder_preview.heading_lead }} <em>{{ h.founder_preview.heading_accent }}</em>
+        </h2>
 
-        <ul class="founder-checklist">
-          {% for point in h.founder_preview.highlights %}
-          <li>{{ point }}</li>
+        <blockquote class="founder-atelier__quote">
+          {{ h.founder_preview.quote }}
+        </blockquote>
+
+        <div class="founder-atelier__body">
+          {% for para in h.founder_preview.paragraphs %}
+          <p>{{ para }}</p>
           {% endfor %}
-        </ul>
+        </div>
 
-        <div class="cta-row">
-          <a class="btn btn--obsidian" href="{{ h.founder_preview.cta_url | relative_url }}" data-magnetic>{{ h.founder_preview.cta_label }}</a>
-          <a class="btn btn--ghost-dark" href="{{ site.brand.social.instagram_culture_url }}" target="_blank" rel="noopener noreferrer" data-magnetic>
-            Explore {{ site.brand.social.instagram_culture_handle }}
-          </a>
+        <div class="founder-dossier" data-stagger-group>
+          {% for row in h.founder_preview.dossier %}
+          <div class="founder-dossier__row" data-stagger-item>
+            <span class="founder-dossier__code">{{ row.code }}</span>
+            <div class="founder-dossier__info">
+              <h3>{{ row.label }}</h3>
+              <p>{{ row.detail }}</p>
+            </div>
+          </div>
+          {% endfor %}
+        </div>
+
+        <div class="founder-atelier__footer">
+          <div class="founder-atelier__signoff">
+            <span class="founder-atelier__sign">{{ h.founder_preview.signature_name }}</span>
+            <span class="founder-atelier__role">{{ h.founder_preview.signature_role }}</span>
+          </div>
+
+          <div class="cta-row">
+            <a class="btn btn--obsidian" href="{{ h.founder_preview.cta_url | relative_url }}" data-magnetic>{{ h.founder_preview.cta_label }}</a>
+            <a class="btn btn--ghost-dark" href="{{ h.founder_preview.secondary_url | relative_url }}" data-magnetic>{{ h.founder_preview.secondary_label }}</a>
+          </div>
         </div>
       </div>
     </div>

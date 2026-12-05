@@ -12,7 +12,17 @@
   "logo": "{{ '/assets/images/brand/favicon.svg' | absolute_url }}",
   "founder": {
     "@type": "Person",
-    "name": "{{ site.brand.founder }}"
+    "name": "{{ site.brand.founder }}",
+    "jobTitle": "Founder & Principal Photographer",
+    "image": "{{ '/assets/images/brand/vishal-kumar-founder.jpg' | absolute_url }}",
+    "homeLocation": {
+      "@type": "Place",
+      "name": "{{ site.brand.city }}, {{ site.brand.region }}, {{ site.brand.country }}"
+    },
+    "sameAs": [
+      "{{ site.brand.social.instagram_studio_url }}",
+      "{{ site.brand.social.instagram_culture_url }}"
+    ]
   },
   "address": {
     "@type": "PostalAddress",

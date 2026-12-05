@@ -238,17 +238,46 @@
     var ScrollTrigger = window.ScrollTrigger;
     gsap.registerPlugin(ScrollTrigger);
 
-    // A. Word-by-word masked editorial typography reveals
+    // A. Word-by-word masked editorial typography reveals (preserving inline <em> accent phrases)
+    function wrapSplitWords(container) {
+      var frag = document.createDocumentFragment();
+      Array.prototype.forEach.call(container.childNodes, function (node) {
+        if (node.nodeType === 3) {
+          var tokens = node.textContent.split(/(\s+)/);
+          tokens.forEach(function (tok) {
+            if (!tok) return;
+            if (/^\s+$/.test(tok)) {
+              frag.appendChild(document.createTextNode(" "));
+            } else {
+              var outer = document.createElement("span");
+              outer.className = "split-word";
+              outer.setAttribute("aria-hidden", "true");
+              var inner = document.createElement("span");
+              inner.className = "split-word__inner";
+              inner.textContent = tok;
+              outer.appendChild(inner);
+              frag.appendChild(outer);
+            }
+          });
+        } else if (node.nodeType === 1) {
+          var clone = document.createElement(node.tagName.toLowerCase());
+          Array.prototype.forEach.call(node.attributes, function (attr) {
+            clone.setAttribute(attr.name, attr.value);
+          });
+          clone.appendChild(wrapSplitWords(node));
+          frag.appendChild(clone);
+        }
+      });
+      return frag;
+    }
+
     document.querySelectorAll("[data-split-words]").forEach(function (el) {
-      var raw = el.textContent.trim();
+      var raw = el.textContent.replace(/\s+/g, " ").trim();
       if (!raw) return;
       el.setAttribute("aria-label", raw);
-      var words = raw.split(/\s+/);
-      el.innerHTML = words
-        .map(function (w) {
-          return '<span class="split-word" aria-hidden="true"><span class="split-word__inner">' + w + "</span></span>";
-        })
-        .join(" ");
+      var built = wrapSplitWords(el);
+      el.innerHTML = "";
+      el.appendChild(built);
 
       var inners = el.querySelectorAll(".split-word__inner");
       gsap.fromTo(
@@ -287,6 +316,45 @@
           }
         }
       );
+    });
+
+    // B2. Architectural Founder Monolith & Studio Seal Depth Choreography (uncropped frame protection)
+    document.querySelectorAll("[data-founder-monolith]").forEach(function (monolith) {
+      var plate = monolith.querySelector(".founder-monolith__plate");
+      var seal = monolith.querySelector("[data-founder-seal]");
+      if (plate) {
+        gsap.fromTo(
+          plate,
+          { y: 24, opacity: 0 },
+          {
+            y: 0,
+            opacity: 1,
+            duration: 0.95,
+            ease: "power3.out",
+            scrollTrigger: {
+              trigger: monolith,
+              start: "top 86%",
+              once: true
+            }
+          }
+        );
+      }
+      if (seal && window.matchMedia && window.matchMedia("(min-width: 561px)").matches) {
+        gsap.fromTo(
+          seal,
+          { y: 18 },
+          {
+            y: -14,
+            ease: "none",
+            scrollTrigger: {
+              trigger: monolith,
+              start: "top bottom",
+              end: "bottom top",
+              scrub: 1.1
+            }
+          }
+        );
+      }
     });
 
     // C. Staggered editorial groups
