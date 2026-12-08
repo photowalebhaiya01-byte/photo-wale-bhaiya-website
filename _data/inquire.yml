@@ -1,56 +1,45 @@
-eyebrow: "09 · Booking Concierge"
-heading: "Reserve Your Wedding Dates"
-lead: >-
-  Share your celebration dates, venue, or questions below. Vishal reviews every
-  inquiry personally—responding over WhatsApp or a calm planning call so your
-  story receives undivided attention.
-response_note: "Direct Founder Desk · Varanasi, Uttar Pradesh · Personal WhatsApp & Call Support"
+# ==============================================================================
+# PHOTO WALE BHAIYA — Studio Inquiry, Consultation & FAQ Knowledge Base
+# ==============================================================================
 
-services_options:
-  - "Wedding Photography"
-  - "Wedding Photography & Cinematic Film"
-  - "Cinematic Wedding Film Only"
-  - "Milestone / Family Event Coverage"
-  - "Curated Portrait Session"
-  - "Pre-Wedding / Destination Inquiry (Confirm Availability)"
+concierge:
+  eyebrow: "Reserve Your Dates & Studio Session"
+  headline: "Every Chapter Begins With A Calm Conversation"
+  subheadline: >-
+    Tell us your preferred discipline, celebration venue, or delivery showroom date in Varanasi or across India.
+    Consultations take place seamlessly via WhatsApp, phone (+91 6202031810), email (Photowalebhaiya01@gmail.com),
+    or by scheduled studio visit at Vaishnav Nagar Colony, Bhagwanpur, Lanka.
 
 quick_whatsapp_prompts:
-  - label: "Check Wedding Dates"
-    message: "Namaste Vishal ji, we are exploring wedding photography & films in [City / Venue] around [Preferred Dates] and would love to check your availability. Name: "
-  - label: "Request Collection Guide"
-    message: "Namaste Vishal ji, could you share your wedding photography & cinema collection details for our celebration in [City / Venue]? Dates: "
-  - label: "Discuss Pre-Wedding / Portrait Shoot"
-    message: "Namaste Vishal ji, we would love to inquire about availability for a curated portrait / pre-wedding session in Varanasi. Preferred month: "
+  - label: "Book Wedding / Pre-Wedding"
+    icon: "wedding"
+    message: "Namaste Vishal ji! We are planning our Wedding / Pre-Wedding shoot around [Dates] in [City / Venue] and would love to discuss availability with PHOTO WALE BHAIYA."
+  - label: "Varanasi Ghat & Travel Session"
+    icon: "travel"
+    message: "Namaste Vishal ji! I am visiting Varanasi on [Dates] and would like to book a [Solo / Couple / Ghat Travel] photoshoot & reel session."
+  - label: "Birthday, Puja or Delivery Shoot"
+    icon: "celebration"
+    message: "Namaste Vishal ji! We would like to book a [Birthday / Griha Pravesh Puja / New Car-Bike Delivery / Event] shoot in [Area / Showroom] on [Date]."
+  - label: "Maternity, Baby or Portrait Shoot"
+    icon: "portrait"
+    message: "Namaste Vishal ji! We are looking to schedule a [Maternity / Baby / Personal Portrait] session in Varanasi around [Preferred Week]."
+
+faqs_general:
+  - q: "Where is PHOTO WALE BHAIYA located, and can we meet in person?"
+    a: "Our studio base is House No. 100, Vaishnav Nagar Colony, Bhagwanpur, Lanka, Varanasi, Uttar Pradesh – 221005, India. Because we are frequently on location across ghats, heritage venues, and pan-India travel commissions, please text +91 6202031810 or email Photowalebhaiya01@gmail.com ahead to confirm a calm in-person slot before visiting."
+  - q: "How far in advance should tourists book a Varanasi ghat or travel photoshoot?"
+    a: "Sunrise slots along Assi and Dashashwamedh are limited each morning, particularly between October and March or during Dev Deepawali. Booking 1–2 weeks in advance secures your preferred morning boat window, though shorter-notice weekday slots are happily accommodated whenever available."
+  - q: "Do you come directly to dealerships for Car & Bike Delivery Shoots?"
+    a: "Yes. Share your dealership location across Varanasi or surrounding districts alongside your scheduled handover window at least 2–3 days ahead so our team arrives early to cover the vehicle reveal, silk drop, family tilak, key exchange, and rolling delivery reels."
+  - q: "How does coverage work for Griha Pravesh, Satyanarayan Katha, and Business Inaugurations?"
+    a: "Raised in Kashi, our crew understands puja protocols, footwear zones, shubh muhurat pacing, and sacred boundaries. We shoot quietly around havan and priests, while capturing every doorway ritual, ribbon cutting, interior frame, and family blessing respectfully."
+  - q: "Does Vishal Kumar travel outside Varanasi for weddings and commissions?"
+    a: "Yes. Alongside Varanasi, Prayagraj, Ayodhya, Mirzapur, and Lucknow commissions, our studio accepts full destination weddings, corporate gatherings, and pre-wedding travel projects throughout India."
 
 faqs_wedding:
-  - q: "How far in advance should we inquire for Varanasi wedding dates?"
-    a: >-
-      Varanasi's peak wedding season runs from October through March, with high
-      auspicious concentration between November and February (plus major city
-      congestion around November's Dev Deepawali). Reaching out as soon as your
-      venue or dates are shortlisted allows calm planning around rituals and
-      morning light.
-  - q: "Do you handle multi-day weddings as well as intimate ceremonies?"
-    a: >-
-      Yes. From intimate ghat ceremonies and single-day family celebrations to
-      multi-day rituals covering Haldi, Mehendi, Baraat, Pheras, and Vidaai,
-      coverage is structured around your exact celebration flow. Specific crew
-      allocation and delivery timelines are confirmed clearly during consultation.
-  - q: "Do you travel outside Varanasi for weddings?"
-    a: >-
-      PHOTO WALE BHAIYA is rooted in Varanasi and serves celebrations across
-      Prayagraj, Lucknow, and surrounding Uttar Pradesh districts. Select
-      destination commissions across India can be discussed directly with Vishal
-      based on dates and itinerary.
-  - q: "How are collections, pricing, and deliverables shared?"
-    a: >-
-      Rather than quoting generic per-day figures without context, Vishal shares
-      tailored collection details once he understands your ceremony days, event
-      locations, and whether you require photography, cinema, or heirloom
-      albums. Every confirmed booking receives clear scope and timelines in writing.
-  - q: "How do we confirm availability and book?"
-    a: >-
-      Simply share your couple names, tentative dates, and city/venue via the
-      inquiry concierge or directly on WhatsApp (+91 62020 31810). Vishal will
-      verify availability, schedule a brief call if helpful, and walk you through
-      next steps.
+  - q: "What is your photography and cinematography philosophy during weddings?"
+    a: "We prioritize unscripted observation and natural ceremonial pacing. Instead of interrupting rituals with blinding stands or forced direction, we anticipate emotion in existing candlelight and architectural frame depth — preserving genuine dignity in every album spread."
+  - q: "Can we bundle Pre-Wedding, multi-day Wedding coverage, and Post-Wedding sessions?"
+    a: "Absolutely. Most couples pair an early-morning Kashi Ghat or heritage courtyard pre-wedding session with complete multi-day Haldi, Mehendi, Sangeet, Wedding, and Vidaai coverage under one unified creative vision."
+  - q: "Can private sample galleries be viewed before confirming a commission?"
+    a: "Yes. Honoring family privacy on public platforms, we maintain private unindexed client preview links that Vishal shares directly on WhatsApp (+91 6202031810) once we understand your celebration dates and venue."

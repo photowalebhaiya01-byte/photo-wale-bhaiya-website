@@ -1,13 +1,13 @@
 ---
 layout: default
-title: "PHOTO WALE BHAIYA — Wedding Photography & Cinematic Films in Varanasi"
-description: "Luxury wedding photography and atmospheric cinematography in Varanasi by Vishal Kumar. Where love becomes art, and every moment becomes timeless."
+title: "PHOTO WALE BHAIYA — Editorial Photography & Cinema Studio | Varanasi, India"
+description: "Founded by Vishal Kumar in Varanasi, PHOTO WALE BHAIYA crafts multi-day wedding films, Kashi ghat & travel sessions, celebrations, maternity portraits, car/bike delivery reels & puja documentation."
 header_theme: "dark"
 permalink: /
 ---
 {% assign h = site.data.home %}
 {% assign srv = site.data.services %}
-{% assign film_lead = site.data.films.items.first %}
+{% assign film_lead = site.data.films.films.first %}
 {% assign sorted_stories = site.stories | sort: "order" %}
 
 <!-- 01 · FULL-BLEED CINEMA HERO -->
@@ -16,19 +16,19 @@ permalink: /
     <picture>
       <source
         type="image/avif"
-        srcset="{{ '/assets/images/brand/' | append: h.hero.image.slug | append: '-688.avif' | relative_url }} 688w, {{ '/assets/images/brand/' | append: h.hero.image.slug | append: '.avif' | relative_url }} 1376w"
+        srcset="{{ '/assets/images/brand/' | append: h.hero.image_slug | append: '-688.avif' | relative_url }} 688w, {{ '/assets/images/brand/' | append: h.hero.image_slug | append: '.avif' | relative_url }} 1376w"
         sizes="100vw">
       <source
         type="image/webp"
-        srcset="{{ '/assets/images/brand/' | append: h.hero.image.slug | append: '-688.webp' | relative_url }} 688w, {{ '/assets/images/brand/' | append: h.hero.image.slug | append: '.webp' | relative_url }} 1376w"
+        srcset="{{ '/assets/images/brand/' | append: h.hero.image_slug | append: '-688.webp' | relative_url }} 688w, {{ '/assets/images/brand/' | append: h.hero.image_slug | append: '.webp' | relative_url }} 1376w"
         sizes="100vw">
       <img
-        src="{{ '/assets/images/brand/' | append: h.hero.image.slug | append: '.jpg' | relative_url }}"
-        srcset="{{ '/assets/images/brand/' | append: h.hero.image.slug | append: '-688.jpg' | relative_url }} 688w, {{ '/assets/images/brand/' | append: h.hero.image.slug | append: '.jpg' | relative_url }} 1376w"
+        src="{{ '/assets/images/brand/' | append: h.hero.image_slug | append: '.jpg' | relative_url }}"
+        srcset="{{ '/assets/images/brand/' | append: h.hero.image_slug | append: '-688.jpg' | relative_url }} 688w, {{ '/assets/images/brand/' | append: h.hero.image_slug | append: '.jpg' | relative_url }} 1376w"
         sizes="100vw"
-        alt="{{ h.hero.image.alt | escape }}"
-        width="{{ h.hero.image.width }}"
-        height="{{ h.hero.image.height }}"
+        alt="{{ h.hero.image_alt | escape }}"
+        width="1376"
+        height="768"
         loading="eager"
         decoding="async"
         fetchpriority="high"
@@ -43,124 +43,177 @@ permalink: /
   <div class="hero__content">
     <p class="hero__signature">
       <span class="hero__sig-line" aria-hidden="true"></span>
-      <span>{{ h.hero.signature }}</span>
+      <span>{{ h.hero.eyebrow }}</span>
       <span class="hero__sig-line" aria-hidden="true"></span>
     </p>
 
     <h1 id="hero-title" class="hero__title">
       <span class="line-mask"><span class="line-mask__inner">{{ h.hero.headline_line_1 }}</span></span>
-      <span class="line-mask"><span class="line-mask__inner"><em>{{ h.hero.headline_line_2_prefix }}</em> {{ h.hero.headline_line_2_suffix }}</span></span>
+      <span class="line-mask"><span class="line-mask__inner"><em>{{ h.hero.headline_line_2 }}</em></span></span>
     </h1>
 
-    <p class="hero__statement">{{ h.hero.statement }}</p>
+    <p class="hero__statement">{{ h.hero.subheadline }}</p>
 
     <div class="hero__actions">
-      <a class="btn btn--gold-solid" href="{{ h.hero.primary_cta.url | relative_url }}" data-magnetic>{{ h.hero.primary_cta.label }}</a>
-      <a class="btn btn--gold-outline" href="{{ h.hero.secondary_cta.url | relative_url }}" data-magnetic>{{ h.hero.secondary_cta.label }}</a>
+      <a class="btn btn--gold-solid" href="{{ h.hero.cta_primary_url | relative_url }}" data-magnetic>{{ h.hero.cta_primary }}</a>
+      <a class="btn btn--gold-outline" href="#inquire-concierge-home" data-magnetic>Book a Consultation</a>
     </div>
   </div>
 
-  <a class="hero__scroll-cue" href="#manifesto-section" aria-label="Scroll to editorial philosophy">
+  <a class="hero__scroll-cue" href="#manifesto-section" aria-label="Scroll to studio philosophy">
     <span class="hero__scroll-stem" aria-hidden="true">
       <span class="hero__scroll-drop"></span>
     </span>
     <span>Scroll</span>
   </a>
-
-  {% if h.hero.image.is_concept %}
-  <p class="hero__concept-note">{{ h.hero.image.concept_note }}</p>
-  {% endif %}
 </section>
 
-<!-- HERITAGE COORDINATES RIBBON -->
-<div class="coordinates-ribbon" aria-label="Varanasi Geographic Focus">
-  <div class="coordinates-ribbon__inner">
-    <span class="coordinates-ribbon__coords">25.3176° N · 82.9739° E · VARANASI</span>
-    <span>Assi Ghat · Dashashwamedh · Cantonment · Taj Ganges · BrijRama Palace</span>
+<!-- VERIFIED VARANASI COORDINATES & CONTACT RIBBON -->
+<div class="coordinates-ribbon" aria-label="Studio Location and Contact Coordinates">
+  <div class="coordinates-ribbon__inner container">
+    <span class="coordinates-ribbon__coords">25.2764° N · 82.9913° E · LANKA, VARANASI</span>
+    <span>{{ site.brand.address.short }} · {{ site.brand.phone_display }} · {{ site.brand.email }}</span>
   </div>
 </div>
 
-<!-- 02 · ASYMMETRIC EDITORIAL MANIFESTO (WARM CHARCOAL) -->
+<!-- 02 · EDITORIAL STUDIO THESIS (WARM CHARCOAL) -->
 <section class="band band--charcoal" id="manifesto-section" aria-labelledby="manifesto-heading">
   <div class="container">
     <div class="manifesto-editorial">
       <div class="manifesto-editorial__media reveal" data-parallax-box>
         {% include picture.html
-          slug=h.manifesto.image.slug
-          alt=h.manifesto.image.alt
-          width=h.manifesto.image.width
-          height=h.manifesto.image.height
+          slug="camera-craft-study"
+          alt="Rangefinder camera over Banarasi silk brocade beside handmade cotton stationery in morning Varanasi light"
+          width=896
+          height=1200
           ratio_class="ratio-4-5"
           lightbox=true
           lightbox_group="home-manifesto"
-          caption=h.manifesto.image.caption %}
+          caption="Editorial observation anchored in honest natural light." %}
       </div>
 
       <div class="manifesto-editorial__content reveal">
-        <span class="manifesto-editorial__watermark" lang="hi" aria-hidden="true">{{ h.manifesto.devanagari }}</span>
-        <p class="eyebrow eyebrow--gold">{{ h.manifesto.chapter }}</p>
-        <h2 id="manifesto-heading" class="manifesto-editorial__heading" data-split-words>{{ h.manifesto.heading }}</h2>
+        <span class="manifesto-editorial__watermark" lang="hi" aria-hidden="true">काशी से कहानी</span>
+        <p class="eyebrow eyebrow--gold">02 · {{ h.manifesto.eyebrow }}</p>
+        <h2 id="manifesto-heading" class="manifesto-editorial__heading" data-split-words>{{ h.manifesto.headline }}</h2>
         <hr class="hairline-rule">
         <div class="manifesto-editorial__body">
-          {% for para in h.manifesto.paragraphs %}
-          <p>{{ para }}</p>
-          {% endfor %}
+          <p>{{ h.manifesto.body }}</p>
         </div>
 
         <div class="manifesto-editorial__pillars" data-stagger-group>
           {% for p in h.manifesto.principles %}
           <div class="manifesto-editorial__pillar" data-stagger-item>
-            <span class="manifesto-editorial__pillar-num">{{ p.number }}</span>
-            <h3>{{ p.title }}</h3>
+            <span class="manifesto-editorial__pillar-num">0{{ forloop.index }}</span>
+            <h3>{{ p.label }}</h3>
             <p>{{ p.detail }}</p>
           </div>
           {% endfor %}
+        </div>
+
+        <div class="cta-row" style="margin-top: var(--space-md);">
+          <a class="btn btn--gold-outline" href="{{ '/about/' | relative_url }}">Meet Founder Vishal Kumar &rarr;</a>
         </div>
       </div>
     </div>
   </div>
 </section>
 
-<!-- 03 · HORIZONTAL EXHIBITION FILMSTRIP & STORY LEDGER (COLLECTOR IVORY) -->
+<!-- 03 · INTERACTIVE EIGHT-DISCIPLINE SHOWCASE (OBSIDIAN) -->
+<section class="band band--obsidian" id="disciplines-section" aria-labelledby="services-heading">
+  <div class="container">
+    <div class="section-header reveal">
+      <div class="section-header__main">
+        <p class="eyebrow eyebrow--gold">03 · {{ srv.overview.eyebrow }}</p>
+        <h2 id="services-heading" data-split-words>{{ srv.overview.headline }}</h2>
+        <p class="section-header__lead">{{ srv.overview.lead }}</p>
+      </div>
+      <a class="btn btn--gold-solid" href="{{ '/services/' | relative_url }}" data-magnetic>Open Full Service Atlas &rarr;</a>
+    </div>
+
+    <div class="discipline-showcase" data-discipline-showcase>
+      <div class="discipline-showcase__list">
+        {% for cat in srv.categories %}
+        <article class="discipline-row reveal{% if forloop.first %} is-active{% endif %}" data-discipline-row="{{ forloop.index0 }}">
+          <div class="discipline-row__head">
+            <span class="discipline-row__num">{{ cat.number }}</span>
+            <span class="discipline-row__sub">{{ cat.hindi_subtitle }} · {{ cat.kicker }}</span>
+          </div>
+          <h3 class="discipline-row__title">{{ cat.title }}</h3>
+          <p class="discipline-row__desc">{{ cat.summary }}</p>
+          <ul class="discipline-row__chips" aria-label="Included offerings in {{ cat.title }}">
+            {% for sub in cat.sub_services %}
+            <li>{{ sub.name }}</li>
+            {% endfor %}
+          </ul>
+          <div class="discipline-row__foot">
+            <span>{{ cat.preferred_timing }}</span>
+            <a class="text-link link-gold" href="{{ '/services/' | append: cat.slug | append: '/' | relative_url }}">Explore {{ cat.short_title }} &rarr;</a>
+          </div>
+        </article>
+        {% endfor %}
+      </div>
+
+      <div class="discipline-showcase__preview" aria-hidden="true">
+        <div class="discipline-showcase__stage">
+          {% for cat in srv.categories %}
+          <div class="discipline-showcase__slide{% if forloop.first %} is-active{% endif %}" data-discipline-slide="{{ forloop.index0 }}">
+            <picture>
+              <source type="image/avif" srcset="{{ '/assets/images/brand/' | append: cat.primary_image | append: '.avif' | relative_url }}">
+              <source type="image/webp" srcset="{{ '/assets/images/brand/' | append: cat.primary_image | append: '.webp' | relative_url }}">
+              <img src="{{ '/assets/images/brand/' | append: cat.primary_image | append: '.jpg' | relative_url }}" alt="{{ cat.image_alt | escape }}" width="896" height="1200" loading="lazy" decoding="async">
+            </picture>
+          </div>
+          {% endfor %}
+        </div>
+        <p class="discipline-showcase__stage-caption" data-discipline-caption>{{ srv.categories.first.number }} · {{ srv.categories.first.title }} — {{ srv.categories.first.short_hook }}</p>
+        <div class="discipline-showcase__atlas-card">
+          <p class="discipline-showcase__atlas-note">Looking for a specific ceremony such as Griha Pravesh, New Car Delivery Reels, Newborn portraits, or Assi Ghat sunrise shoots?</p>
+          <a class="btn btn--gold-outline btn--full" href="{{ '/services/' | relative_url }}">Search All 42 Service Offerings &rarr;</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 04 · HORIZONTAL EXHIBITION FILMSTRIP & STORY BLUEPRINTS (COLLECTOR IVORY) -->
 <section class="band band--ivory" aria-labelledby="stories-heading">
   <div class="container">
     <div class="filmstrip-header reveal">
       <div class="section-header__main">
-        <p class="eyebrow eyebrow--muted">{{ h.filmstrip.chapter }}</p>
-        <h2 id="stories-heading" data-split-words>{{ h.filmstrip.heading }}</h2>
+        <p class="eyebrow eyebrow--muted">04 · {{ h.filmstrip.eyebrow }}</p>
+        <h2 id="stories-heading" data-split-words>{{ h.filmstrip.headline }}</h2>
         <p class="section-header__lead">{{ h.filmstrip.lead }}</p>
       </div>
-      <div class="filmstrip-header__controls" aria-label="Scroll lookbook strip">
+      <div class="filmstrip-header__controls" aria-label="Scroll exhibition strip">
         <button type="button" class="filmstrip-btn" aria-label="Scroll left" data-strip-prev data-magnetic>&larr;</button>
         <button type="button" class="filmstrip-btn" aria-label="Scroll right" data-strip-next data-magnetic>&rarr;</button>
       </div>
     </div>
   </div>
 
-  <div class="filmstrip-track" data-filmstrip role="region" aria-label="Varanasi Exhibition Lookbook">
-    {% for plate in h.filmstrip.plates %}
-    <article class="filmstrip-item filmstrip-item--{{ plate.orientation }} reveal">
-      {% if plate.orientation == "portrait" %}
-        {% assign ratio_cls = "ratio-4-5" %}
-      {% else %}
+  <div class="filmstrip-track" data-filmstrip role="region" aria-label="PHOTO WALE BHAIYA Studio Exhibition Strip">
+    {% for frame in h.filmstrip.frames %}
+    <article class="filmstrip-item reveal">
+      {% if frame.image == "varanasi-ghats-dawn" or frame.image == "heirloom-linen-album" or frame.image == "ganga-twilight-diyas" or frame.image == "cinema-lens-study" %}
         {% assign ratio_cls = "ratio-3-2" %}
+      {% else %}
+        {% assign ratio_cls = "ratio-4-5" %}
       {% endif %}
       {% include picture.html
-        slug=plate.slug
-        alt=plate.alt
-        width=plate.width
-        height=plate.height
+        slug=frame.image
+        alt=frame.caption
         ratio_class=ratio_cls
-        priority=true
         lightbox=true
         lightbox_group="home-filmstrip"
-        caption=plate.title %}
+        caption=frame.title %}
       <div class="filmstrip-item__meta">
         <div>
-          <h3 class="filmstrip-item__title">{{ plate.title }}</h3>
-          <p class="filmstrip-item__sub">{{ plate.subtitle }}</p>
+          <span class="filmstrip-item__cat">{{ frame.category }}</span>
+          <h3 class="filmstrip-item__title">{{ frame.title }}</h3>
+          <p class="filmstrip-item__sub">{{ frame.caption }}</p>
         </div>
-        <span class="filmstrip-item__index">{{ plate.index }}</span>
+        <span class="filmstrip-item__index">{{ frame.index }}</span>
       </div>
     </article>
     {% endfor %}
@@ -182,79 +235,11 @@ permalink: /
   </div>
 </section>
 
-<!-- 04 · INTERACTIVE DISCIPLINES SHOWCASE (OBSIDIAN) -->
-<section class="band band--obsidian" aria-labelledby="services-heading">
-  <div class="container">
-    <div class="section-header reveal">
-      <div class="section-header__main">
-        <p class="eyebrow eyebrow--gold">{{ srv.section_chapter }}</p>
-        <h2 id="services-heading" data-split-words>{{ srv.section_heading }}</h2>
-        <p class="section-header__lead">{{ srv.section_lead }}</p>
-      </div>
-      <a class="btn btn--gold-outline" href="{{ '/inquire/' | relative_url }}" data-magnetic>Check Availability</a>
-    </div>
-
-    <div class="discipline-showcase" data-discipline-showcase>
-      <div class="discipline-showcase__list">
-        {% for item in srv.confirmed %}
-        <article class="discipline-row reveal{% if forloop.first %} is-active{% endif %}" data-discipline-row="{{ forloop.index0 }}">
-          <div class="discipline-row__head">
-            <span class="discipline-row__num">{{ item.index }}</span>
-            <span class="discipline-row__sub">{{ item.subtitle }}</span>
-          </div>
-          <h3 class="discipline-row__title">{{ item.title }}</h3>
-          <p class="discipline-row__desc">{{ item.summary }}</p>
-          <div class="discipline-row__foot">
-            <span>{{ item.deliverable_note }}</span>
-            <a class="text-link link-gold" href="{{ item.link_url | relative_url }}">{{ item.link_label }} &rarr;</a>
-          </div>
-        </article>
-        {% endfor %}
-
-        <div class="services-consultation reveal">
-          <div class="services-consultation__head">
-            <span class="eyebrow eyebrow--gold">Additional Commissions</span>
-            <h3>{{ srv.consultation_based.heading }}</h3>
-            <p>{{ srv.consultation_based.note }}</p>
-          </div>
-          <div class="services-consultation__grid">
-            {% for c in srv.consultation_based.items %}
-            <div>
-              <span class="services-consultation__badge">{{ c.status }}</span>
-              <h4>{{ c.title }}</h4>
-              <p class="consultation-desc">{{ c.description }}</p>
-              <a class="text-link link-ivory" href="{{ c.link_url | relative_url }}">{{ c.link_label }} &rarr;</a>
-            </div>
-            {% endfor %}
-          </div>
-        </div>
-      </div>
-
-      <div class="discipline-showcase__preview" aria-hidden="true">
-        <div class="discipline-showcase__stage">
-          {% assign disc_slugs = "banarasi-silk-diya,cinema-lens-study,mandap-jasmine-brass,varanasi-courtyard-arch" | split: "," %}
-          {% assign disc_alts = "Banarasi silk and diya wedding study,Anamorphic cinema camera and film reels,Mandap jasmine and brass kalash detail,Varanasi sandstone courtyard morning portrait light" | split: "," %}
-          {% for slug in disc_slugs %}
-          <div class="discipline-showcase__slide{% if forloop.first %} is-active{% endif %}" data-discipline-slide="{{ forloop.index0 }}">
-            <picture>
-              <source type="image/avif" srcset="{{ '/assets/images/brand/' | append: slug | append: '.avif' | relative_url }}">
-              <source type="image/webp" srcset="{{ '/assets/images/brand/' | append: slug | append: '.webp' | relative_url }}">
-              <img src="{{ '/assets/images/brand/' | append: slug | append: '.jpg' | relative_url }}" alt="{{ disc_alts[forloop.index0] }}" width="896" height="1200" loading="lazy" decoding="async">
-            </picture>
-          </div>
-          {% endfor %}
-        </div>
-        <p class="discipline-showcase__stage-caption" data-discipline-caption>{{ srv.confirmed.first.title }} — {{ srv.confirmed.first.subtitle }}</p>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- 05 · CINEMA SCREENING THEATER (GHAT BASALT) -->
+<!-- 05 · CINEMA & REELS SCREENING THEATER (GHAT BASALT) -->
 <section class="band band--basalt" aria-labelledby="cinema-heading">
   <div class="container">
     <div class="cinema-showcase reveal">
-      <div class="reveal-media reveal" data-parallax-box>
+      <div class="reveal-media" data-parallax-box>
         <button
           type="button"
           class="film-poster-btn"
@@ -278,7 +263,7 @@ permalink: /
               sizes="(max-width: 900px) 100vw, 60vw">
             <img
               src="{{ '/assets/images/brand/' | append: film_lead.poster_image | append: '.jpg' | relative_url }}"
-              alt="Twilight along Varanasi sandstone ghat steps lit by brass diyas"
+              alt="{{ film_lead.poster_alt | escape }}"
               width="1376"
               height="768"
               loading="lazy"
@@ -292,22 +277,60 @@ permalink: /
       </div>
 
       <div>
-        <p class="eyebrow eyebrow--gold">{{ site.data.films.chapter }}</p>
-        <h2 id="cinema-heading" data-split-words>{{ site.data.films.heading }}</h2>
+        <p class="eyebrow eyebrow--gold">05 · {{ site.data.films.cinema_overview.eyebrow }}</p>
+        <h2 id="cinema-heading" data-split-words>{{ site.data.films.cinema_overview.headline }}</h2>
         <hr class="hairline-rule">
-        <p class="copy-muted-dark">{{ site.data.films.lead }}</p>
+        <p class="copy-muted-dark">{{ site.data.films.cinema_overview.lead }}</p>
         <p class="copy-gold-soft">
-          {{ film_lead.audio_note }} · {{ film_lead.duration }}
+          Weddings · Varanasi Travel Reels · Car &amp; Bike Delivery Films · Cultural Aftermovies
         </p>
         <div class="cta-row">
-          <a class="btn btn--gold-outline" href="{{ '/wedding-films/' | relative_url }}" data-magnetic>Visit Screening Room</a>
+          <a class="btn btn--gold-outline" href="{{ '/wedding-films/' | relative_url }}" data-magnetic>Visit Cinema Theater</a>
+          <a class="text-link link-ivory" href="{{ '/services/car-bike-delivery-shoot/' | relative_url }}">Delivery &amp; Event Reels &rarr;</a>
         </div>
       </div>
     </div>
   </div>
 </section>
 
-<!-- 06 · FOUNDER ATELIER — VISHAL KUMAR (COLLECTOR IVORY) -->
+<!-- 06 · VARANASI CULTURAL IDENTITY SPOTLIGHT (OBSIDIAN) -->
+<section class="band band--obsidian varanasi-home" aria-labelledby="varanasi-home-heading">
+  <div class="container">
+    <div class="varanasi-home__grid">
+      <div class="varanasi-home__content reveal">
+        <span class="eyebrow eyebrow--gold">{{ h.varanasi_chapter.eyebrow }}</span>
+        <h2 id="varanasi-home-heading" data-split-words>{{ h.varanasi_chapter.headline }}</h2>
+        <p class="section-header__lead">{{ h.varanasi_chapter.lead }}</p>
+
+        <div class="varanasi-home__highlights">
+          {% for item in h.varanasi_chapter.highlights %}
+          <div class="varanasi-home__hl">
+            <h3>{{ item.label }}</h3>
+            <p>{{ item.detail }}</p>
+          </div>
+          {% endfor %}
+        </div>
+
+        <div class="cta-row">
+          <a class="btn btn--gold-solid" href="{{ '/varanasi/' | relative_url }}" data-magnetic>Explore Varanasi Monograph &rarr;</a>
+          <a class="btn btn--gold-outline" href="{{ '/services/tourist-travel-photography/' | relative_url }}">Book Ghat / Travel Shoot</a>
+        </div>
+      </div>
+
+      <div class="varanasi-home__visuals reveal-media">
+        {% include picture.html
+          slug="pwb-client-emblem"
+          alt="BANARAS WALE BHAIYA cultural brand emblem picturing a travel photographer above sunlit Varanasi riverboats and sandstone ghats"
+          ratio_class="ratio-4-5"
+          lightbox=true
+          lightbox_group="varanasi-home"
+          caption="@banaraswalebhaiya_ · 35,000+ Community & 829 Kashi Chronicles" %}
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 07 · FOUNDER ATELIER — VISHAL KUMAR (COLLECTOR IVORY) -->
 <section class="band band--ivory" id="founder-section" aria-labelledby="founder-heading">
   <div class="container">
     <div class="founder-atelier" data-founder-atelier>
@@ -316,29 +339,23 @@ permalink: /
       </div>
 
       <div class="founder-atelier__content reveal">
-        <span class="founder-atelier__watermark" lang="hi" aria-hidden="true">{{ h.founder_preview.watermark }}</span>
-        <p class="eyebrow eyebrow--muted">{{ h.founder_preview.chapter }}</p>
+        <span class="founder-atelier__watermark" lang="hi" aria-hidden="true">विशाल कुमार</span>
+        <p class="eyebrow eyebrow--muted">07 · {{ h.founder_preview.eyebrow }}</p>
         <h2 id="founder-heading" class="founder-atelier__heading" data-split-words>
-          {{ h.founder_preview.heading_lead }} <em>{{ h.founder_preview.heading_accent }}</em>
+          {{ h.founder_preview.name }} — <em>{{ h.founder_preview.title }}</em>
         </h2>
 
-        <blockquote class="founder-atelier__quote">
-          {{ h.founder_preview.quote }}
-        </blockquote>
-
         <div class="founder-atelier__body">
-          {% for para in h.founder_preview.paragraphs %}
-          <p>{{ para }}</p>
-          {% endfor %}
+          <p>{{ h.founder_preview.bio }}</p>
         </div>
 
         <div class="founder-dossier" data-stagger-group>
-          {% for row in h.founder_preview.dossier %}
+          {% for cred in h.founder_preview.credentials %}
           <div class="founder-dossier__row" data-stagger-item>
-            <span class="founder-dossier__code">{{ row.code }}</span>
+            <span class="founder-dossier__code">0{{ forloop.index }}</span>
             <div class="founder-dossier__info">
-              <h3>{{ row.label }}</h3>
-              <p>{{ row.detail }}</p>
+              <h3>{{ cred.label }}</h3>
+              <p>{{ cred.value }}</p>
             </div>
           </div>
           {% endfor %}
@@ -346,13 +363,13 @@ permalink: /
 
         <div class="founder-atelier__footer">
           <div class="founder-atelier__signoff">
-            <span class="founder-atelier__sign">{{ h.founder_preview.signature_name }}</span>
-            <span class="founder-atelier__role">{{ h.founder_preview.signature_role }}</span>
+            <span class="founder-atelier__sign">{{ h.founder_preview.name }}</span>
+            <span class="founder-atelier__role">{{ site.brand.name }} · Bhagwanpur, Lanka, Varanasi</span>
           </div>
 
           <div class="cta-row">
-            <a class="btn btn--obsidian" href="{{ h.founder_preview.cta_url | relative_url }}" data-magnetic>{{ h.founder_preview.cta_label }}</a>
-            <a class="btn btn--ghost-dark" href="{{ h.founder_preview.secondary_url | relative_url }}" data-magnetic>{{ h.founder_preview.secondary_label }}</a>
+            <a class="btn btn--obsidian" href="{{ '/about/' | relative_url }}" data-magnetic>Read Studio Story</a>
+            <a class="btn btn--ghost-dark" href="{{ site.brand.social.instagram_studio_url }}" target="_blank" rel="noopener noreferrer">{{ site.brand.social.instagram_studio_handle }}</a>
           </div>
         </div>
       </div>
@@ -360,38 +377,48 @@ permalink: /
   </div>
 </section>
 
-<!-- 07 · ARCHITECTURAL TRIPTYCH — KASHI LIGHT & SEASONAL MASTERY (SANDSTONE) -->
-<section class="band band--sandstone" aria-labelledby="kashi-heading">
+<!-- 08 · FLAGSHIP ARCHITECTURE & WEDDING PATHWAYS (SANDSTONE) -->
+<section class="band band--sandstone" aria-labelledby="pathways-heading">
   <div class="container">
     <div class="section-header reveal">
       <div class="section-header__main">
-        <span class="devanagari-accent" lang="hi">{{ h.varanasi_mastery.devanagari }}</span>
-        <p class="eyebrow eyebrow--muted">{{ h.varanasi_mastery.chapter }}</p>
-        <h2 id="kashi-heading" data-split-words>{{ h.varanasi_mastery.heading }}</h2>
-        <p class="section-header__lead">{{ h.varanasi_mastery.intro }}</p>
+        <p class="eyebrow eyebrow--muted">08 · Specialized Guides</p>
+        <h2 id="pathways-heading" data-split-words>Dedicated Experiences Across Every Life Chapter</h2>
+        <p class="section-header__lead">Whether planning a five-day wedding along the ghats, booking a dawn boat stroll, or reserving a showroom handover reel — explore tailored planning guides below.</p>
       </div>
-      <a class="text-link" href="{{ '/wedding-photography/' | relative_url }}">Varanasi Wedding Guide &rarr;</a>
+      <a class="text-link" href="{{ '/stories/' | relative_url }}">Browse Story Essays &rarr;</a>
     </div>
 
     <div class="architectural-triptych" data-stagger-group>
-      {% for card in h.varanasi_mastery.cards %}
       <article class="triptych-col reveal" data-stagger-item>
-        <span class="triptych-col__numeral">{{ card.index }}</span>
-        <h3>{{ card.title }}</h3>
-        <p>{{ card.text }}</p>
+        <span class="triptych-col__numeral">I</span>
+        <h3>Wedding &amp; Pre-Wedding</h3>
+        <p>Multi-day wedding photography, candlelit Haldi &amp; Phere, Pre-Wedding sunrise boats, Post-Wedding portraits, and archival linen albums.</p>
+        <a class="text-link" href="{{ '/wedding-photography/' | relative_url }}">Explore Wedding Guide &rarr;</a>
       </article>
-      {% endfor %}
+      <article class="triptych-col reveal" data-stagger-item>
+        <span class="triptych-col__numeral">II</span>
+        <h3>Travel, Portraits &amp; Family</h3>
+        <p>Tourist &amp; Ghat Photography, solo travel essays, maternity calm, newborn home portraits, birthdays &amp; surprise family celebrations.</p>
+        <a class="text-link" href="{{ '/services/tourist-travel-photography/' | relative_url }}">Explore Personal &amp; Travel &rarr;</a>
+      </article>
+      <article class="triptych-col reveal" data-stagger-item>
+        <span class="triptych-col__numeral">III</span>
+        <h3>Pujas, Vehicles &amp; Live Events</h3>
+        <p>Griha Pravesh rituals, business &amp; shop openings, Satyanarayan Katha, cultural summits, and dynamic dealership car &amp; bike delivery reels.</p>
+        <a class="text-link" href="{{ '/services/puja-inauguration-shoot/' | relative_url }}">Explore Puja &amp; Milestones &rarr;</a>
+      </article>
     </div>
   </div>
 </section>
 
-<!-- 08 · VERIFIED KIND WORDS (STRICTLY GATED UNTIL CLIENT HANDOVER) -->
+<!-- 09 · VERIFIED CLIENT REVIEWS (STRICTLY GATED UNTIL AUTHENTIC HANDOVER QUOTES EXIST) -->
 {% if site.features.show_verified_reviews and site.data.testimonials.published.size > 0 %}
 <section class="band band--ivory" aria-labelledby="reviews-heading">
   <div class="container">
     <div class="section-header section-header--centered reveal">
       <div class="section-header__main">
-        <p class="eyebrow eyebrow--muted">08 · Kind Words</p>
+        <p class="eyebrow eyebrow--muted">Kind Words</p>
         <h2 id="reviews-heading" data-split-words>Reflections From Families We Documented</h2>
       </div>
     </div>
@@ -409,5 +436,5 @@ permalink: /
 </section>
 {% endif %}
 
-<!-- 09 · BOOKING CONCIERGE -->
-{% include inquiry-concierge.html uid="home" %}
+<!-- 10 · STUDIO CONTACT, GOOGLE MAP & BOOKING CONCIERGE -->
+{% include inquiry-concierge.html uid="home" show_map=true %}

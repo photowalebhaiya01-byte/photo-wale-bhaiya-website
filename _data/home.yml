@@ -1,162 +1,113 @@
+# ==============================================================================
+# PHOTO WALE BHAIYA — Homepage Content Architecture
+# ==============================================================================
+
 hero:
-  signature: "Wedding Photography & Cinema · Varanasi, India"
-  headline_line_1: "Sacred Vows."
-  headline_line_2_prefix: "Eternal"
-  headline_line_2_suffix: "Frames."
-  statement: "Where love becomes art, and every moment becomes timeless."
-  primary_cta:
-    label: "Explore Stories"
-    url: "/stories/"
-  secondary_cta:
-    label: "Inquire for Dates"
-    url: "/inquire/"
-  image:
-    slug: "varanasi-ghats-dawn"
-    alt: "Morning river mist drifting across the sandstone ghats and temple spires of Varanasi with a moored wooden boat on calm Ganga waters"
-    width: 1376
-    height: 768
-    is_concept: true
-    concept_note: "Plate 00 · Kashi Dawn — Private Client Galleries Available Upon Consultation"
+  eyebrow: "PHOTO WALE BHAIYA · Varanasi, India · Founded by Vishal Kumar"
+  headline_line_1: "Sacred Light."
+  headline_line_2: "Timeless Stories."
+  subheadline: >-
+    Editorial photography & atmospheric cinematography in the living heart of Varanasi —
+    crafting multi-day weddings, Kashi ghat chronicles, milestones, vehicle delivery reels, and auspicious beginnings.
+  cta_primary: "Explore All Services"
+  cta_primary_url: "/services/"
+  cta_secondary: "Book via WhatsApp"
+  image_slug: "varanasi-ghats-dawn"
+  image_alt: "Dawn mist drifting over ancient sandstone ghats and a solitary wooden rowboat in Varanasi"
 
 manifesto:
-  chapter: "02 · Editorial Philosophy"
-  devanagari: "काशी"
-  heading: "True Emotion Never Fades With Trends"
-  paragraphs:
-    - >-
-      Most wedding coverage chases tomorrow's feed algorithm. We photograph
-      weddings for how deeply they will move a family thirty years from now.
-    - >-
-      Founded in Varanasi by Vishal Kumar, PHOTO WALE BHAIYA brings together
-      quiet editorial composition and the approachable warmth of family trust—preserving
-      unguarded tears, sacred chants along the ghats, and fleeting generational glances
-      without artificial watermarks or staged spectacle.
-  image:
-    slug: "varanasi-courtyard-arch"
-    alt: "Golden dawn sunlight pouring through carved sandstone arches of a Varanasi heritage courtyard onto scattered rose petals"
-    width: 896
-    height: 1200
-    caption: "Plate I · Morning Courtyard Light, Varanasi"
+  eyebrow: "The Studio Thesis"
+  headline: "Built For Varanasi's Light. Trusted For Life's Defining Chapters."
+  body: >-
+    Founded by Vishal Kumar in Lanka, Varanasi, PHOTO WALE BHAIYA operates beyond a single niche —
+    uniting the sensitivity of a bespoke wedding & cinema studio with an insider's love for Kashi's mornings,
+    auspicious family rituals, maternity quietness, landmark celebrations, and milestone handovers.
   principles:
-    - number: "01"
-      title: "Emotion Before Poses"
-      detail: "Unscripted laughter, quiet prayers, and unguarded family embrace take precedence over rigid checklists."
-    - number: "02"
-      title: "Calmly Protective Presence"
-      detail: "True to the name 'Bhaiya', we move alongside families with respectful patience during emotional rituals."
-    - number: "03"
-      title: "Archival Color Fidelity"
-      detail: "Honest Indian skin tones, Banarasi silk richness, and clean deep shadows built to age gracefully in linen albums."
+    - label: "Unhurried Craft"
+      detail: "Anticipated emotion, honest skin tones, and editorial composition — never artificial pose templates."
+    - label: "Full-Spectrum Studio"
+      detail: "Eight specialized photographic & film disciplines built around one consistent artistic standard."
+    - label: "Varanasi Fluency"
+      detail: "Deep navigational knowledge of dawn riverboats, ghat timings, heritage palaces, and temple protocols."
 
-filmstrip:
-  chapter: "03 · Visual Anthology"
-  heading: "Curated Exhibition Studies"
+varanasi_chapter:
+  eyebrow: "06 · The Cultural Identity"
+  headline: "Photography Rooted In Living Kashi"
   lead: >-
-    Light, architecture, sacred flame, and tactile heirloom craft across Varanasi.
-    Private full-day couple galleries from Vishal's archives are shared directly during consultation.
-  cta_label: "Explore Full Essays"
-  cta_url: "/stories/"
-  plates:
-    - index: "01"
-      orientation: "portrait"
-      slug: "banarasi-silk-diya"
-      alt: "Hammered brass diya flickering beside crimson and gold brocade Banarasi silk and marigold petals"
-      width: 896
-      height: 1200
-      title: "Crimson & Brass Stillness"
-      subtitle: "Ritual Firelight · Kashi"
-    - index: "02"
-      orientation: "landscape"
-      slug: "ganga-twilight-diyas"
-      alt: "Twilight along Varanasi sandstone ghat steps lit by glowing brass oil lamps overlooking calm dark river water"
-      width: 1376
-      height: 768
-      title: "Dusk Along the Steps"
-      subtitle: "Twilight Ganga Reflections"
-    - index: "03"
-      orientation: "portrait"
-      slug: "mandap-jasmine-brass"
-      alt: "Ivory silk mandap drape with cascading fresh mogra jasmine, marigold garlands, and engraved brass kalash"
-      width: 896
-      height: 1200
-      title: "Mogra, Silk & Kalash"
-      subtitle: "Mandap Sacred Textures"
-    - index: "04"
-      orientation: "landscape"
-      slug: "heirloom-linen-album"
-      alt: "Ivory linen wedding album embossed in gold foil reading PHOTO WALE BHAIYA Varanasi beside a dark keepsake box"
-      width: 1376
-      height: 768
-      title: "Heirloom Linen Editions"
-      subtitle: "Tactile Archival Keepsakes"
-    - index: "05"
-      orientation: "portrait"
-      slug: "varanasi-courtyard-arch"
-      alt: "Morning sunlight streaming through carved sandstone courtyard arches onto scattered rose petals"
-      width: 896
-      height: 1200
-      title: "Cusped Stone & Dawn Rays"
-      subtitle: "Heritage Palace Light"
-    - index: "06"
-      orientation: "landscape"
-      slug: "cinema-lens-study"
-      alt: "Matte black cinema camera rig with anamorphic lens and brass film reels beside handwritten paper on slate stone"
-      width: 1376
-      height: 923
-      title: "Anamorphic Storytelling"
-      subtitle: "4K Narrative Cinema Rig"
+    Few places demand deeper visual respect than Banaras. Before stepping into any wedding mandap or ghat sunrise,
+    our team spent years chronicling @banaraswalebhaiya_'s 829 Kashi stories for more than 35,000 community followers —
+    understanding exactly when mist parts off the water and when stone holds golden fire.
+  highlights:
+    - label: "Assi & Southern Ghats"
+      detail: "Calm sunrise boat routes for solo, couple, tourist, and pre-wedding storytelling."
+    - label: "Hospitality & Heritage"
+      detail: "Proven visual direction inside Taj Ganges, BrijRama Palace, Guleria Kothi & Cantonment lawns."
+    - label: "Vaishnav Nagar Studio"
+      detail: "Headquartered in Bhagwanpur, Lanka (221005) for punctual citywide & pan-India dispatch."
 
 founder_preview:
-  chapter: "06 · Founder & Creative Director"
-  watermark: "काशी"
-  heading_lead: "Vishal Kumar —"
-  heading_accent: "The Eye Behind Photo Wale Bhaiya"
-  quote: >-
-    “Calling someone ‘Bhaiya’ in an Indian home means more than commissioning a camera—it means
-    trusting a guardian with moments that will outlive everyone in the room.”
-  paragraphs:
-    - >-
-      Founded in Varanasi by Vishal Kumar, PHOTO WALE BHAIYA brings together quiet editorial
-      discipline and the warmth of family trust—documenting weddings, intimate rituals, and
-      cinema without staged noise or intrusive spectacle.
-    - >-
-      Alongside the wedding atelier (@photowalebhaiya_01), Vishal leads @banaraswalebhaiya_,
-      a living visual chronicle of Kashi's ghats, architecture, and dawn light followed by over
-      35,000 readers across 829 chronicles. Pictured here at the Uttar Pradesh Creators Impact
-      Summit 2026, he brings that same lived cultural fluency to every celebration he directs.
-  dossier:
-    - code: "01"
-      label: "Creative Stewardship"
-      detail: "Direct consultation, visual direction, and personal oversight with Vishal from inquiry to delivery."
-    - code: "02"
-      label: "Cultural Origin"
-      detail: "Rooted in Varanasi (25.3176° N · 82.9739° E); accepting select celebrations across Uttar Pradesh & India."
-    - code: "03"
-      label: "Community Recognition"
-      detail: "Awarded Certificate of Appreciation at the Uttar Pradesh Creators Impact Summit 2026 (Sultanpur, U.P.)."
-  signature_name: "Vishal Kumar"
-  signature_role: "Founder & Principal Storyteller · Varanasi, India"
-  cta_label: "Read Vishal's Story"
-  cta_url: "/about/"
-  secondary_label: "Inquire With Vishal"
-  secondary_url: "/inquire/"
+  eyebrow: "Founder & Principal Vision"
+  name: "Vishal Kumar"
+  title: "Founder · Lead Photographer & Visual Director"
+  bio: >-
+    Grounded in Bhagwanpur, Varanasi, Vishal Kumar founded PHOTO WALE BHAIYA with a quiet conviction:
+    every photograph should preserve dignity long after trends vanish. Combining disciplined multi-discipline
+    production with over 35,000+ community supporters across @banaraswalebhaiya_ and recognition at the
+    Uttar Pradesh Creators Impact Summit 2026, Vishal oversees studio creative direction personally.
+  credentials:
+    - label: "Commission Studio"
+      value: "@photowalebhaiya_01"
+    - label: "Cultural Reach"
+      value: "@banaraswalebhaiya_ (35,000+ followers · 829 chronicles)"
+    - label: "Institutional Recognition"
+      value: "Certificate of Appreciation — Uttar Pradesh Creators Impact Summit 2026"
+    - label: "Home Studio Base"
+      value: "Vaishnav Nagar Colony, Bhagwanpur, Lanka, Varanasi – 221005"
 
-varanasi_mastery:
-  chapter: "07 · Local Craft & Seasonality"
-  devanagari: "बनारस · प्रकाश"
-  heading: "Navigating Kashi's Light, Ghats & Celebrations"
-  intro: >-
-    Shooting in Varanasi requires far more than camera equipment. From timing
-    boat portraits before dawn at Assi Ghat to working gracefully inside heritage
-    courtyards without intrusive lighting rigs, local intuition protects the mood
-    of your wedding day.
-  cards:
+filmstrip:
+  eyebrow: "Exhibition Plates · Studio Visual Craft"
+  headline: "Visual Studies Across Stone, Silk, Brass & Cinema"
+  lead: >-
+    Inspect our atmospheric reference studies and authentic brand works framing every discipline. Dedicated client wedding,
+    celebration, and delivery archives expand dynamically as approved sets leave post-production.
+  frames:
     - index: "I"
-      title: "Ghat & Riverboat Timing"
-      text: "Knowing the exact early-morning window when river mist softens sandstone arches and boat movement remains serene."
+      image: "varanasi-ghats-dawn"
+      category: "01 · Tourist & Travel"
+      title: "Subah-e-Banaras · Ghat Sanctuary"
+      caption: "Sunrise boat composition along southern sandstone ghats"
     - index: "II"
-      title: "Heritage Venue Sensibility"
-      text: "Respectful coordination for intimate celebrations across riverside palaces, heritage courtyards, and Cantonment lawns such as Taj Ganges, BrijRama Palace, and Guleria Kothi."
+      image: "mandap-jasmine-brass"
+      category: "06 & 08 · Wedding & Puja"
+      title: "Kalash, Jasmine & Sacred Flame"
+      caption: "Traditional Banarasi brasswork and auspicious ritual light"
     - index: "III"
-      title: "Seasonal Awareness (Oct–Mar)"
-      text: "Anticipating crisp 18°C–28°C winter evenings, November Dev Deepawali access congestion, and December–January morning fog for smooth family schedules."
+      image: "varanasi-courtyard-arch"
+      category: "02 & 07 · Celebrations & Portraits"
+      title: "Haveli Light & Rose Petals"
+      caption: "Architectural sandstone bounce ideal for celebrations and couple essays"
+    - index: "IV"
+      image: "cinema-lens-study"
+      category: "03 & 05 · Events & Vehicle Reels"
+      title: "Cine Glass & Motion Rhythm"
+      caption: "Controlled cinema optics crafted for live stages and delivery reels"
+    - index: "V"
+      image: "camera-craft-study"
+      category: "07 · Personal & Portfolio"
+      title: "Manual Tactility On Zari Weave"
+      caption: "Measured portrait focus anchored in heritage silk and quiet study"
+    - index: "VI"
+      image: "banarasi-silk-diya"
+      category: "06 · Bridal & Ceremonial"
+      title: "Crimson Banarasi & Diya Ember"
+      caption: "Heirloom textile texture met with candlelight discipline"
+    - index: "VII"
+      image: "heirloom-linen-album"
+      category: "04 & 06 · Maternity & Heirlooms"
+      title: "The Keepsake Linen Monograph"
+      caption: "Embossed linen keepsake editions designed to pass down untouched"
+    - index: "VIII"
+      image: "ganga-twilight-diyas"
+      category: "01 & 03 · Cultural Twilight"
+      title: "Blue Hour Across Kashi Steps"
+      caption: "Twilight riverfront illumination framing devotional festivals and gatherings"

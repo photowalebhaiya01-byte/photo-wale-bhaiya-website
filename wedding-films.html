@@ -1,13 +1,12 @@
 ---
 layout: page
-title: "Cinematic Wedding Films"
-description: "Atmospheric wedding cinematography in Varanasi by PHOTO WALE BHAIYA. Natural soundscapes, unhurried editing rhythm, and narrative storytelling."
-eyebrow: "05 · Cinema Screening Room"
-hero_title: "Unhurried Cinema Shaped Around Real Voices"
+title: "Cinema, Wedding Films & Reels"
+description: "Atmospheric wedding cinematography, Varanasi travel reels, car & bike delivery films, and cultural event coverage by PHOTO WALE BHAIYA."
+eyebrow: "Moving Image · Cinema Archive"
+hero_title: "Unhurried Cinema Shaped Around Real Sound"
 lead: >-
-  No forced templates, no harsh audio drops, and zero invasive lighting rigs.
-  Our films weave natural ceremony chants, family blessings, and Varanasi's ambient
-  soundscape into timeless keepsakes.
+  No forced buzz-trends or invasive lighting rigs. From three-day wedding cinema and
+  Assi Ghat travel films to crisp dealership vehicle handover reels, every film preserves honest sound and pacing.
 header_theme: "dark"
 permalink: /wedding-films/
 ---
@@ -16,16 +15,13 @@ permalink: /wedding-films/
     <div class="section-header reveal">
       <div class="section-header__main">
         <p class="eyebrow eyebrow--gold">Click-to-Play Theater</p>
-        <h2 id="screening-list-heading">Curated Screening Room</h2>
-        <p class="section-header__lead">
-          Films open inside an uninterrupted obsidian theater only when you click play—preserving
-          mobile bandwidth and calm viewing focus.
-        </p>
+        <h2 id="screening-list-heading">{{ site.data.films.cinema_overview.headline }}</h2>
+        <p class="section-header__lead">{{ site.data.films.cinema_overview.lead }}</p>
       </div>
     </div>
 
     <div class="grid-2">
-      {% for film in site.data.films.items limit: 2 %}
+      {% for film in site.data.films.films limit: 2 %}
       <article class="film-card reveal">
         <button
           type="button"
@@ -42,7 +38,7 @@ permalink: /wedding-films/
           <picture>
             <source type="image/avif" srcset="{{ '/assets/images/brand/' | append: film.poster_image | append: '.avif' | relative_url }}">
             <source type="image/webp" srcset="{{ '/assets/images/brand/' | append: film.poster_image | append: '.webp' | relative_url }}">
-            <img src="{{ '/assets/images/brand/' | append: film.poster_image | append: '.jpg' | relative_url }}" alt="{{ film.title | escape }}" width="1376" height="768" loading="lazy" decoding="async">
+            <img src="{{ '/assets/images/brand/' | append: film.poster_image | append: '.jpg' | relative_url }}" alt="{{ film.poster_alt | escape }}" width="1376" height="768" loading="lazy" decoding="async">
           </picture>
           <span class="film-poster-btn__overlay">
             <span class="film-poster-btn__play" aria-hidden="true">&#9654;</span>
@@ -51,10 +47,10 @@ permalink: /wedding-films/
         </button>
 
         <div class="film-card__meta">
-          <p class="eyebrow eyebrow--gold eyebrow--tight">{{ film.location }} · {{ film.duration }}</p>
+          <p class="eyebrow eyebrow--gold eyebrow--tight">{{ film.discipline }} · {{ film.location }}</p>
           <h3 class="film-card__title">{{ film.title }}</h3>
           <p class="film-card__summary">{{ film.summary }}</p>
-          <p class="film-card__audio">{{ film.audio_note }}</p>
+          <p class="film-card__audio">{{ film.duration }} · {{ film.aspect }}</p>
         </div>
       </article>
       {% endfor %}
@@ -64,7 +60,7 @@ permalink: /wedding-films/
 
 <section class="band band--obsidian" aria-labelledby="reel-architecture-heading">
   <div class="container">
-    {% assign craft_film = site.data.films.items.last %}
+    {% assign craft_film = site.data.films.films.last %}
     <div class="split-asymmetric">
       <div class="reveal">
         <button
@@ -82,7 +78,7 @@ permalink: /wedding-films/
           <picture>
             <source type="image/avif" srcset="{{ '/assets/images/brand/' | append: craft_film.poster_image | append: '.avif' | relative_url }}">
             <source type="image/webp" srcset="{{ '/assets/images/brand/' | append: craft_film.poster_image | append: '.webp' | relative_url }}">
-            <img src="{{ '/assets/images/brand/' | append: craft_film.poster_image | append: '.jpg' | relative_url }}" alt="Boutique cinema camera with anamorphic prime lens and brass film reels" width="1376" height="923" loading="lazy" decoding="async">
+            <img src="{{ '/assets/images/brand/' | append: craft_film.poster_image | append: '.jpg' | relative_url }}" alt="{{ craft_film.poster_alt | escape }}" width="1376" height="923" loading="lazy" decoding="async">
           </picture>
           <span class="film-poster-btn__overlay">
             <span class="film-poster-btn__play" aria-hidden="true">&#9654;</span>
@@ -91,21 +87,18 @@ permalink: /wedding-films/
         </button>
       </div>
       <div class="reveal">
-        <p class="eyebrow eyebrow--gold">Anamorphic &amp; Ambient Sound</p>
+        <p class="eyebrow eyebrow--gold">{{ craft_film.discipline }} · Commercial &amp; Milestone Cinema</p>
         <h2 id="reel-architecture-heading">{{ craft_film.title }}</h2>
         <hr class="hairline-rule">
-        <p class="copy-muted-dark">
-          {{ craft_film.summary }} Short highlight cuts and multi-minute wedding
-          films are graded cleanly without viral hook text banners or intrusive camera rigs.
-        </p>
-        <p class="copy-gold-soft">{{ craft_film.audio_note }}</p>
+        <p class="copy-muted-dark">{{ craft_film.summary }}</p>
+        <p class="copy-gold-soft">{{ craft_film.location }} · {{ craft_film.aspect }}</p>
         <div class="cta-row">
-          <a class="btn btn--gold-solid" href="{{ '/inquire/?service=Cinematic+Wedding+Film' | relative_url }}">Inquire About Wedding Films</a>
-          <a class="btn btn--outline-light" href="{{ site.brand.social.instagram_studio_url }}" target="_blank" rel="noopener noreferrer">
-            Follow {{ site.brand.social.instagram_studio_handle }}
-          </a>
+          <a class="btn btn--gold-solid" href="{{ '/services/car-bike-delivery-shoot/' | relative_url }}">Delivery Reels Guide</a>
+          <a class="btn btn--gold-outline" href="{{ '/services/events-special-occasions/' | relative_url }}">Event Videography</a>
         </div>
       </div>
     </div>
   </div>
 </section>
+
+{% include inquiry-concierge.html uid="films" preselect_service="Wedding Photography & Cinematography" heading="Commission Cinema or Reels" show_map=false %}

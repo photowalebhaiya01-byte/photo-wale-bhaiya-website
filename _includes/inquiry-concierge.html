@@ -1,26 +1,42 @@
-{% assign concierge = site.data.inquire %}
+{% assign uid = include.uid | default: 'main' %}
+{% assign concierge = site.data.inquire.concierge %}
 {% assign wa_base_encoded = site.brand.whatsapp_prefill | url_encode %}
-<section class="concierge-band band band--obsidian" id="inquire-concierge" aria-labelledby="concierge-heading">
+<section class="concierge-band band band--obsidian" id="inquire-concierge-{{ uid }}" aria-labelledby="concierge-heading-{{ uid }}">
   <div class="container">
     <div class="concierge-grid">
       <div class="concierge-info reveal">
         <p class="eyebrow eyebrow--gold">{{ concierge.eyebrow }}</p>
-        <h2 id="concierge-heading" class="concierge-info__title">{{ include.heading | default: concierge.heading }}</h2>
-        <p class="concierge-info__lead">{{ include.lead | default: concierge.lead }}</p>
+        <h2 id="concierge-heading-{{ uid }}" class="concierge-info__title">{{ include.heading | default: concierge.headline }}</h2>
+        <p class="concierge-info__lead">{{ include.lead | default: concierge.subheadline }}</p>
 
         <div class="concierge-channels">
-          <div class="concierge-channel">
-            <span class="meta-label meta-label--gold">WhatsApp &amp; Direct Telephone</span>
-            <a class="concierge-channel__primary" href="tel:{{ site.brand.phone_tel }}" data-track="click_phone_call">
-              {{ site.brand.phone_display }}
-            </a>
-            <p class="concierge-channel__note">{{ concierge.response_note }}</p>
+          <div class="concierge-channel concierge-channel--split">
+            <div>
+              <span class="meta-label meta-label--gold">WhatsApp &amp; Phone</span>
+              <a class="concierge-channel__primary" href="tel:{{ site.brand.phone_tel }}" data-track="click_phone_call">
+                {{ site.brand.phone_display }}
+              </a>
+            </div>
+            <div>
+              <span class="meta-label meta-label--gold">Official Studio Email</span>
+              <a class="concierge-channel__email" href="mailto:{{ site.brand.email }}">
+                {{ site.brand.email }}
+              </a>
+            </div>
           </div>
 
           <div class="concierge-channel">
-            <span class="meta-label meta-label--gold">One-Tap WhatsApp Inquiries</span>
+            <span class="meta-label meta-label--gold">Studio Location · Varanasi</span>
+            <p class="concierge-channel__address">{{ site.brand.address.full }}</p>
+            <a class="concierge-channel__maplink" href="{{ site.brand.address.maps_url }}" target="_blank" rel="noopener noreferrer">
+              Open Studio Pin in Google Maps &rarr;
+            </a>
+          </div>
+
+          <div class="concierge-channel">
+            <span class="meta-label meta-label--gold">Instant WhatsApp Briefs</span>
             <div class="concierge-quick-links">
-              {% for prompt in concierge.quick_whatsapp_prompts %}
+              {% for prompt in site.data.inquire.quick_whatsapp_prompts %}
               {% assign prompt_msg = prompt.message | url_encode %}
               <a class="concierge-quick-link" href="https://wa.me/{{ site.brand.whatsapp_number }}?text={{ prompt_msg }}" target="_blank" rel="noopener noreferrer" data-track="click_whatsapp">
                 <span>{{ prompt.label }}</span>
@@ -32,7 +48,7 @@
 
           <div class="concierge-channel concierge-channel--split">
             <div>
-              <span class="meta-label meta-label--gold">Wedding Portfolio</span>
+              <span class="meta-label meta-label--gold">Studio Journal</span>
               <a href="{{ site.brand.social.instagram_studio_url }}" target="_blank" rel="noopener noreferrer">{{ site.brand.social.instagram_studio_handle }}</a>
             </div>
             <div>
@@ -45,9 +61,9 @@
 
       <div class="concierge-card reveal">
         <div class="concierge-card__header">
-          <p class="eyebrow eyebrow--dark">Date Availability &amp; Consultation</p>
-          <h3 class="concierge-card__title">Tell Us About Your Celebration</h3>
-          <p class="concierge-card__sub">Complete these five details to prepare a pre-filled WhatsApp inquiry directly for Vishal Kumar.</p>
+          <p class="eyebrow eyebrow--dark">Date Availability &amp; Studio Dispatch</p>
+          <h3 class="concierge-card__title">Share Your Session Details</h3>
+          <p class="concierge-card__sub">Select your discipline and preferred date below to prepare a structured inquiry directly for {{ site.brand.founder }} on WhatsApp or email.</p>
         </div>
 
         <form class="concierge-form" data-concierge-form data-whatsapp="{{ site.brand.whatsapp_number }}" data-endpoint="{{ site.integrations.formspree_endpoint }}" novalidate>
@@ -55,40 +71,46 @@
 
           <div class="concierge-form__row">
             <div class="field">
-              <label for="inq-names-{{ include.uid | default: 'main' }}">Couple or Host Name(s) <span class="req" aria-hidden="true">*</span></label>
-              <input id="inq-names-{{ include.uid | default: 'main' }}" name="names" type="text" autocomplete="name" placeholder="e.g. Ananya &amp; Rohan" required>
+              <label for="inq-names-{{ uid }}">Your Name / Couple Name <span class="req" aria-hidden="true">*</span></label>
+              <input id="inq-names-{{ uid }}" name="names" type="text" autocomplete="name" placeholder="e.g. Ananya &amp; Rohan" required>
             </div>
 
             <div class="field">
-              <label for="inq-dates-{{ include.uid | default: 'main' }}">Preferred Dates / Month <span class="req" aria-hidden="true">*</span></label>
-              <input id="inq-dates-{{ include.uid | default: 'main' }}" name="dates" type="text" placeholder="e.g. 24–26 Nov 2027" required>
+              <label for="inq-dates-{{ uid }}">Preferred Dates / Month <span class="req" aria-hidden="true">*</span></label>
+              <input id="inq-dates-{{ uid }}" name="dates" type="text" placeholder="e.g. 24–26 Nov 2027 / Tomorrow Sunrise" required>
             </div>
           </div>
 
           <div class="concierge-form__row">
             <div class="field">
-              <label for="inq-venue-{{ include.uid | default: 'main' }}">City &amp; Venue (if decided) <span class="req" aria-hidden="true">*</span></label>
-              <input id="inq-venue-{{ include.uid | default: 'main' }}" name="venue" type="text" placeholder="e.g. Varanasi · Taj Ganges / Assi Ghat" required>
+              <label for="inq-venue-{{ uid }}">City, Ghat, Showroom or Venue <span class="req" aria-hidden="true">*</span></label>
+              <input id="inq-venue-{{ uid }}" name="venue" type="text" placeholder="e.g. Assi Ghat / Taj Ganges / Lanka" required>
             </div>
 
             <div class="field">
-              <label for="inq-phone-{{ include.uid | default: 'main' }}">WhatsApp / Phone Number <span class="req" aria-hidden="true">*</span></label>
-              <input id="inq-phone-{{ include.uid | default: 'main' }}" name="phone" type="tel" autocomplete="tel" placeholder="+91 98XXX XXXXX" required>
+              <label for="inq-phone-{{ uid }}">WhatsApp / Mobile Number <span class="req" aria-hidden="true">*</span></label>
+              <input id="inq-phone-{{ uid }}" name="phone" type="tel" autocomplete="tel" placeholder="+91 98XXX XXXXX" required>
             </div>
           </div>
 
           <div class="field">
-            <label for="inq-service-{{ include.uid | default: 'main' }}">Celebration Focus</label>
-            <select id="inq-service-{{ include.uid | default: 'main' }}" name="service">
-              {% for opt in concierge.services_options %}
-              <option value="{{ opt }}">{{ opt }}</option>
+            <label for="inq-service-{{ uid }}">Photography / Cinema Discipline</label>
+            <select id="inq-service-{{ uid }}" name="service">
+              {% for cat in site.data.services.categories %}
+              <option value="{{ cat.title }}"{% if include.preselect_service == cat.title %} selected{% endif %}>{{ cat.number }} · {{ cat.title }}</option>
               {% endfor %}
+              <option value="Multi-Discipline / Custom Commission"{% if include.preselect_service == "Multi-Discipline / Custom Commission" %} selected{% endif %}>09 · Multi-Discipline / Custom Commission</option>
             </select>
           </div>
 
           <div class="field">
-            <label for="inq-notes-{{ include.uid | default: 'main' }}">Rituals, Vision or Notes <span class="optional">(Optional)</span></label>
-            <textarea id="inq-notes-{{ include.uid | default: 'main' }}" name="notes" rows="3" placeholder="Share ceremony count, morning ghat ideas, or preferred callback time..."></textarea>
+            <label for="inq-subservice-{{ uid }}">Specific Shoot Focus <span class="optional">(e.g. Ghat Photography, Griha Pravesh, New Car Delivery)</span></label>
+            <input id="inq-subservice-{{ uid }}" name="subservice" type="text" placeholder="Optional: name specific shoot or rituals" value="{{ include.preselect_sub | default: '' }}">
+          </div>
+
+          <div class="field">
+            <label for="inq-notes-{{ uid }}">Notes, Timing or Creative Vision <span class="optional">(Optional)</span></label>
+            <textarea id="inq-notes-{{ uid }}" name="notes" rows="3" placeholder="Share event flow, delivery showroom timing, boat morning wishes, or preferred callback hours..."></textarea>
           </div>
 
           <div class="concierge-form__actions">
@@ -96,20 +118,16 @@
               {% if site.integrations.formspree_endpoint != "" %}
                 Submit Inquiry &amp; Prepare WhatsApp
               {% else %}
-                Check Date via WhatsApp Concierge
+                Check Availability via WhatsApp Concierge
               {% endif %}
             </button>
             <p class="concierge-form__footnote">
-              {% if site.integrations.formspree_endpoint != "" %}
-                Submits directly to studio inbox and opens a pre-formatted WhatsApp thread to {{ site.brand.phone_display }}.
-              {% else %}
-                Static-site direct mode: formats your celebration brief cleanly and opens WhatsApp with {{ site.brand.phone_display }}. No details are shared publicly.
-              {% endif %}
+              Direct concierge: formats your commission details cleanly and opens WhatsApp with {{ site.brand.phone_display }}, or reach us anytime at <a href="mailto:{{ site.brand.email }}">{{ site.brand.email }}</a>.
             </p>
           </div>
 
           <div class="concierge-form__result" data-form-result hidden>
-            <p class="concierge-form__result-title">Inquiry Ready for Vishal Kumar</p>
+            <p class="concierge-form__result-title">Inquiry Brief Prepared for {{ site.brand.founder }}</p>
             <p class="concierge-form__result-copy" data-result-summary></p>
             <div class="concierge-form__result-links">
               <a class="btn btn--obsidian" href="#" target="_blank" rel="noopener noreferrer" data-result-wa-link data-track="click_whatsapp">
@@ -121,5 +139,28 @@
         </form>
       </div>
     </div>
+
+    {% if include.show_map != false %}
+    <div class="studio-map-module reveal">
+      <div class="studio-map-module__info">
+        <span class="eyebrow eyebrow--gold">Visit or Pin The Studio</span>
+        <h3 class="studio-map-module__title">{{ site.brand.name }} · Bhagwanpur, Lanka</h3>
+        <p class="studio-map-module__addr">{{ site.brand.address.full }}</p>
+        <p class="studio-map-module__note">Situated minutes from BHU, Lanka, and Assi Ghat — please call or text {{ site.brand.phone_display }} before visiting so Vishal can schedule an unhurried consultation window.</p>
+        <div class="studio-map-module__cta">
+          <a class="btn btn--gold-solid" href="{{ site.brand.address.maps_url }}" target="_blank" rel="noopener noreferrer">Open Directions in Google Maps &rarr;</a>
+          <a class="btn btn--outline-light" href="mailto:{{ site.brand.email }}">Email Studio</a>
+        </div>
+      </div>
+      <div class="studio-map-module__embed">
+        <iframe
+          title="Google Maps location for {{ site.brand.name }}, {{ site.brand.address.full }}"
+          src="{{ site.brand.address.maps_embed_url }}"
+          loading="lazy"
+          referrerpolicy="no-referrer-when-downgrade"
+          allowfullscreen></iframe>
+      </div>
+    </div>
+    {% endif %}
   </div>
 </section>

@@ -3,12 +3,14 @@
 # Brand by Vishal Kumar · Varanasi, Uttar Pradesh, India
 # ==============================================================================
 
-title: "PHOTO WALE BHAIYA — Luxury Wedding Photography & Cinematic Films | Varanasi"
-tagline: "Sacred Vows. Eternal Frames."
+title: "PHOTO WALE BHAIYA — Photography & Cinematography Studio in Varanasi | Vishal Kumar"
+tagline: "Sacred Vows. Living Stories. Eternal Frames."
 description: >-
-  Boutique wedding photography and atmospheric cinematography studio in Varanasi,
-  founded by Vishal Kumar. Unposed emotional heirlooms crafted across Kashi,
-  Uttar Pradesh, and destination celebrations across India.
+  PHOTO WALE BHAIYA is a full-spectrum photography and cinematography studio in
+  Varanasi, Uttar Pradesh, founded by Vishal Kumar — crafting wedding films,
+  Kashi ghat & travel sessions, birthday & celebration shoots, event coverage,
+  maternity & baby portraits, vehicle delivery reels, personal & couple shoots,
+  and sacred puja & inauguration documentation.
 
 # NOTE: photowalebhaiya.com belongs to an unrelated business in Gwalior.
 # Update `url` below once Vishal finalizes domain registration (e.g. photowalebhaiya.in or photowalebhaiyastudio.com).
@@ -28,24 +30,34 @@ brand:
   region: "Uttar Pradesh"
   country: "India"
   country_code: "IN"
-  phone_display: "+91 62020 31810"
+  postal_code: "221005"
+  phone_display: "+91 6202031810"
   phone_tel: "+916202031810"
   whatsapp_number: "916202031810"
-  whatsapp_prefill: "Namaste Vishal ji, we discovered PHOTO WALE BHAIYA via your website and would love to check your availability for our celebration in [City / Venue] on [Preferred Dates]. Name: "
-  email: "" # Leave blank until Vishal confirms custom email (e.g., hello@photowalebhaiya.in)
-  studio_address_public: false # Keep false until walk-in storefront with signage is confirmed (GBP SAB safety)
+  whatsapp_prefill: "Namaste Vishal ji, I visited the PHOTO WALE BHAIYA website and would like to enquire about photography/cinematography availability in Varanasi for [Service / Occasion] on [Preferred Dates]. Name: "
+  email: "Photowalebhaiya01@gmail.com"
+  studio_address_public: true
+  address:
+    house: "House No. 100"
+    colony: "Vaishnav Nagar Colony"
+    locality: "Bhagwanpur, Lanka"
+    city: "Varanasi"
+    region: "Uttar Pradesh"
+    postal_code: "221005"
+    country: "India"
+    short: "Vaishnav Nagar Colony, Bhagwanpur, Lanka, Varanasi – 221005"
+    full: "House No. 100, Vaishnav Nagar Colony, Bhagwanpur, Lanka, Varanasi, Uttar Pradesh – 221005, India"
+    maps_url: "https://www.google.com/maps/search/?api=1&query=House+No.+100+Vaishnav+Nagar+Colony+Bhagwanpur+Lanka+Varanasi+Uttar+Pradesh+221005+India"
+    maps_embed_url: "https://maps.google.com/maps?q=House%20No.%20100%2C%20Vaishnav%20Nagar%20Colony%2C%20Bhagwanpur%2C%20Lanka%2C%20Varanasi%2C%20Uttar%20Pradesh%20221005%2C%20India&t=&z=15&ie=UTF8&iwloc=&output=embed"
   service_areas:
-    - "Varanasi"
-    - "Assi Ghat"
-    - "Dashashwamedh"
-    - "Cantonment"
-    - "Sigra"
-    - "Lanka"
-    - "Sarnath"
-    - "Prayagraj"
-    - "Lucknow"
+    - "Vaishnav Nagar & Bhagwanpur"
+    - "Lanka & BHU"
+    - "Assi Ghat & Dashashwamedh"
+    - "Varanasi Ghats & Old City"
+    - "Cantonment · Sigra · Sarnath"
+    - "Prayagraj · Ayodhya · Lucknow"
     - "Uttar Pradesh"
-    - "Pan-India Commissions"
+    - "Pan-India Destination Commissions"
   social:
     instagram_studio_handle: "@photowalebhaiya_01"
     instagram_studio_url: "https://www.instagram.com/photowalebhaiya_01/"
@@ -60,7 +72,7 @@ integrations:
 
 # Content Feature Gates (Maintain Epistemic Honesty Until Client Handover)
 features:
-  pre_wedding_confirmed: false # Set to true once Vishal confirms Pre-Wedding & Destination packages & supplies galleries
+  pre_wedding_confirmed: true # Pre-Wedding & Post-Wedding form part of Category 06 Wedding Photography & Cinematography
   show_verified_reviews: false # Remains hidden until genuine client quotes exist in _data/testimonials.yml
 
 # Jekyll SEO Tag & Social Card Settings
@@ -82,12 +94,20 @@ defaults:
       type: "stories"
     values:
       layout: "story"
+  - scope:
+      path: ""
+      type: "services"
+    values:
+      layout: "service"
 
 # Collections
 collections:
   stories:
     output: true
     permalink: /stories/:slug/
+  services:
+    output: true
+    permalink: /services/:slug/
 
 # Build Settings
 markdown: kramdown

@@ -1,51 +1,64 @@
-chapter: "05 · Cinema Screening Room"
-heading: "Atmospheric Wedding Cinema"
-lead: >-
-  Real voices, sacred mantras, river breeze, and unhurried editing rhythm.
-  Films open in a quiet obsidian theater on click—never forcing unexpected sound.
+# ==============================================================================
+# PHOTO WALE BHAIYA — Cinema Screening Theater Archive
+# Add real YouTube/Vimeo IDs or local MP4 URLs to activate instant theater playback.
+# Until supplied, cards transparently mark screening previews awaiting client reels.
+# ==============================================================================
 
-items:
+cinema_overview:
+  eyebrow: "The Moving Image"
+  headline: "Cinema Crafted Around Breath, Sound & Real Tempo"
+  lead: >-
+    Beyond still photography, PHOTO WALE BHAIYA directs narrative wedding cinema, misty Kashi travel reels,
+    kinetic showroom delivery cuts, and cultural event aftermovies — paced deliberately around real ambience and live voice.
+
+films:
   - id: "film-slot-01"
-    status: "concept"
-    title: "Kashi Dawn & Evening Vows — Cinema Showreel"
-    duration: "Private Screening Preview"
-    location: "Varanasi, Uttar Pradesh"
-    audio_note: "Original Ceremony Audio & Ambient Bansuri Direction"
-    summary: >-
-      Flagship narrative cinema reel crafted around ambient ghat chanting,
-      river reflections, and genuine family soundbites without harsh audio drops.
+    number: "01"
+    discipline: "Wedding Cinematography"
+    title: "Sacred Vows Across Dusk & Stone"
+    location: "Varanasi Heritage Palaces & Riverfront Mandaps"
+    year: "Screening Slot · Cinema Reel"
+    duration: "Feature Highlight Study"
+    aspect: "16:9 Anamorphic Digital Cinema"
     poster_image: "ganga-twilight-diyas"
-    poster_is_concept: true
+    poster_alt: "Oil lamps along stepped river ghats glowing during twilight aarti hour in Varanasi"
+    summary: >-
+      Widescreen storytelling intercutting quiet ancestral jewels, folk shehnai, temple bells across evening mist,
+      and authentic unedited family voices rather than generic montage noise.
     video_type: ""
     video_id: ""
     mp4_url: ""
 
   - id: "film-slot-02"
-    status: "concept"
-    title: "Multi-Day Heritage Celebration — Narrative Short Film"
-    duration: "Editorial Director Cut"
-    location: "Varanasi Heritage Courtyard"
-    audio_note: "Natural Vows & Family Soundbites"
-    summary: >-
-      Long-form editorial trailer showcasing morning courtyard light, unscripted
-      rituals, and intimate sunset portraits.
+    number: "02"
+    discipline: "Tourist & Travel Reels"
+    title: "Subah-e-Banaras · First Boat Off Assi"
+    location: "Assi Ghat to Chet Singh Fort · River Ganga"
+    year: "Screening Slot · Travel Cinema"
+    duration: "Vertical & Widescreen Reel Series"
+    aspect: "Dynamic Stabilization & Soundscape"
     poster_image: "varanasi-ghats-dawn"
-    poster_is_concept: true
+    poster_alt: "Golden dawn mist drifting over wooden rowboat and stone temples in Varanasi"
+    summary: >-
+      Oars slicing silent fog, conch shells at sunrise, steaming clay kulhad chai, and rhythmic solo/couple walking cuts —
+      inspired by our 829-story visual heritage on @banaraswalebhaiya_.
     video_type: ""
     video_id: ""
     mp4_url: ""
 
   - id: "film-slot-03"
-    status: "concept"
-    title: "Behind the Anamorphic Lens — Craft & Sound"
-    duration: "Studio Cinema Philosophy"
-    location: "Kashi Studio & Location"
-    audio_note: "Handheld Intimacy · Zero Intrusive Lighting"
-    summary: >-
-      How minimal prime-lens movement preserves emotional privacy around the
-      mandap and sacred evening rituals.
+    number: "03"
+    discipline: "Events, Puja & Delivery Reels"
+    title: "Kinetic Unveilings & Auspicious Stages"
+    location: "Dealerships, Auditoriums & Residences · Varanasi"
+    year: "Screening Slot · Milestone Film"
+    duration: "Speed-Ramped & Documentary Edits"
+    aspect: "Multi-Angle Live & Gimbal Motion"
     poster_image: "cinema-lens-study"
-    poster_is_concept: true
+    poster_alt: "Cinema rig with vintage reels and carved sandstone shadows representing commercial and milestone filming"
+    summary: >-
+      Capturing silk-drop car & bike reveals, glowing showroom headlamps, Griha Pravesh havan smoke,
+      and live cultural event highlights built for crisp viewing across phones and wide displays.
     video_type: ""
     video_id: ""
     mp4_url: ""

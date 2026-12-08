@@ -1,0 +1,247 @@
+---
+layout: default
+---
+{% assign cat = site.data.services.categories | where: "slug", page.category_slug | first %}
+{% assign cat_index = 0 %}
+{% for item in site.data.services.categories %}
+  {% if item.slug == page.category_slug %}
+    {% assign cat_index = forloop.index0 %}
+  {% endif %}
+{% endfor %}
+{% assign total_cats = site.data.services.categories | size %}
+{% assign prev_idx = cat_index | minus: 1 %}
+{% if prev_idx < 0 %}{% assign prev_idx = total_cats | minus: 1 %}{% endif %}
+{% assign next_idx = cat_index | plus: 1 %}
+{% if next_idx >= total_cats %}{% assign next_idx = 0 %}{% endif %}
+{% assign prev_cat = site.data.services.categories[prev_idx] %}
+{% assign next_cat = site.data.services.categories[next_idx] %}
+
+{% assign cat_encoded = cat.title | uri_escape %}
+{% assign inquire_cat_url = '/inquire/?service=' | append: cat_encoded | relative_url %}
+
+<article class="service-monograph service-monograph--{{ cat.surface_tone }} service-monograph--{{ cat.layout_variant }}" data-service-monograph data-category="{{ cat.title | escape }}">
+
+  <!-- MONOGRAPH HERO (Tailored per surface_tone & layout_variant) -->
+  <section class="svc-hero svc-hero--{{ cat.surface_tone }} svc-hero--{{ cat.layout_variant }}">
+    <div class="container">
+      <nav class="svc-breadcrumb reveal" aria-label="Breadcrumb">
+        <a href="{{ '/' | relative_url }}">Home</a>
+        <span aria-hidden="true">/</span>
+        <a href="{{ '/services/' | relative_url }}">All Services</a>
+        <span aria-hidden="true">/</span>
+        <span aria-current="page">{{ cat.number }} · {{ cat.title }}</span>
+      </nav>
+
+      {% case cat.layout_variant %}
+      {% when 'diptych-river' or 'grand-triptych' %}
+        <div class="svc-hero__editorial-grid">
+          <div class="svc-hero__copy">
+            <span class="eyebrow reveal">{{ cat.number }} · {{ cat.hindi_subtitle }}</span>
+            <h1 class="t-display svc-hero__title" data-split-words>{{ cat.title }}</h1>
+            <p class="svc-hero__hook reveal">{{ cat.short_hook }}</p>
+            <p class="t-lead svc-hero__lead reveal">{{ cat.summary }}</p>
+            <div class="svc-hero__actions reveal">
+              <a class="btn btn--gold-solid" data-magnetic href="https://wa.me/{{ site.brand.whatsapp_number }}?text={{ 'Namaste Vishal ji! I would love to enquire about ' | append: cat.title | append: ' in Varanasi.' | uri_escape }}" target="_blank" rel="noopener noreferrer">
+                <span>Book via WhatsApp</span>
+                <svg class="btn__arrow" width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.3"/></svg>
+              </a>
+              <a class="btn btn--gold-outline" href="{{ inquire_cat_url }}">Check Availability Form</a>
+            </div>
+          </div>
+          <div class="svc-hero__frames reveal-media">
+            <div class="svc-hero__frame-primary">
+              {% include picture.html slug=cat.primary_image alt=cat.image_alt ratio_class="ratio-4-5" sizes="(max-width: 900px) 100vw, 48vw" priority=true lightbox=true lightbox_group=cat.slug caption=cat.short_hook %}
+            </div>
+            <div class="svc-hero__frame-secondary" data-parallax-box data-parallax="0.06">
+              {% include picture.html slug=cat.secondary_image alt=cat.secondary_alt ratio_class="ratio-4-5" sizes="(max-width: 900px) 60vw, 24vw" %}
+            </div>
+          </div>
+        </div>
+
+      {% when 'asymmetric-celebration' or 'studio-folio' %}
+        <div class="svc-hero__asymmetric">
+          <div class="svc-hero__asymmetric-head">
+            <div class="svc-hero__meta-row reveal">
+              <span class="eyebrow">{{ cat.number }} · {{ cat.kicker }}</span>
+              <span class="svc-hero__hindi">{{ cat.hindi_subtitle }}</span>
+            </div>
+            <h1 class="t-display svc-hero__title" data-split-words>{{ cat.title }}</h1>
+            <p class="t-lead svc-hero__lead reveal">{{ cat.summary }}</p>
+          </div>
+          <div class="svc-hero__asymmetric-media">
+            <div class="svc-hero__wide-plate reveal-media">
+              {% include picture.html slug=cat.primary_image alt=cat.image_alt ratio_class="ratio-4-5" sizes="(max-width: 900px) 100vw, 62vw" priority=true lightbox=true lightbox_group=cat.slug caption=cat.short_hook %}
+            </div>
+            <div class="svc-hero__aside-card reveal">
+              <div class="svc-hero__aside-thumb">
+                {% include picture.html slug=cat.secondary_image alt=cat.secondary_alt ratio_class="ratio-3-2" sizes="(max-width: 900px) 100vw, 28vw" %}
+              </div>
+              <p class="svc-hero__aside-quote">"{{ cat.short_hook }}"</p>
+              <a class="btn btn--gold-solid" href="https://wa.me/{{ site.brand.whatsapp_number }}?text={{ 'Namaste Vishal ji! Enquiring about ' | append: cat.title | append: ' in Varanasi.' | uri_escape }}" target="_blank" rel="noopener noreferrer">Reserve Dates via WhatsApp</a>
+            </div>
+          </div>
+        </div>
+
+      {% when 'manifesto-chronicle' or 'telemetry-strip' %}
+        <div class="svc-hero__cinema-band">
+          <div class="svc-hero__cinema-meta reveal">
+            <span class="eyebrow">{{ cat.number }} · {{ cat.hindi_subtitle }}</span>
+            <span class="svc-hero__timing-badge">{{ cat.preferred_timing }}</span>
+          </div>
+          <h1 class="t-display svc-hero__title svc-hero__title--wide" data-split-words>{{ cat.title }}</h1>
+          <div class="svc-hero__cinema-split">
+            <div class="svc-hero__cinema-frame reveal-media">
+              {% include picture.html slug=cat.primary_image alt=cat.image_alt ratio_class="ratio-3-2" sizes="(max-width: 900px) 100vw, 56vw" priority=true lightbox=true lightbox_group=cat.slug caption=cat.short_hook %}
+            </div>
+            <div class="svc-hero__cinema-ledger reveal">
+              <p class="t-lead">{{ cat.summary }}</p>
+              <p class="svc-hero__philosophy">{{ cat.editorial_approach }}</p>
+              <div class="svc-hero__actions">
+                <a class="btn btn--gold-solid" data-magnetic href="https://wa.me/{{ site.brand.whatsapp_number }}?text={{ 'Namaste Vishal ji! I want to schedule a ' | append: cat.title | append: ' session.' | uri_escape }}" target="_blank" rel="noopener noreferrer">Discuss Scope on WhatsApp</a>
+                <a class="btn btn--gold-outline" href="{{ inquire_cat_url }}">Full Inquiry Form</a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      {% else %}
+        <!-- intimate-portrait & sacred-altar (Ivory light atelier aesthetic) -->
+        <div class="svc-hero__atelier">
+          <div class="svc-hero__atelier-text reveal">
+            <span class="eyebrow">{{ cat.number }} · {{ cat.hindi_subtitle }}</span>
+            <h1 class="t-display svc-hero__title" data-split-words>{{ cat.title }}</h1>
+            <p class="svc-hero__hook">{{ cat.short_hook }}</p>
+            <p class="t-lead">{{ cat.summary }}</p>
+            <div class="svc-hero__actions">
+              <a class="btn btn--obsidian" data-magnetic href="https://wa.me/{{ site.brand.whatsapp_number }}?text={{ 'Namaste Vishal ji! Reaching out regarding ' | append: cat.title | append: '.' | uri_escape }}" target="_blank" rel="noopener noreferrer">Schedule Consultation</a>
+              <a class="btn btn--ghost-dark" href="{{ inquire_cat_url }}">Direct Booking Form</a>
+            </div>
+          </div>
+          <div class="svc-hero__atelier-still reveal-media">
+            <div class="svc-hero__atelier-frame">
+              {% include picture.html slug=cat.primary_image alt=cat.image_alt ratio_class="ratio-4-5" sizes="(max-width: 900px) 100vw, 44vw" priority=true lightbox=true lightbox_group=cat.slug caption=cat.short_hook %}
+            </div>
+            <p class="svc-hero__asset-note">{{ cat.asset_note }}</p>
+          </div>
+        </div>
+      {% endcase %}
+    </div>
+  </section>
+
+  <!-- SECTION 02: COMPLETE SUB-SERVICE OFFERINGS FOR THIS DISCIPLINE -->
+  <section class="section svc-subservices" aria-labelledby="subservices-heading">
+    <div class="container">
+      <div class="svc-subservices__head">
+        <div>
+          <span class="eyebrow reveal">Included Commissions</span>
+          <h2 id="subservices-heading" class="t-h2 reveal">All Specialized Shoots Within {{ cat.title }}</h2>
+        </div>
+        <p class="svc-subservices__note reveal">{{ cat.editorial_approach }}</p>
+      </div>
+
+      <div class="svc-subservices__grid" data-stagger-group>
+        {% for sub in cat.sub_services %}
+        <article class="sub-card" data-stagger-item>
+          <div class="sub-card__top">
+            <span class="sub-card__index">{{ forloop.index | prepend: '0' | slice: -2, 2 }}</span>
+            <span class="sub-card__timing">{{ sub.duration_light }}</span>
+          </div>
+          <h3 class="sub-card__title">{{ sub.name }}</h3>
+          <p class="sub-card__desc">{{ sub.focus }}</p>
+          {% assign sub_encoded = sub.name | uri_escape %}
+          {% assign sub_inquire_url = '/inquire/?service=' | append: cat_encoded | append: '&sub=' | append: sub_encoded | relative_url %}
+          <div class="sub-card__footer">
+            <a class="sub-card__cta" href="https://wa.me/{{ site.brand.whatsapp_number }}?text={{ 'Namaste Vishal ji! I would like to book a ' | append: sub.name | append: ' (' | append: cat.title | append: ') session. Preferred date: ' | uri_escape }}" target="_blank" rel="noopener noreferrer">
+              <span>Enquire · {{ sub.name }}</span>
+              <span aria-hidden="true">&rarr;</span>
+            </a>
+            <a class="sub-card__alt" href="{{ sub_inquire_url }}">Form</a>
+          </div>
+        </article>
+        {% endfor %}
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 03: DELIVERABLES, LOCATIONS & EDITORIAL BODY -->
+  <section class="section svc-ledger section--dark" aria-labelledby="ledger-heading">
+    <div class="container">
+      <div class="svc-ledger__grid">
+        <div class="svc-ledger__narrative reveal">
+          <span class="eyebrow">Commission Logistics</span>
+          <h2 id="ledger-heading" class="t-h2">Light, Locations &amp; Archival Craft</h2>
+          <div class="svc-ledger__markdown">
+            {{ content }}
+          </div>
+          <p class="svc-ledger__transparency">{{ cat.asset_note }}</p>
+        </div>
+
+        <aside class="svc-ledger__specs reveal">
+          <div class="svc-spec-block">
+            <span class="meta-label">Optimal Session Timing</span>
+            <p class="svc-spec-block__value">{{ cat.preferred_timing }}</p>
+          </div>
+          <div class="svc-spec-block">
+            <span class="meta-label">Signature Environments &amp; Venues</span>
+            <ul class="svc-spec-list">
+              {% for loc in cat.ideal_locations %}
+              <li>{{ loc }}</li>
+              {% endfor %}
+            </ul>
+          </div>
+          <div class="svc-spec-block">
+            <span class="meta-label">What You Receive</span>
+            <ul class="svc-spec-list">
+              {% for deliv in cat.deliverables %}
+              <li>{{ deliv }}</li>
+              {% endfor %}
+            </ul>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 04: RELATED SERVICES & CONTINUOUS EXPLORATION -->
+  <section class="section svc-related band band--ivory" aria-labelledby="related-heading">
+    <div class="container">
+      <div class="svc-related__header">
+        <span class="eyebrow eyebrow--muted">Connected Disciplines</span>
+        <h2 id="related-heading" class="t-h2">Continue Exploring Studio Services</h2>
+      </div>
+
+      <div class="svc-related__grid">
+        {% for rel_slug in cat.related_slugs %}
+          {% assign rel = site.data.services.categories | where: "slug", rel_slug | first %}
+          {% if rel %}
+          <a class="related-card" href="{{ '/services/' | append: rel.slug | append: '/' | relative_url }}">
+            <div class="related-card__media">
+              {% include picture.html slug=rel.primary_image alt=rel.image_alt ratio_class="ratio-4-5" sizes="(max-width: 768px) 100vw, 33vw" %}
+            </div>
+            <div class="related-card__body">
+              <span class="related-card__num">{{ rel.number }} · {{ rel.short_title }}</span>
+              <h3 class="related-card__title">{{ rel.title }}</h3>
+              <p class="related-card__hook">{{ rel.short_hook }}</p>
+            </div>
+          </a>
+          {% endif %}
+        {% endfor %}
+      </div>
+
+      <nav class="svc-pager" aria-label="Service discipline navigation">
+        <a class="svc-pager__link svc-pager__link--prev" href="{{ '/services/' | append: prev_cat.slug | append: '/' | relative_url }}">
+          <span class="meta-label">&larr; Previous Discipline</span>
+          <strong>{{ prev_cat.number }} · {{ prev_cat.title }}</strong>
+        </a>
+        <a class="svc-pager__center" href="{{ '/services/' | relative_url }}">View All 8 Disciplines</a>
+        <a class="svc-pager__link svc-pager__link--next" href="{{ '/services/' | append: next_cat.slug | append: '/' | relative_url }}">
+          <span class="meta-label">Next Discipline &rarr;</span>
+          <strong>{{ next_cat.number }} · {{ next_cat.title }}</strong>
+        </a>
+      </nav>
+    </div>
+  </section>
+
+</article>
+
+{% include inquiry-concierge.html uid=cat.slug surface="dark" preselect_service=cat.title show_map=false %}

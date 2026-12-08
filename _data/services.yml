@@ -1,70 +1,435 @@
-section_chapter: "04 · Curated Offerings"
-section_heading: "Crafted for Celebrations That Matter"
-section_lead: >-
-  Focused exclusively on human storytelling across photography and cinema. Every
-  commission is tailored through direct conversation with Vishal around your
-  rituals, schedule, and locations.
+# ==============================================================================
+# PHOTO WALE BHAIYA — Complete 8-Category Service Architecture
+# Every offering verified from Master Studio Scope (Varanasi & Pan-India)
+# ==============================================================================
 
-confirmed:
-  - index: "01"
-    title: "Wedding Photography"
-    subtitle: "Multi-Day Editorial & Candid Storytelling"
+overview:
+  eyebrow: "Complete Studio Scope"
+  headline: "Eight Photographic & Cinematic Disciplines Under One Roof"
+  lead: >-
+    From solitary dawn portraits along the ghats of Kashi and roaring showroom vehicle handovers
+    to serene maternity chronicles, auspicious Griha Pravesh rituals, and multi-day destination weddings —
+    every chapter receives Vishal Kumar's unhurried editorial direction.
+
+categories:
+  - number: "01"
+    slug: "tourist-travel-photography"
+    title: "Tourist & Travel Photography"
+    short_title: "Tourist & Travel"
+    hindi_subtitle: "काशी यात्रा एवं घाट छायांकन"
+    kicker: "Riverbank Light & Cultural Wandering"
+    short_hook: "Unscripted journeys through Varanasi ghats, hand-rowed dawn boats, and sandstone alleys."
     summary: >-
-      Start-to-finish coverage of Haldi, Mehendi, Baraat, sacred Pheras, and
-      Vidaai—balancing unposed documentary moments with calm, timeless portraits.
-    deliverable_note: "Curated digital gallery free of watermarks · Archival album options"
-    link_label: "Explore Wedding Approach"
-    link_url: "/wedding-photography/"
+      Whether you are arriving in Varanasi solo, with your partner, or visiting Kashi for the first time,
+      we guide you away from crowded angles into quiet stepped stone ghats, wooden rowboats, and morning mist —
+      pairing authentic stills with paced vertical and widescreen travel reels.
+    editorial_approach: >-
+      Having authored more than 829 cultural city stories through @banaraswalebhaiya_, Vishal Kumar knows
+      exactly how river reflection shifts between Subah-e-Banaras sunrise and twilight brass aarti, ensuring travellers
+      feel relaxed in front of the lens without rushed tourist-trap pacing.
+    primary_image: "pwb-client-emblem"
+    secondary_image: "varanasi-ghats-dawn"
+    image_alt: "BANARAS WALE BHAIYA travel and ghat photographer brand artwork over sunlit Varanasi riverboats and historic sandstone ghats"
+    secondary_alt: "Morning mist over historic stone ghats and a wooden rowboat on the Ganga in Varanasi"
+    asset_note: "Featuring authentic BANARAS WALE BHAIYA travel emblem artwork & Varanasi ghat plates. Dedicated guest travel RAW archives curated upon client gallery approval."
+    surface_tone: "obsidian"
+    layout_variant: "diptych-river"
+    preferred_timing: "Subah-e-Banaras Dawn (05:30–08:30) or Golden Hour Twilight (16:30–18:45)"
+    ideal_locations:
+      - "Assi Ghat & Ganga Mahal Steps"
+      - "Morning Country Boat on the Ganga"
+      - "Chet Singh Fort & Shivala Mansions"
+      - "Manikarnika Heritage Lanes & Old Kashi"
+    deliverables:
+      - "Location-guided walk with local Kashi timing expertise"
+      - "Calibrated high-resolution editorial photographs"
+      - "Stabilized travel reels & cinematic video cuts (where commissioned)"
+      - "Private online download gallery for effortless phone & print saving"
+    sub_services:
+      - name: "Ghat Photography"
+        duration_light: "Dawn Boat & Sandstone Steps"
+        focus: "Environmental portraits shaped around arched chhatris, temple silhouettes, river shimmer, and morning devotional rhythm."
+      - name: "Tourist Photoshoot"
+        duration_light: "Curated Half-Day Kashi Walk"
+        focus: "Warm, stress-free storytelling for families, friends, and travellers wanting genuine memories without stiff tourist posing."
+      - name: "Solo Photoshoot"
+        duration_light: "Golden Hour / Silent Alleys"
+        focus: "Poetic individual portraits blending solitary reflection, local architecture, handloom textures, and unhurried presence."
+      - name: "Couple Photoshoot"
+        duration_light: "Sunrise Riverboat to Ghats"
+        focus: "Intimate travel frames capturing couples sharing quiet chai stops, boat crossings, and warm lantern-lit evenings."
+      - name: "Travel Reels & Cinematic Videos"
+        duration_light: "Motion + Sound Design Cuts"
+        focus: "Tempo-driven vertical and widescreen films weaving footsteps, bells, boat oars, and natural dialogue into keepsake cinema."
+    related_slugs:
+      - "personal-couple-photoshoot"
+      - "wedding-photography-cinematography"
+      - "events-special-occasions"
 
-  - index: "02"
-    title: "Cinematic Wedding Films"
-    subtitle: "Narrative Short Films & Ambient Sound"
+  - number: "02"
+    slug: "birthday-celebration-shoot"
+    title: "Birthday & Celebration Shoot"
+    short_title: "Birthday & Celebration"
+    hindi_subtitle: "जन्मोत्सव एवं पारिवारिक उत्सव"
+    kicker: "Candlelight Laughter & Milestone Gatherings"
+    short_hook: "Warm documentary storytelling for milestone birthdays, surprise gathers, and multigenerational joy."
     summary: >-
-      Unhurried visual films shaped around natural vows, ambient chanting, and
-      authentic family voices rather than repetitive social templates.
-    deliverable_note: "Click-to-play cinema cuts · Story-driven pacing"
-    link_label: "Enter Screening Room"
-    link_url: "/wedding-films/"
+      Family milestones pass in a flicker of sparklers, embraces, and dining-table laughter.
+      We document birthday parties, intimate anniversaries, child milestones, and secret surprise reveals
+      with warm colour grading and zero stiff stage photography.
+    editorial_approach: >-
+      Rather than lining guests up on stage alone, our team floats gently between grandparents watching from the corner,
+      decor details before guests arrive, cake-cutting anticipation, and spontaneous embraces that give celebrations lasting warmth.
+    primary_image: "varanasi-courtyard-arch"
+    secondary_image: "ganga-twilight-diyas"
+    image_alt: "Warm sunlit sandstone courtyard arches scattered with rose petals framed as a heritage celebration setting"
+    secondary_alt: "Evening brass oil lamps glowing softly along steps in blue-hour dusk"
+    asset_note: "Representative courtyard architecture & evening illumination plates. Authentic birthday & anniversary galleries populate directly from studio archives."
+    surface_tone: "sandstone"
+    layout_variant: "asymmetric-celebration"
+    preferred_timing: "Evening Ambient Lighting, Daytime Garden Lawn, or Indoor Residence Setup"
+    ideal_locations:
+      - "Home Residences Across Varanasi (Lanka, Sigra, Cantonment)"
+      - "Banquet Lawns & Private Rooftop Terraces"
+      - "Boutique Heritage Cafés & Hotel Suites"
+    deliverables:
+      - "Pre-event decor & flat-lay atmosphere frames"
+      - "Documentary candid stills & cohesive family portraits"
+      - "Highlight celebration film / vertical recap reel (optional add-on)"
+      - "Shareable curated digital gallery for visiting relatives"
+    sub_services:
+      - name: "Birthday Party Shoot"
+        duration_light: "Full Evening / Gathering Coverage"
+        focus: "Ambient coverage catching welcoming hugs, lively dance circles, toast reactions, and thoughtful decor craft."
+      - name: "Anniversary Shoot"
+        duration_light: "Warm Evening or Pre-Dinner Portraits"
+        focus: "Dignified couple portraits alongside multi-generational family toasts honoring decades together."
+      - name: "Baby Birthday Shoot"
+        duration_light: "Gentle Daylight or Bright Hall"
+        focus: "Patience-led first birthdays and toddler celebrations attuned to little rhythms, curiosity, cake icing, and parent cuddles."
+      - name: "Surprise Celebration Shoot"
+        duration_light: "Discreet Hide-and-Reveal Timing"
+        focus: "Stealth positioning and fast-aperture framing built specifically around the priceless three-second reaction of surprise reveals."
+      - name: "Family Celebration Shoot"
+        duration_light: "Unstaged Group & Candid Flow"
+        focus: "Bringing siblings, cousins, and elders together in natural conversation alongside timeless heritage group frames."
+    related_slugs:
+      - "maternity-baby-photography"
+      - "events-special-occasions"
+      - "puja-inauguration-shoot"
 
-  - index: "03"
-    title: "Milestone & Event Coverage"
-    subtitle: "Engagements, Family Gatherings & Cultural Events"
+  - number: "03"
+    slug: "events-special-occasions"
+    title: "Events & Special Occasions"
+    short_title: "Events & Occasions"
+    hindi_subtitle: "सांस्कृतिक एवं विशेष आयोजन"
+    kicker: "Civic Stages, Cultural Gatherings & Corporate Commissions"
+    short_hook: "Multi-camera precision photography and cinema for concerts, festivals, conventions, and institutional milestones."
     summary: >-
-      Thoughtful photography and film documentation for roka ceremonies,
-      anniversaries, intimate receptions, and private cultural gatherings.
-    deliverable_note: "Varanasi & Uttar Pradesh · Custom coverage hours"
-    link_label: "Inquire for Events"
-    link_url: "/inquire/?service=Event+Coverage"
+      From formal corporate seminars and university convocations to classical music nights and traditional Kashi festivals,
+      PHOTO WALE BHAIYA delivers structured visual coverage with disciplined crowd awareness, crisp low-light optics, and dependable file turnover.
+    editorial_approach: >-
+      Event documentation requires anticipating speakers, performers, VIP arrivals, audience applause, and stage lighting swings simultaneously.
+      We combine quiet editorial framing with live visual continuity suited for press, archival, and social publication.
+    primary_image: "cinema-lens-study"
+    secondary_image: "ganga-twilight-diyas"
+    image_alt: "Anamorphic cinema camera rig with vintage film reels in carved shadow study — studio cinematography craft"
+    secondary_alt: "Twilight riverside celebration lamps reflecting calmly across water in Varanasi"
+    asset_note: "Craft & evening event study plates shown. Official summits & stage commissions (such as Uttar Pradesh Creators Impact Summit 2026 involvement) inform our live coverage protocol."
+    surface_tone: "charcoal"
+    layout_variant: "manifesto-chronicle"
+    preferred_timing: "Multi-Shift Full Day, Evening Stage Programme, or Press Window"
+    ideal_locations:
+      - "Auditoriums, BHU Precinct & Civic Convention Halls"
+      - "Five-Star Banquets (Taj Ganges, Cantonment Venues)"
+      - "Ghat Cultural Platforms & Open-Air Heritage Stages"
+    deliverables:
+      - "Press-ready keynote, stage, & audience reaction photography"
+      - "Synchronized multi-angle event videography & clean stage audio sync"
+      - "Quick-selection social frames for timely institutional release"
+      - "Organized folder hierarchy by speaker, panel, or cultural segment"
+    sub_services:
+      - name: "Event Photography"
+        duration_light: "Full Sequence Documentation"
+        focus: "Keynote speakers, branding visibility, panel discussions, networking energy, and authentic atmospheric context."
+      - name: "Event Videography"
+        duration_light: "Multi-Angle Visual + Clean Audio"
+        focus: "Recap aftermovies, highlight edits, and complete programme documentation graded with balanced broadcast polish."
+      - name: "Cultural Event Coverage"
+        duration_light: "Stage Performance & Classical Arts"
+        focus: "Deep respect for Indian classical music, dance, regional fairs, kavi sammelans, and heritage festival processions."
+      - name: "Corporate Event Shoot"
+        duration_light: "Executive & Brand Precision"
+        focus: "Annual townhalls, product launches, award ceremonies, dealer meets, and leadership portraits matching corporate brand books."
+      - name: "Live Event Coverage"
+        duration_light: "Fast-Paced Real-Time Workflow"
+        focus: "High-agility live documentation designed for active stage programming, continuous updates, and crisp crowd storytelling."
+    related_slugs:
+      - "puja-inauguration-shoot"
+      - "car-bike-delivery-shoot"
+      - "birthday-celebration-shoot"
 
-  - index: "04"
-    title: "Curated Portrait Sessions"
-    subtitle: "Editorial Portraits & Varanasi Visuals"
+  - number: "04"
+    slug: "maternity-baby-photography"
+    title: "Maternity & Baby Photography"
+    short_title: "Maternity & Baby"
+    hindi_subtitle: "मातृत्व एवं नवजात स्मृतियाँ"
+    kicker: "Quiet Wonder & Family Beginnings"
+    short_hook: "Soft, unhurried heirloom portraiture celebrating motherhood, newborn stillness, and early childhood."
     summary: >-
-      Directed individual and couple portrait sessions rooted in Kashi's natural
-      light, sandstone architecture, and quiet riverfront atmosphere.
-    deliverable_note: "Natural-light direction · Clean editorial color grading"
-    link_label: "Request Session Availability"
-    link_url: "/inquire/?service=Curated+Portrait+Session"
+      Welcome the quietest, most tender chapter of family life with unhurried sessions paced entirely around comfort,
+      natural window light, timeless fabrics, and zero stressful props — preserving early weeks you will treasure for generations.
+    editorial_approach: >-
+      Zero rigid studio rush or jarring flash triggers near infants. Whether photographed in the calm of your own bedroom or
+      during gentle morning breeze along a quiet courtyard, sessions move slowly with nursing, rest, and warm parental closeness at the center.
+    primary_image: "heirloom-linen-album"
+    secondary_image: "camera-craft-study"
+    image_alt: "Ivory linen heirloom album engraved PHOTO WALE BHAIYA VARANASI resting beside presentation box in gentle window light"
+    secondary_alt: "Rangefinder camera placed gently over silk textile beside handmade cotton deckle stationery"
+    asset_note: "Respecting family & child privacy, newborn and maternity portraits require explicit parent release before public display; heirloom print presentation shown."
+    surface_tone: "ivory"
+    layout_variant: "intimate-portrait"
+    preferred_timing: "Morning Soft Natural Daylight (08:30–11:30) or Peaceful Residence Visit"
+    ideal_locations:
+      - "Client Residence Sanctuaries Across Varanasi"
+      - "Warm Heritage Verandahs & Natural-Light Studios"
+      - "Lush Private Lawns During Soft Sunrise"
+    deliverables:
+      - "Comfort-paced session with flexible feeding & rest pauses"
+      - "Naturally retouched portraits honoring real skin tones and textures"
+      - "Optional linen heirloom album designed for long-term keeping"
+      - "Private password-protected family gallery option"
+    sub_services:
+      - name: "Maternity Photoshoot"
+        duration_light: "Gentle Golden Light / Silk Textures"
+        focus: "Poised, empowering portraits celebrating expectant mothers alone and alongside their partners in serene drape and light."
+      - name: "Baby Photoshoot"
+        duration_light: "6-Month to First-Year Playful Window"
+        focus: "Capturing tiny expressions, milestone sitting moments, sibling curiosity, and organic playful movement."
+      - name: "Newborn Photoshoot"
+        duration_light: "Strict Natural-Light Home Calm"
+        focus: "Tender, sleep-paced home sessions focusing on tiny fingers, quiet swaddles, and unscripted first weeks in parents' arms."
+      - name: "Pregnancy Cinematic Shoot"
+        duration_light: "Slow Motion & Tender Audio Cuts"
+        focus: "Poetic short films blending nursery details, handwritten letters, footsteps, and serene anticipation."
+    related_slugs:
+      - "birthday-celebration-shoot"
+      - "personal-couple-photoshoot"
+      - "puja-inauguration-shoot"
 
-consultation_based:
-  heading: "Upon Consultation & Confirmation"
-  note: >-
-    Pre-wedding ghat sessions and outstation destination commissions are arranged
-    selectively based on seasonal dates, travel logistics, and confirmed crew
-    availability directly with Vishal.
-  items:
-    - title: "Pre-Wedding Ghat & Heritage Sessions"
-      status: "Confirm Availability with Vishal"
-      description: >-
-        Dawn boat rides, heritage alley walks, and quiet editorial portraits across
-        Varanasi—available upon direct schedule confirmation.
-      link_label: "View Pre-Wedding Notes"
-      link_url: "/pre-wedding/"
-    - title: "Destination Wedding Commissions"
-      status: "By Consultation"
-      description: >-
-        Travel commissions across Uttar Pradesh (Prayagraj, Lucknow) and
-        heritage properties across India for families seeking Kashi-rooted
-        storytelling.
-      link_label: "Discuss Destination Dates"
-      link_url: "/inquire/?service=Destination+Wedding+Commission"
+  - number: "05"
+    slug: "car-bike-delivery-shoot"
+    title: "Car & Bike Delivery Shoot"
+    short_title: "Car & Bike Delivery"
+    hindi_subtitle: "नवीन वाहन शुभारंभ एवं रील्स"
+    kicker: "Unveiling Day Theatre & Showroom Motion"
+    short_hook: "High-impact silk-unveiling photography, family key handovers, and kinetic delivery reels straight from the dealership."
+    summary: >-
+      Bringing home a dream car or motorcycle is an unforgettable family and personal milestone.
+      We arrive coordinated at your dealership showroom in Varanasi or nearby hubs to shoot the cloth reveal, puja tilak on the hood,
+      proud key handover, and sleek rolling/motion reels ready for Instagram and lasting memory.
+    editorial_approach: >-
+      Dealership fluorescent lights can flatten paintwork if handled poorly. We frame reflection curves, sculpted headlamps,
+      emotional parents watching the ribbon unwrap, and smooth stabilized gimbal sequences so your delivery reel feels like an automotive commercial.
+    primary_image: "cinema-lens-study"
+    secondary_image: "mandap-jasmine-brass"
+    image_alt: "Cinema rig prepared for kinetic showroom delivery reels and sharp optical paintwork reflections"
+    secondary_alt: "Traditional brass kalash, flowers, and auspicious ceremonial lamp reflecting Indian vehicle puja traditions"
+    asset_note: "Automotive delivery portfolio slot ready for client showroom handovers in Varanasi (Lanka, Lahurabir, Cantonment, NH-19 dealerships)."
+    surface_tone: "basalt"
+    layout_variant: "telemetry-strip"
+    preferred_timing: "Coordinated 45 Mins Prior to Scheduled Dealership Unveiling"
+    ideal_locations:
+      - "Showroom Delivery Bays Across Varanasi & NH Highways"
+      - "Clean Urban Roadways / Cantt Avenues for First Drive Cuts"
+      - "Home Porch Welcome & Swastik Puja Arrival"
+    deliverables:
+      - "Crisp pre-reveal detail stills (emblem, interior cockpit, paint sheen)"
+      - "Full cloth-drop unveil & family congratulatory key handover series"
+      - "Dynamic Delivery Cinematic Reel optimized for crisp vertical playback"
+      - "First-drive exterior roll-out stills & motion clips"
+    sub_services:
+      - name: "New Car Delivery Shoot"
+        duration_light: "Showroom Reveal + Family Reaction"
+        focus: "Framing the cloth unveil, celebratory applause, ribbon cutting, hood puja, and everyone smiling beside the new silhouette."
+      - name: "New Bike Delivery Shoot"
+        duration_light: "Close Chrome, Tank & Helmet Reveal"
+        focus: "Attitude-filled portraits of the rider, cold-start exhaust moment, cockpit instrument glow, and thrilling showroom roll-out."
+      - name: "Car Handover Shoot"
+        duration_light: "Key Exchange & Dealership Rituals"
+        focus: "Documenting the official advisor key handover, sweets sharing, signature moment, and proud family portraits by the bonnet."
+      - name: "Bike Handover Shoot"
+        duration_light: "First Ignition & Rider Milestone"
+        focus: "Capturing the exact second keys turn, headlamp signature flickers on, and first ride out onto the street."
+      - name: "Delivery Cinematic Reels"
+        duration_light: "Speed-Ramped Beat-Synced Cut"
+        focus: "High-retention vertical cinema combining dramatic close-ups, unveil anticipation, engine sound cues, and emotional family hugs."
+    related_slugs:
+      - "puja-inauguration-shoot"
+      - "events-special-occasions"
+      - "personal-couple-photoshoot"
+
+  - number: "06"
+    slug: "wedding-photography-cinematography"
+    title: "Wedding Photography & Cinematography"
+    short_title: "Weddings & Pre-Wedding"
+    hindi_subtitle: "विवाह छायांकन एवं सिनेमा"
+    kicker: "Flagship Multi-Day Heirloom Chronicles"
+    short_hook: "Unposed emotional wedding photography, quiet Kashi rituals, pre-wedding romances, and widescreen cinema."
+    summary: >-
+      Our flagship discipline. From pre-wedding sunrise boats along the Ganga and playful Haldi courtyards
+      to hushed midnight Phere beneath Banarasi brocade and marigold, PHOTO WALE BHAIYA crafts multi-day wedding
+      chronicles built to outlive trends — led personally by Vishal Kumar.
+    editorial_approach: >-
+      Zero intrusive spotlights, zero artificial choreography during sacred mantras. We honour Banarasi ceremonial cadence —
+      Sindoor, Mangalashtak, quiet glances between parents, and ancestral jewellery details — with rich editorial colour science and heirloom printcraft.
+    primary_image: "mandap-jasmine-brass"
+    secondary_image: "banarasi-silk-diya"
+    image_alt: "Sacred wedding mandap corner draped with ivory silk, jasmine-marigold garlands, engraved brass kalash and oil diyas"
+    secondary_alt: "Crimson Banarasi silk border beside a glowing brass diya and fresh marigold petals"
+    asset_note: "Featured signature plates reflect authentic Varanasi wedding craft studies. Explore /wedding-photography/, /pre-wedding/, and /wedding-films/ for full ritual chapters."
+    surface_tone: "obsidian"
+    layout_variant: "grand-triptych"
+    preferred_timing: "Multi-Day Wedding Commission · Pre-Wedding Dawn Windows · Post-Wedding Day-After"
+    ideal_locations:
+      - "BrijRama Palace, Taj Ganges & Guleria Kothi"
+      - "Historic Ghats of Varanasi (Assi, Dashashwamedh, Chetsingh)"
+      - "Destination Weddings Across Prayagraj, Lucknow, Udaipur & Pan-India"
+    deliverables:
+      - "Complete multi-ceremony coverage (Roka, Haldi, Mehendi, Sangeet, Wedding, Vidaai)"
+      - "Dedicated Pre-Wedding & Post-Wedding portrait editorial sessions"
+      - "Widescreen highlight film & full documentary ritual cinema"
+      - "Archival linen heirloom albums & wax-sealed keepsake presentation"
+    sub_services:
+      - name: "Pre-Wedding Shoot"
+        duration_light: "Dawn Boats & Heritage Sandstone"
+        focus: "Relaxed pre-marital editorial sessions before wedding week rush — allowing genuine connection without camera nerves."
+      - name: "Post-Wedding Shoot"
+        duration_light: "Unhurried Newlywed Golden Hour"
+        focus: "Peaceful after-ceremony bridal & groom portraits once wedding schedules settle, giving timeless formalheirloom attention."
+      - name: "Wedding Photography"
+        duration_light: "Candlelight Documentary & Formals"
+        focus: "Every silent tear during Vidaai, joyous baraat rhythm, textile weave, and authentic family portrait preserved with classic permanence."
+      - name: "Wedding Cinematography"
+        duration_light: "Anamorphic Color & Live Mantras"
+        focus: "Atmospheric wedding films weaving real vows, folk shehnai, family voices, and atmospheric pacing — never cookie-cutter music videos."
+      - name: "Couple Cinematic Shoot"
+        duration_light: "Signature Story-Led Couple Film"
+        focus: "Focused intimate motion portraits spotlighting the couple's quiet chemistry through natural gestures and architectural depth."
+    related_slugs:
+      - "tourist-travel-photography"
+      - "personal-couple-photoshoot"
+      - "puja-inauguration-shoot"
+
+  - number: "07"
+    slug: "personal-couple-photoshoot"
+    title: "Personal & Couple Photoshoot"
+    short_title: "Personal & Couple"
+    hindi_subtitle: "व्यक्तिगत एवं युगल छायांकन"
+    kicker: "Editorial Portraiture & Intimate Essays"
+    short_hook: "Refined solo portraits, creative artist folios, romantic couple essays, and quiet life milestones."
+    summary: >-
+      You don't need a grand wedding hall to deserve museum-quality portraiture. Whether building a refined actor/creator portfolio,
+      honoring a quiet anniversary walk, or marking a personal chapter of growth, our sessions feel thoughtful, unforced, and unmistakably poetic.
+    editorial_approach: >-
+      Through careful directional light, architectural negative space, and calm conversation rather than awkward command-posing,
+      every portrait reflects real character — tailored equally to editorial creators, couples, and introspective solo commissions.
+    primary_image: "camera-craft-study"
+    secondary_image: "varanasi-courtyard-arch"
+    image_alt: "Rangefinder camera on antique zari-embroidered textile beside handmade cotton paper and carved stone texture"
+    secondary_alt: "Golden light streaming through sandstone haveli courtyard arches"
+    asset_note: "Featuring studio camera craft and heritage sandstone portrait setting studies from the Varanasi collection."
+    surface_tone: "sandstone"
+    layout_variant: "studio-folio"
+    preferred_timing: "Soft Morning Shade (07:00–09:30) or Warm Late Afternoon"
+    ideal_locations:
+      - "Carved Courtyards, Heritage Mansions & Ghats of Kashi"
+      - "Minimalist Natural-Light Indoor Interiors"
+      - "Custom Styling & Wardrobe Guidance Included Prior to Shoot"
+    deliverables:
+      - "Look-planning & wardrobe tone moodboard consultation"
+      - "Editorial colour-graded & monochrome portrait sets"
+      - "Romantic motion reel option for couples & creators"
+      - "High-resolution print-ready and profile-cropped master files"
+    sub_services:
+      - name: "Couple Photoshoot"
+        duration_light: "Intimate Golden Hour & Architecture"
+        focus: "Warm, grounded togetherness framed in courtyards, rooftops, or riverfront calm — zero stiff cliché templates."
+      - name: "Solo Photoshoot"
+        duration_light: "Character-Driven Editorial Frames"
+        focus: "Dignified individual portraiture tailored around posture, quiet confidence, natural skin texture, and evocative surroundings."
+      - name: "Romantic Cinematic Shoot"
+        duration_light: "Intimate 1–2 Minute Love Poem Film"
+        focus: "Visual motion pieces shaped around wind in fabric, gentle footsteps, hand gestures, and glowing twilight colour."
+      - name: "Portfolio Photoshoot"
+        duration_light: "Multi-Look Studio & Architectural"
+        focus: "Clean, high-calibre visual lookbooks for actors, musicians, architects, designers, founders, and artists."
+      - name: "Special Moments Shoot"
+        duration_light: "Secret Proposals & Milestone Wins"
+        focus: "Discreet framing for engagement proposals, graduation milestones, homecoming reunions, or deeply personal life shifts."
+    related_slugs:
+      - "tourist-travel-photography"
+      - "wedding-photography-cinematography"
+      - "maternity-baby-photography"
+
+  - number: "08"
+    slug: "puja-inauguration-shoot"
+    title: "Puja & Inauguration Shoot"
+    short_title: "Puja & Inauguration"
+    hindi_subtitle: "गृह प्रवेश, पूजा एवं शुभारंभ"
+    kicker: "Devotional Reverence & Auspicious New Beginnings"
+    short_hook: "Respectful visual documentation of Griha Pravesh, Satyanarayan Katha, shop openings, and sacred rituals."
+    summary: >-
+      Sacred ceremonies demand cultural sensitivity, barefoot humility, and zero disruption to priests or family elders.
+      Born in the living spiritual capital of Varanasi, PHOTO WALE BHAIYA documents new house blessings, shop inaugurations,
+      business openings, and household pujas with reverence, warmth, and crisp eye for sacred geometry.
+    editorial_approach: >-
+      Having grown up immersed in Kashi's ritual calendar, Vishal Kumar understands every turn of Kalash sthapana,
+      havan smoke catching morning sunlight, mango-leaf torans, Tilak blessings, and auspicious ribbon cuttings — never stepping
+      inside sacred boundaries while preserving every blessing in lasting dignity.
+    primary_image: "mandap-jasmine-brass"
+    secondary_image: "banarasi-silk-diya"
+    image_alt: "Brass kalash crowned with mango leaves and coconut beside flickering earthen diyas, jasmine garlands and marigold offerings"
+    secondary_alt: "Brass oil lamp lit beside fresh orange marigold petals and ceremonial silk border"
+    asset_note: "Authentic ritual composition plates honoring Banarasi brass, floral toran, and diya light traditions."
+    surface_tone: "ivory"
+    layout_variant: "sacred-altar"
+    preferred_timing: "Shubh Muhurat Early Morning, Mid-Morning Havan, or Auspicious Business Launch"
+    ideal_locations:
+      - "New Residences & Flats Across Varanasi (Lanka, Bhagwanpur, Shivpur, Sigra)"
+      - "Commercial Retail Stores, Showrooms, Clinics & Offices"
+      - "Temples, Courtyard Mandaps & Ancestral Homes Across Uttar Pradesh"
+    deliverables:
+      - "Full respectful ceremony sequence from sankalp & kalash sthapana to aarti & prasad"
+      - "Clean ribbon-cutting, showroom interior & founding family portraits for business launches"
+      - "Dedicated vertical social launch reel for shop/business announcements (optional)"
+      - "Print-ready family altar & invitation thank-you portraits"
+    sub_services:
+      - name: "New House Opening Shoot (Griha Pravesh)"
+        duration_light: "Shubh Muhurat Sunrise to Havan"
+        focus: "Milking pot overflow, mango-leaf threshold entry, Ganesha sthapana, Vastu shanti, and grandparents blessing every room."
+      - name: "Shop Opening Shoot"
+        duration_light: "Ribbon Cutting & Store Showcase"
+        focus: "Auspicious ribbon cut, deity darshan at the counter, interior architecture frames, and proud owner portraits welcoming first guests."
+      - name: "House Warming Ceremony"
+        duration_light: "Extended Family Gatherings & Lunch"
+        focus: "Warm candid coverage as extended relatives, friends, and neighbours bless your newly settled home."
+      - name: "Small Puja Shoot"
+        duration_light: "Intimate Living-Room Devotion"
+        focus: "Unobtrusive single-photographer coverage capturing calm devotional rituals without overwhelming compact spaces."
+      - name: "Satyanarayan Katha Shoot"
+        duration_light: "Quiet Story Listening & Prasad Distribution"
+        focus: "Poetic storytelling of elders reading sacred verses, floral chowki preparation, shankha naad, and serene lamp glow."
+      - name: "Religious Ceremony Coverage"
+        duration_light: "Traditional Sampradaya & Temple Protocols"
+        focus: "Respectful coverage of Rudrabhishek, Mundan, Yagnopavit, Sundarkand Path, and multi-hour ancestral homam."
+      - name: "Special Puja & Rituals Coverage"
+        duration_light: "Bespoke Vow, Festival & Ghat Pujas"
+        focus: "From Dev Deepawali Sankalp and Kartik rituals to personal anniversary pujas in heritage homes or riverside shrines."
+      - name: "Business Inauguration Shoot"
+        duration_light: "Executive Launch + Brand Showcase"
+        focus: "Dignified photography & launch recap film built for websites, press releases, and grand office or hospitality openings."
+    related_slugs:
+      - "events-special-occasions"
+      - "car-bike-delivery-shoot"
+      - "wedding-photography-cinematography"

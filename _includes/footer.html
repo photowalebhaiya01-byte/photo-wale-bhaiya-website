@@ -11,9 +11,14 @@
         </a>
         <p class="site-footer__tagline">{{ site.tagline }}</p>
         <p class="site-footer__note">
-          Boutique wedding photography, atmospheric cinema, and editorial storytelling led by {{ site.brand.founder }}.
-          Rooted in Varanasi and available for select celebrations across Uttar Pradesh and India.
+          Established photography &amp; cinematography studio led by <strong>{{ site.brand.founder }}</strong> in Varanasi —
+          uniting Kashi cultural storytelling, heirloom wedding films, intimate milestones, showroom delivery reels, and auspicious ritual documentation.
         </p>
+        <div class="site-footer__socials-inline">
+          <a href="{{ site.brand.social.instagram_studio_url }}" target="_blank" rel="noopener noreferrer">{{ site.brand.social.instagram_studio_handle }}</a>
+          <span aria-hidden="true">·</span>
+          <a href="{{ site.brand.social.instagram_culture_url }}" target="_blank" rel="noopener noreferrer">{{ site.brand.social.instagram_culture_handle }} <span class="subtle-tag">(35K+ Community)</span></a>
+        </div>
       </div>
 
       <div class="site-footer__col">
@@ -26,36 +31,47 @@
       </div>
 
       <div class="site-footer__col">
-        <h2 class="site-footer__heading">Direct Concierge</h2>
+        <h2 class="site-footer__heading">{{ site.data.navigation.footer.services.heading }}</h2>
+        <ul class="site-footer__list site-footer__list--numbered">
+          {% for link in site.data.navigation.footer.services.links %}
+          <li>
+            <a href="{{ link.url | relative_url }}">
+              <span class="foot-num">{{ link.number }}</span>
+              <span>{{ link.label }}</span>
+            </a>
+          </li>
+          {% endfor %}
+        </ul>
+      </div>
+
+      <div class="site-footer__col">
+        <h2 class="site-footer__heading">Studio &amp; Direct Concierge</h2>
         <ul class="site-footer__list site-footer__list--contact">
           <li>
-            <span class="meta-label">WhatsApp &amp; Phone</span>
+            <span class="meta-label">WhatsApp &amp; Telephone</span>
             <a href="tel:{{ site.brand.phone_tel }}" data-track="click_phone_call">{{ site.brand.phone_display }}</a>
           </li>
           <li>
-            <span class="meta-label">Studio Instagram</span>
-            <a href="{{ site.brand.social.instagram_studio_url }}" target="_blank" rel="noopener noreferrer">{{ site.brand.social.instagram_studio_handle }}</a>
+            <span class="meta-label">Official Email</span>
+            <a href="mailto:{{ site.brand.email }}">{{ site.brand.email }}</a>
           </li>
           <li>
-            <span class="meta-label">Kashi Cultural Journal</span>
-            <a href="{{ site.brand.social.instagram_culture_url }}" target="_blank" rel="noopener noreferrer">{{ site.brand.social.instagram_culture_handle }} <span class="subtle-tag">(35K+ Community)</span></a>
-          </li>
-          <li>
-            <span class="meta-label">Base &amp; Coverage</span>
-            <span>{{ site.brand.city }}, {{ site.brand.region }}, {{ site.brand.country }}</span>
+            <span class="meta-label">Studio Address · Pin</span>
+            <address class="site-footer__address">{{ site.brand.address.full }}</address>
+            <a class="site-footer__map-link" href="{{ site.brand.address.maps_url }}" target="_blank" rel="noopener noreferrer">View on Google Maps &rarr;</a>
           </li>
         </ul>
       </div>
     </div>
 
     <div class="site-footer__areas">
-      <span class="eyebrow">Serving Celebrations Across:</span>
-      <p>{{ site.data.navigation.footer.services.items | join: "  ·  " }}</p>
+      <span class="eyebrow">{{ site.data.navigation.footer.areas.heading }}</span>
+      <p>{{ site.data.navigation.footer.areas.items | join: "  ·  " }}</p>
     </div>
 
     <div class="site-footer__bottom">
       <p>&copy; {{ "now" | date: "%Y" }} {{ site.brand.name }} · {{ site.brand.city }}. Founded by {{ site.brand.founder }}.</p>
-      <p class="site-footer__identity-note">Official Varanasi Atelier ({{ site.brand.social.instagram_studio_handle }})</p>
+      <p class="site-footer__identity-note">Vaishnav Nagar Colony, Bhagwanpur, Lanka, Varanasi – {{ site.brand.postal_code }}</p>
     </div>
 
     <div class="site-footer__monument" aria-hidden="true">{{ site.brand.name }}</div>

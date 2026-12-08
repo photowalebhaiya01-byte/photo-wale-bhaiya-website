@@ -1,0 +1,128 @@
+---
+layout: default
+title: "Photography & Cinema Services — All 8 Studio Disciplines | PHOTO WALE BHAIYA Varanasi"
+description: "Explore all eight photographic & cinematic disciplines by PHOTO WALE BHAIYA in Varanasi: Tourist & Travel, Birthday & Celebrations, Events, Maternity & Baby, Car & Bike Delivery, Wedding Cinema, Personal & Couple Portraits, and Puja & Inaugurations."
+header_theme: "dark"
+permalink: /services/
+---
+{% assign overview = site.data.services.overview %}
+
+<!-- BAND 01: SERVICE ATLAS HERO -->
+<section class="page-hero page-hero--dark svc-atlas-hero">
+  <div class="container">
+    <span class="eyebrow reveal">{{ overview.eyebrow }}</span>
+    <h1 class="t-display page-hero__title" data-split-words>{{ overview.headline }}</h1>
+    <p class="t-lead page-hero__lead reveal">{{ overview.lead }}</p>
+
+    <div class="svc-atlas-jump reveal" aria-label="Jump to service discipline">
+      {% for cat in site.data.services.categories %}
+      <a class="svc-jump-pill" href="#discipline-{{ cat.slug }}">
+        <span class="svc-jump-pill__num">{{ cat.number }}</span>
+        <span class="svc-jump-pill__label">{{ cat.short_title }}</span>
+      </a>
+      {% endfor %}
+    </div>
+
+    <div class="svc-atlas-filter reveal" data-atlas-filter>
+      <div class="svc-atlas-filter__pills" role="group" aria-label="Filter disciplines by focus">
+        <button type="button" class="filter-bar__btn is-active" data-atlas-group="all">All 8 Disciplines (42 Offerings)</button>
+        <button type="button" class="filter-bar__btn" data-atlas-group="weddings-couples">Weddings, Couples &amp; Travel</button>
+        <button type="button" class="filter-bar__btn" data-atlas-group="family-milestones">Family, Birthday &amp; Baby</button>
+        <button type="button" class="filter-bar__btn" data-atlas-group="commercial-ritual">Events, Puja &amp; Vehicle Delivery</button>
+      </div>
+      <div class="svc-atlas-filter__search">
+        <label class="sr-only" for="atlas-search-input">Search specific shoot or ceremony (e.g. Griha Pravesh, Bike Delivery, Ghat)</label>
+        <input id="atlas-search-input" type="search" placeholder="Search shoot (e.g. Griha Pravesh, Ghat, Bike Delivery, Newborn)..." data-atlas-search>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- BAND 02: ALTERNATING EDITORIAL CHAPTERS FOR EACH SERVICE CATEGORY -->
+<section class="svc-atlas-chapters" aria-label="Detailed studio service categories">
+  {% for cat in site.data.services.categories %}
+    {% assign mod2 = forloop.index0 | modulo: 2 %}
+    {% assign group_tag = "weddings-couples" %}
+    {% if cat.slug == "birthday-celebration-shoot" or cat.slug == "maternity-baby-photography" %}
+      {% assign group_tag = "family-milestones" %}
+    {% elsif cat.slug == "events-special-occasions" or cat.slug == "car-bike-delivery-shoot" or cat.slug == "puja-inauguration-shoot" %}
+      {% assign group_tag = "commercial-ritual" %}
+    {% endif %}
+
+    {% assign search_blob = cat.title | append: " " | append: cat.hindi_subtitle | append: " " | append: cat.short_hook %}
+    {% for s in cat.sub_services %}
+      {% assign search_blob = search_blob | append: " " | append: s.name | append: " " | append: s.focus %}
+    {% endfor %}
+
+    <article
+      class="svc-chapter svc-chapter--{{ cat.surface_tone }}{% if mod2 == 1 %} is-reversed{% endif %}"
+      id="discipline-{{ cat.slug }}"
+      data-atlas-chapter
+      data-atlas-category="{{ group_tag }}"
+      data-search-text="{{ search_blob | downcase | escape }}">
+      <div class="container">
+        <div class="svc-chapter__grid">
+          <div class="svc-chapter__media reveal-media">
+            <div class="svc-chapter__frame">
+              {% include picture.html slug=cat.primary_image alt=cat.image_alt ratio_class="ratio-4-5" sizes="(max-width: 900px) 100vw, 46vw" lightbox=true lightbox_group="atlas-plates" caption=cat.short_hook %}
+            </div>
+            <div class="svc-chapter__meta-bar">
+              <span>{{ cat.preferred_timing }}</span>
+            </div>
+          </div>
+
+          <div class="svc-chapter__body reveal">
+            <div class="svc-chapter__top">
+              <span class="svc-chapter__number">{{ cat.number }}</span>
+              <div>
+                <span class="eyebrow">{{ cat.kicker }}</span>
+                <p class="svc-chapter__hindi">{{ cat.hindi_subtitle }}</p>
+              </div>
+            </div>
+
+            <h2 class="svc-chapter__title">{{ cat.title }}</h2>
+            <p class="svc-chapter__lead">{{ cat.summary }}</p>
+
+            <div class="svc-chapter__sublist">
+              <p class="meta-label">Included Offerings (Tap any to enquire directly):</p>
+              <ul class="svc-sub-pills">
+                {% for sub in cat.sub_services %}
+                <li>
+                  <a
+                    class="svc-sub-pill"
+                    href="https://wa.me/{{ site.brand.whatsapp_number }}?text={{ 'Namaste Vishal ji! Enquiring about ' | append: sub.name | append: ' under ' | append: cat.title | append: '.' | uri_escape }}"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    title="Enquire about {{ sub.name }} via WhatsApp">
+                    <span>{{ sub.name }}</span>
+                    <span class="svc-sub-pill__arrow" aria-hidden="true">&rarr;</span>
+                  </a>
+                </li>
+                {% endfor %}
+              </ul>
+            </div>
+
+            {% assign cat_q = cat.title | uri_escape %}
+            {% assign reserve_url = '/inquire/?service=' | append: cat_q | relative_url %}
+            <div class="svc-chapter__actions">
+              <a class="btn btn--gold-solid" data-magnetic href="{{ '/services/' | append: cat.slug | append: '/' | relative_url }}">
+                <span>Explore Full Monograph</span>
+                <svg class="btn__arrow" width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.3"/></svg>
+              </a>
+              <a class="btn btn--ghost-adaptive" href="{{ reserve_url }}">
+                Reserve {{ cat.short_title }}
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </article>
+  {% endfor %}
+
+  <div class="container svc-atlas-empty" data-atlas-empty hidden>
+    <p>No service category matched that search term. Explore all eight categories above or contact Vishal directly at <a href="tel:{{ site.brand.phone_tel }}">{{ site.brand.phone_display }}</a>.</p>
+  </div>
+</section>
+
+<!-- BAND 03: CUSTOM COMMISSION & BOOKING CONCIERGE -->
+{% include inquiry-concierge.html uid="services-atlas" show_map=false %}

@@ -1,0 +1,71 @@
+# ==============================================================================
+# PHOTO WALE BHAIYA — Dedicated Varanasi Cultural & Photography Monograph Data
+# ==============================================================================
+
+hero:
+  eyebrow: "Banaras Wale Bhaiya · Kashi Field Notes"
+  headline: "Where Ancient Stone Meets Morning Light"
+  lead: >-
+    Rooted in Bhagwanpur, Lanka and living by the river's daily pulse, PHOTO WALE BHAIYA documents
+    Kashi not as a scenic postcard, but as an intimate sanctuary of rituals, brass, sandstone, and unscripted human warmth.
+
+dual_presence:
+  heading: "Two Channels. One Grounded Eye."
+  description: >-
+    Vishal Kumar's craft lives across two intertwined Instagram journals — uniting private commissions with everyday cultural chronicle.
+  channels:
+    - handle: "@photowalebhaiya_01"
+      role: "Primary Commission Studio"
+      focus: "Weddings, pre-wedding shoots, celebrations, maternity, puja inaugurations, & private client films across Varanasi and India."
+    - handle: "@banaraswalebhaiya_"
+      role: "Varanasi Visual & Cultural Journal"
+      metrics: "35,000+ community · 829 published visual stories"
+      focus: "Documenting daily ghat mornings, artisan streets, seasonal festivals, devotional rhythms, and atmospheric city reels."
+
+light_cycles:
+  - number: "01"
+    phase: "Subah-e-Banaras · Dawn"
+    time: "05:30 — 08:15 AM"
+    palette: "Copper Mist & Soft Gold"
+    description: >-
+      Mist floats low above calm country rowboats while ancient sandstone temple spires catch first ochre warmth.
+      Ideal window for Ghat Photography, Pre-Wedding sessions, and serene Solo Travel portraits before boat traffic builds.
+  - number: "02"
+    phase: "Courtyard High Sun"
+    time: "10:00 — 15:30 PM"
+    palette: "Carved Jali Shadow & Rose Petal"
+    description: >-
+      Midday light turns open riverbanks harsh, so we move indoors to historic sandstone courtyards, veranda pillars,
+      hotel atriums, and Griha Pravesh homes where architectural bounce flatters natural skin tones.
+  - number: "03"
+    phase: "Sandhya Aarti · Blue Hour"
+    time: "17:15 — 19:00 PM"
+    palette: "Deep Indigo & Earthen Diya Flame"
+    description: >-
+      Cobalt twilight falls gently across stone steps as brass oil lamps flicker awake. The defining cinematic window for
+      Ghat twilight silhouettes, Dev Deepawali commissions, and evocative evening couple films.
+
+precincts:
+  - name: "Assi Ghat & Ganga Mahal Precinct"
+    best_for: "Dawn travel portraits, solo essays, tranquil boat launches, classical music mornings."
+    note: "Softer morning access with open stone amphitheatre steps and serene southern river bend."
+  - name: "Dashashwamedh to Chet Singh Ghats"
+    best_for: "Historic palace backdrops, regal boat silhouettes, traditional ceremonial culture."
+    note: "Dramatic sandstone bastion walls, riverside pavilions, and deep evening devotional ambience."
+  - name: "Luxury Heritage Palaces & Riverfront Hotels"
+    best_for: "Multi-day weddings, haldi courtyards, sangeet hospitality, post-wedding portraits."
+    note: "Seamless logistics experience across Taj Ganges, BrijRama Palace, Guleria Kothi, and Cantonment estates."
+  - name: "Lanka · Bhagwanpur · BHU Heritage Belt"
+    best_for: "Home headquarters consultations, BHU heritage avenues, showroom vehicle deliveries, family pujas."
+    note: "Our home precinct (House No. 100, Vaishnav Nagar Colony, Bhagwanpur, Lanka) enabling prompt neighbourhood & city dispatch."
+
+seasons:
+  - window: "October — March"
+    title: "Peak Heritage & Wedding Season"
+    notes: "Crisp winter river fog at sunrise, comfortable Silk attire weather, and Dev Deepawali illumination in Kartik (November)."
+  - window: "July — September"
+    title: "Monsoon River Swell & Monsoon Greens"
+    notes: "Elevated river water level bringing waves to upper ghat steps, dramatic clouds, and lush courtyard greenery for bold moody cinema."
+  - window: "April — June"
+    title: "Brahma-Muhurta Dawn Exclusives"
+    notes: "Intimate early-morning river sessions and cool air-conditioned indoor heritage venues, pujas, and showroom delivery films."

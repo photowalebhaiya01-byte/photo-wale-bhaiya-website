@@ -8,6 +8,8 @@
   "description": {{ site.description | jsonify }},
   "url": "{{ site.url }}",
   "telephone": "{{ site.brand.phone_tel }}",
+  "email": "{{ site.brand.email }}",
+  "hasMap": "{{ site.brand.address.maps_url }}",
   "image": "{{ '/assets/images/brand/og-cover.jpg' | absolute_url }}",
   "logo": "{{ '/assets/images/brand/favicon.svg' | absolute_url }}",
   "founder": {
@@ -26,8 +28,10 @@
   },
   "address": {
     "@type": "PostalAddress",
+    "streetAddress": "{{ site.brand.address.house }}, {{ site.brand.address.colony }}, {{ site.brand.address.locality }}",
     "addressLocality": "{{ site.brand.city }}",
     "addressRegion": "UP",
+    "postalCode": "{{ site.brand.postal_code }}",
     "addressCountry": "{{ site.brand.country_code }}"
   },
   "areaServed": [
@@ -36,12 +40,30 @@
     {% endfor %}
   ],
   "knowsAbout": [
-    "Wedding Photography",
-    "Cinematic Wedding Films",
-    "Editorial Portraiture",
-    "Event Photography",
-    "Varanasi Heritage Weddings"
+    "Tourist and Travel Photography in Varanasi",
+    "Ghat Photography and Sunrise Riverboat Sessions",
+    "Birthday and Family Celebration Photography",
+    "Event Photography and Cultural Event Videography",
+    "Maternity, Newborn and Baby Photography",
+    "Car and Bike Delivery Shoots and Reels",
+    "Wedding Photography and Cinematography",
+    "Pre-Wedding and Post-Wedding Shoots",
+    "Personal, Couple and Portfolio Photoshoots",
+    "Griha Pravesh, Puja and Business Inauguration Photography"
   ],
+  "hasOfferCatalog": {
+    "@type": "OfferCatalog",
+    "name": "PHOTO WALE BHAIYA Studio Commissions",
+    "itemListElement": [
+      {% for cat in site.data.services.categories %}
+      {
+        "@type": "OfferCatalog",
+        "name": {{ cat.title | jsonify }},
+        "url": "{{ '/services/' | append: cat.slug | append: '/' | absolute_url }}"
+      }{% unless forloop.last %},{% endunless %}
+      {% endfor %}
+    ]
+  },
   "sameAs": [
     "{{ site.brand.social.instagram_studio_url }}",
     "{{ site.brand.social.instagram_culture_url }}"

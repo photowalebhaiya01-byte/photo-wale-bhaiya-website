@@ -717,6 +717,7 @@
         };
         row.addEventListener("mouseenter", handler);
         row.addEventListener("focusin", handler);
+        row.addEventListener("click", handler);
       });
     }
 
@@ -995,8 +996,103 @@
   });
 
   // ============================================================================
-  // 13. ACCESSIBLE FAQ ACCORDIONS & PORTFOLIO FILTERS
+  // 13. ACCESSIBLE FAQ ACCORDIONS, MEGA MENU & SERVICE ATLAS FILTERS
   // ============================================================================
+  var megaContainer = document.querySelector("[data-mega-container]");
+  var megaToggle = document.querySelector("[data-mega-toggle]");
+  var megaPanel = document.querySelector("[data-mega-panel]");
+  var megaCloseTimer = null;
+
+  function setMegaOpen(open) {
+    if (!megaToggle || !megaPanel) return;
+    megaToggle.setAttribute("aria-expanded", open ? "true" : "false");
+    megaPanel.hidden = !open;
+  }
+
+  if (megaToggle && megaPanel && megaContainer) {
+    megaToggle.addEventListener("click", function (e) {
+      e.preventDefault();
+      var isOpen = megaToggle.getAttribute("aria-expanded") === "true";
+      setMegaOpen(!isOpen);
+    });
+
+    megaContainer.addEventListener("mouseenter", function () {
+      clearTimeout(megaCloseTimer);
+      setMegaOpen(true);
+    });
+
+    megaContainer.addEventListener("mouseleave", function () {
+      megaCloseTimer = setTimeout(function () {
+        if (!megaPanel.matches(":hover")) setMegaOpen(false);
+      }, 160);
+    });
+
+    megaPanel.addEventListener("mouseenter", function () {
+      clearTimeout(megaCloseTimer);
+    });
+
+    megaPanel.addEventListener("mouseleave", function () {
+      megaCloseTimer = setTimeout(function () {
+        setMegaOpen(false);
+      }, 160);
+    });
+
+    document.addEventListener("click", function (e) {
+      if (!megaPanel.hidden && !megaContainer.contains(e.target) && !megaPanel.contains(e.target)) {
+        setMegaOpen(false);
+      }
+    });
+
+    document.addEventListener("keydown", function (e) {
+      if (e.key === "Escape" && !megaPanel.hidden) {
+        setMegaOpen(false);
+        megaToggle.focus();
+      }
+    });
+  }
+
+  var atlasWrap = document.querySelector("[data-atlas-filter]");
+  if (atlasWrap) {
+    var atlasBtns = atlasWrap.querySelectorAll("[data-atlas-group]");
+    var atlasInput = atlasWrap.querySelector("[data-atlas-search]");
+    var atlasChapters = document.querySelectorAll("[data-atlas-chapter]");
+    var atlasEmpty = document.querySelector("[data-atlas-empty]");
+    var currentGroup = "all";
+
+    var applyAtlasFilter = function () {
+      var q = atlasInput ? atlasInput.value.trim().toLowerCase() : "";
+      var visibleCount = 0;
+
+      atlasChapters.forEach(function (ch) {
+        var catGroup = ch.getAttribute("data-atlas-category") || "";
+        var searchText = ch.getAttribute("data-search-text") || "";
+        var groupOk = currentGroup === "all" || catGroup === currentGroup;
+        var textOk = !q || searchText.indexOf(q) !== -1;
+        var show = groupOk && textOk;
+        ch.hidden = !show;
+        if (show) visibleCount += 1;
+      });
+
+      if (atlasEmpty) {
+        atlasEmpty.hidden = visibleCount > 0;
+      }
+    };
+
+    atlasBtns.forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        currentGroup = btn.getAttribute("data-atlas-group") || "all";
+        atlasBtns.forEach(function (b) {
+          b.classList.toggle("is-active", b === btn);
+        });
+        applyAtlasFilter();
+      });
+    });
+
+    if (atlasInput) {
+      atlasInput.addEventListener("input", applyAtlasFilter);
+    }
+  }
+
   document.querySelectorAll("[data-faq-trigger]").forEach(function (btn) {
     btn.addEventListener("click", function () {
       var expanded = btn.getAttribute("aria-expanded") === "true";
@@ -1029,10 +1125,11 @@
   }
 
   // ============================================================================
-  // 14. BOOKING CONCIERGE 5-FIELD FORM
+  // 14. BOOKING CONCIERGE FORM
   // ============================================================================
   var urlParams = new URLSearchParams(window.location.search);
   var requestedService = urlParams.get("service");
+  var requestedSub = urlParams.get("sub");
 
   document.querySelectorAll("[data-concierge-form]").forEach(function (form) {
     var statusBox = form.querySelector("[data-form-status]");
@@ -1041,6 +1138,7 @@
     var resultWaLink = form.querySelector("[data-result-wa-link]");
     var copyBtn = form.querySelector("[data-result-copy]");
     var serviceSelect = form.querySelector('select[name="service"]');
+    var subInput = form.querySelector('input[name="subservice"]');
 
     if (requestedService && serviceSelect) {
       Array.prototype.slice.call(serviceSelect.options).forEach(function (opt) {
@@ -1048,6 +1146,10 @@
           serviceSelect.value = opt.value;
         }
       });
+    }
+
+    if (requestedSub && subInput && !subInput.value) {
+      subInput.value = requestedSub;
     }
 
     function showStatus(msg, isSuccess) {
@@ -1087,16 +1189,19 @@
       var venue = form.querySelector('[name="venue"]').value.trim();
       var phone = form.querySelector('[name="phone"]').value.trim();
       var service = form.querySelector('[name="service"]').value;
+      var subEl = form.querySelector('[name="subservice"]');
+      var subservice = subEl ? (subEl.value || "").trim() : "";
       var notes = (form.querySelector('[name="notes"]').value || "").trim();
 
       var compiledText =
         "Namaste Vishal ji,\n" +
         "We would love to check PHOTO WALE BHAIYA's availability:\n" +
-        "• Couple / Host: " + names + "\n" +
+        "• Name / Host: " + names + "\n" +
         "• Preferred Dates: " + dates + "\n" +
         "• City / Venue: " + venue + "\n" +
-        "• Focus: " + service + "\n" +
-        "• Contact Number: " + phone +
+        "• Discipline: " + service +
+        (subservice ? "\n• Specific Shoot: " + subservice : "") +
+        "\n• Contact Number: " + phone +
         (notes ? "\n• Notes: " + notes : "");
 
       var waNumber = form.getAttribute("data-whatsapp") || "916202031810";

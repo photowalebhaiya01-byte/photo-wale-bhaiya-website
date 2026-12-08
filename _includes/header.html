@@ -16,10 +16,29 @@
         {% if page.url == item.url or (item.url != "/" and page.url contains item.url) %}
           {% assign is_active = true %}
         {% endif %}
-        <li class="site-nav__item">
+        <li class="site-nav__item{% if item.has_megamenu %} has-megamenu{% endif %}"{% if item.has_megamenu %} data-mega-container{% endif %}>
+          {% if item.has_megamenu %}
+          <div class="site-nav__mega-group">
+            <a class="site-nav__link{% if is_active %} is-active{% endif %}" href="{{ item.url | relative_url }}"{% if is_active %} aria-current="page"{% endif %}>
+              {{ item.label }}
+            </a>
+            <button
+              class="site-nav__mega-toggle"
+              type="button"
+              aria-expanded="false"
+              aria-controls="services-megamenu"
+              aria-label="Browse all eight photography services"
+              data-mega-toggle>
+              <svg width="11" height="11" viewBox="0 0 12 12" fill="none" aria-hidden="true">
+                <path d="M2.5 4.5L6 8L9.5 4.5" stroke="currentColor" stroke-width="1.35" stroke-linecap="round"/>
+              </svg>
+            </button>
+          </div>
+          {% else %}
           <a class="site-nav__link{% if is_active %} is-active{% endif %}" href="{{ item.url | relative_url }}"{% if is_active %} aria-current="page"{% endif %}>
             {{ item.label }}
           </a>
+          {% endif %}
         </li>
         {% endfor %}
         <li class="site-nav__item site-nav__item--cta">
@@ -38,6 +57,33 @@
       </span>
     </button>
   </div>
+
+  <!-- Desktop Services Mega Panel (8 Disciplines) -->
+  <div class="megamenu" id="services-megamenu" hidden data-mega-panel aria-label="All 8 Photography & Cinema Services">
+    <div class="container megamenu__inner">
+      <div class="megamenu__intro">
+        <span class="eyebrow">Studio Scope · 01–08</span>
+        <p class="megamenu__title">Eight Specialized Photographic &amp; Cinema Disciplines</p>
+        <p class="megamenu__sub">Led by Vishal Kumar from Bhagwanpur, Lanka, Varanasi across ghats, residences, showrooms &amp; destination venues.</p>
+        <div class="megamenu__links">
+          <a class="btn btn--outline-gold" href="{{ '/services/' | relative_url }}">Explore Full Service Atlas &rarr;</a>
+          <a class="megamenu__sub-link" href="{{ '/pre-wedding/' | relative_url }}">Pre-Wedding Dawn Sessions</a>
+          <a class="megamenu__sub-link" href="{{ '/wedding-films/' | relative_url }}">Cinema &amp; Reels Screening</a>
+        </div>
+      </div>
+
+      <div class="megamenu__grid">
+        {% for cat in site.data.services.categories %}
+        <a class="megamenu__card{% if page.url contains cat.slug %} is-active{% endif %}" href="{{ '/services/' | append: cat.slug | append: '/' | relative_url }}">
+          <span class="megamenu__num">{{ cat.number }}</span>
+          <span class="megamenu__card-title">{{ cat.title }}</span>
+          <span class="megamenu__card-sub">{{ cat.hindi_subtitle }}</span>
+        </a>
+        {% endfor %}
+      </div>
+    </div>
+  </div>
+
   <div class="scroll-progress" aria-hidden="true">
     <span class="scroll-progress__bar" data-scroll-progress></span>
   </div>
@@ -51,7 +97,7 @@
         <span class="brand-lockup__emblem">{% include brand-emblem.html sizes="44px" %}</span>
         <span class="brand-lockup__text">
           <span class="brand-lockup__name">{{ site.brand.name }}</span>
-          <span class="brand-lockup__city">{{ site.brand.city }}</span>
+          <span class="brand-lockup__city">{{ site.brand.city }} · Est. Studio</span>
         </span>
       </a>
       <button class="mobile-drawer__close" type="button" aria-label="Close navigation menu" data-menu-close>
@@ -60,18 +106,31 @@
     </div>
 
     <nav class="mobile-drawer__nav" aria-label="Mobile Navigation">
-      <ul>
+      <ul class="mobile-drawer__primary-list">
         <li><a href="{{ '/' | relative_url }}"{% if page.url == "/" %} aria-current="page"{% endif %}>Home</a></li>
         {% for item in site.data.navigation.header %}
         <li><a href="{{ item.url | relative_url }}"{% if page.url contains item.url %} aria-current="page"{% endif %}>{{ item.label }}</a></li>
         {% endfor %}
+        <li><a href="{{ '/wedding-films/' | relative_url }}"{% if page.url contains '/wedding-films/' %} aria-current="page"{% endif %}>Cinema &amp; Films</a></li>
         <li><a href="{{ '/pre-wedding/' | relative_url }}"{% if page.url contains '/pre-wedding/' %} aria-current="page"{% endif %}>Pre-Wedding Sessions</a></li>
-        <li><a href="{{ '/inquire/' | relative_url }}"{% if page.url contains '/inquire/' %} aria-current="page"{% endif %}>Inquire for Dates</a></li>
+        <li><a href="{{ '/inquire/' | relative_url }}"{% if page.url contains '/inquire/' %} aria-current="page"{% endif %}>Contact, Map &amp; Booking</a></li>
       </ul>
+
+      <div class="mobile-drawer__disciplines">
+        <p class="mobile-drawer__section-label">All 8 Studio Disciplines</p>
+        <div class="mobile-drawer__cat-list">
+          {% for cat in site.data.services.categories %}
+          <a href="{{ '/services/' | append: cat.slug | append: '/' | relative_url }}">
+            <span>{{ cat.number }}</span>
+            <span>{{ cat.short_title }}</span>
+          </a>
+          {% endfor %}
+        </div>
+      </div>
     </nav>
 
     <div class="mobile-drawer__footer">
-      <p class="eyebrow">Direct Concierge · {{ site.brand.city }}</p>
+      <p class="eyebrow">Studio Desk · {{ site.brand.address.short }}</p>
       <div class="mobile-drawer__actions">
         {% assign wa_encoded = site.brand.whatsapp_prefill | url_encode %}
         <a class="btn btn--gold-solid btn--full" href="https://wa.me/{{ site.brand.whatsapp_number }}?text={{ wa_encoded }}" target="_blank" rel="noopener noreferrer" data-track="click_whatsapp">
@@ -80,11 +139,16 @@
         <a class="btn btn--outline-light btn--full" href="tel:{{ site.brand.phone_tel }}" data-track="click_phone_call">
           Call Vishal Directly
         </a>
+        <a class="btn btn--outline-light btn--full" href="mailto:{{ site.brand.email }}">
+          Email {{ site.brand.email }}
+        </a>
       </div>
       <div class="mobile-drawer__socials">
         <a href="{{ site.brand.social.instagram_studio_url }}" target="_blank" rel="noopener noreferrer">{{ site.brand.social.instagram_studio_handle }}</a>
         <span aria-hidden="true">·</span>
         <a href="{{ site.brand.social.instagram_culture_url }}" target="_blank" rel="noopener noreferrer">{{ site.brand.social.instagram_culture_handle }}</a>
+        <span aria-hidden="true">·</span>
+        <a href="{{ site.brand.address.maps_url }}" target="_blank" rel="noopener noreferrer">Google Maps</a>
       </div>
     </div>
   </div>

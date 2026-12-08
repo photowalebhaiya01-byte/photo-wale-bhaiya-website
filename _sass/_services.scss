@@ -1,0 +1,1205 @@
+// ==============================================================================
+// SERVICE ARCHITECTURE, VARANASI MONOGRAPH & EXTENDED STUDIO COMPONENTS
+// ==============================================================================
+
+// 1. Concierge Location Map & Verified Contact Typography
+.concierge-channel__email {
+  display: inline-block;
+  font-size: 1rem;
+  font-weight: 500;
+  color: var(--color-ivory);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  text-decoration-color: var(--line-gold);
+  word-break: break-word;
+
+  &:hover {
+    color: var(--color-gold-soft);
+  }
+}
+
+.concierge-channel__address {
+  margin: 0.25rem 0 0.5rem;
+  font-size: 0.95rem;
+  line-height: 1.55;
+  color: var(--color-ivory);
+  max-width: 44ch;
+}
+
+.concierge-channel__maplink {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: 0.82rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--color-gold-soft);
+  text-decoration: none;
+
+  &:hover {
+    color: var(--color-gold);
+    text-decoration: underline;
+    text-underline-offset: 4px;
+  }
+}
+
+.studio-map-module {
+  margin-top: clamp(3rem, 6vw, 4.75rem);
+  padding: clamp(1.75rem, 3.5vw, 2.75rem);
+  background: var(--color-charcoal);
+  border: 1px solid var(--line-gold);
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
+  gap: clamp(1.75rem, 4vw, 3.25rem);
+  align-items: center;
+
+  @media (max-width: 900px) {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  &__title {
+    margin: 0.35rem 0 0.65rem;
+    font-family: var(--font-serif);
+    font-size: clamp(1.5rem, 2.8vw, 2.15rem);
+    color: var(--color-ivory);
+  }
+
+  &__addr {
+    margin: 0 0 0.75rem;
+    font-size: 1rem;
+    font-weight: 500;
+    color: var(--color-gold-soft);
+    line-height: 1.5;
+  }
+
+  &__note {
+    margin: 0 0 1.5rem;
+    font-size: 0.92rem;
+    line-height: 1.65;
+    color: var(--color-taupe-light);
+    max-width: 48ch;
+  }
+
+  &__cta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.85rem;
+  }
+
+  &__embed {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 16 / 10;
+    min-height: 260px;
+    border: 1px solid var(--line-light);
+    background: var(--color-basalt);
+    overflow: hidden;
+
+    iframe {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      border: 0;
+      filter: grayscale(18%) contrast(1.04);
+    }
+  }
+}
+
+// 2. Homepage Disciplines Chips & Varanasi Chapter
+.discipline-row__chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+  list-style: none;
+  margin: 0.9rem 0 1.15rem;
+  padding: 0;
+
+  li {
+    font-size: 0.72rem;
+    letter-spacing: 0.04em;
+    padding: 0.28rem 0.65rem;
+    border: 1px solid rgba(198, 164, 109, 0.28);
+    color: var(--color-gold-soft);
+    background: rgba(244, 239, 230, 0.03);
+  }
+}
+
+.discipline-showcase__atlas-card {
+  margin-top: 1.25rem;
+  padding: 1.15rem;
+  border: 1px solid var(--line-light);
+  background: rgba(255, 255, 255, 0.02);
+}
+
+.discipline-showcase__atlas-note {
+  margin: 0 0 0.85rem;
+  font-size: 0.86rem;
+  line-height: 1.55;
+  color: var(--color-taupe-light);
+}
+
+.filmstrip-item__cat {
+  display: block;
+  margin-bottom: 0.2rem;
+  font-size: 0.68rem;
+  font-weight: 500;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--color-gold-deep);
+}
+
+.varanasi-home {
+  &__grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+    gap: clamp(2.25rem, 5vw, 4.5rem);
+    align-items: center;
+
+    @media (max-width: 900px) {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+
+  &__highlights {
+    margin: 2rem 0;
+    display: grid;
+    gap: 1.25rem;
+    border-top: 1px solid var(--line-light);
+    padding-top: 1.5rem;
+  }
+
+  &__hl {
+    h3 {
+      margin: 0 0 0.25rem;
+      font-family: var(--font-serif);
+      font-size: 1.25rem;
+      color: var(--color-gold-soft);
+    }
+
+    p {
+      margin: 0;
+      font-size: 0.92rem;
+      color: var(--color-taupe-light);
+      line-height: 1.6;
+    }
+  }
+}
+
+// 3. Shared Editorial Adaptive Button for Dark & Light Service Chapters
+.btn--ghost-adaptive {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.55rem;
+  min-height: 46px;
+  padding: 0.78rem 1.5rem;
+  font-size: 0.72rem;
+  font-weight: 500;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  text-decoration: none;
+  border: 1px solid currentColor;
+  background: transparent;
+  color: inherit;
+  opacity: 0.9;
+  transition: opacity var(--dur-fast) ease, background-color var(--dur-fast) ease;
+
+  &:hover {
+    opacity: 1;
+    background: rgba(198, 164, 109, 0.12);
+  }
+}
+
+.t-display {
+  font-family: var(--font-serif);
+  font-size: clamp(2.4rem, 5.5vw, 4.4rem);
+  font-weight: 400;
+  line-height: 1.04;
+  letter-spacing: -0.015em;
+}
+
+.t-h2 {
+  font-family: var(--font-serif);
+  font-size: clamp(1.9rem, 3.8vw, 3rem);
+  font-weight: 400;
+  line-height: 1.12;
+}
+
+.t-h3 {
+  font-family: var(--font-serif);
+  font-size: clamp(1.35rem, 2.4vw, 1.85rem);
+  font-weight: 400;
+  line-height: 1.2;
+}
+
+.t-lead {
+  font-size: clamp(1rem, 1.35vw, 1.18rem);
+  line-height: 1.7;
+  max-width: 62ch;
+}
+
+// 4. Service Atlas (/services/)
+.svc-atlas-hero {
+  padding-bottom: clamp(3rem, 5vw, 4.5rem);
+}
+
+.svc-atlas-jump {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.55rem;
+  margin-top: 2.25rem;
+}
+
+.svc-jump-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  padding: 0.55rem 0.95rem;
+  min-height: 44px;
+  border: 1px solid var(--line-gold);
+  background: rgba(244, 239, 230, 0.03);
+  color: var(--color-ivory);
+  text-decoration: none;
+  font-size: 0.78rem;
+  letter-spacing: 0.06em;
+  transition: border-color var(--dur-fast) ease, background-color var(--dur-fast) ease;
+
+  &:hover {
+    border-color: var(--color-gold-soft);
+    background: rgba(198, 164, 109, 0.14);
+  }
+
+  &__num {
+    font-family: var(--font-serif);
+    color: var(--color-gold);
+    font-size: 0.92rem;
+  }
+}
+
+.svc-atlas-filter {
+  margin-top: 2rem;
+  padding-top: 1.75rem;
+  border-top: 1px solid var(--line-light);
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1.25rem;
+
+  &__pills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.55rem;
+
+    .filter-bar__btn {
+      color: var(--color-ivory);
+      border-color: var(--line-light);
+      background: transparent;
+
+      &.is-active {
+        background: var(--color-gold);
+        border-color: var(--color-gold);
+        color: var(--color-obsidian);
+      }
+    }
+  }
+
+  &__search {
+    flex: 1 1 280px;
+    max-width: 390px;
+
+    input {
+      width: 100%;
+      min-height: 46px;
+      padding: 0.65rem 1rem;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid var(--line-gold);
+      color: var(--color-ivory);
+      font-family: var(--font-sans);
+      font-size: 0.9rem;
+
+      &::placeholder {
+        color: var(--color-taupe-light);
+      }
+
+      &:focus {
+        outline: 2px solid var(--color-gold-soft);
+        outline-offset: 2px;
+      }
+    }
+  }
+}
+
+.svc-chapter {
+  padding: clamp(3.75rem, 7vw, 6.25rem) 0;
+  border-top: 1px solid var(--line-light);
+
+  &--obsidian {
+    background: var(--color-obsidian);
+    color: var(--color-ivory);
+  }
+
+  &--charcoal {
+    background: var(--color-charcoal);
+    color: var(--color-ivory);
+  }
+
+  &--basalt {
+    background: var(--color-basalt);
+    color: var(--color-ivory);
+  }
+
+  &--ivory {
+    background: var(--color-ivory);
+    color: var(--color-obsidian);
+    border-top-color: var(--line-dark);
+  }
+
+  &--sandstone {
+    background: var(--color-sandstone);
+    color: var(--color-obsidian);
+    border-top-color: var(--line-dark);
+  }
+
+  &__grid {
+    display: grid;
+    grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.08fr);
+    gap: clamp(2rem, 5vw, 4.5rem);
+    align-items: center;
+
+    @media (max-width: 900px) {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+
+  &.is-reversed &__grid {
+    @media (min-width: 901px) {
+      .svc-chapter__media {
+        order: 2;
+      }
+      .svc-chapter__body {
+        order: 1;
+      }
+    }
+  }
+
+  &__meta-bar {
+    margin-top: 0.75rem;
+    font-size: 0.78rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    opacity: 0.75;
+  }
+
+  &__top {
+    display: flex;
+    align-items: baseline;
+    gap: 1.25rem;
+    margin-bottom: 0.85rem;
+  }
+
+  &__number {
+    font-family: var(--font-serif);
+    font-size: clamp(2.5rem, 5vw, 3.75rem);
+    line-height: 0.95;
+    color: var(--color-gold);
+  }
+
+  &--ivory &__number,
+  &--sandstone &__number {
+    color: var(--color-gold-deep);
+  }
+
+  &__hindi {
+    margin: 0.2rem 0 0;
+    font-family: var(--font-deva);
+    font-size: 0.95rem;
+    opacity: 0.85;
+  }
+
+  &__title {
+    margin: 0 0 1rem;
+    font-family: var(--font-serif);
+    font-size: clamp(1.9rem, 3.5vw, 2.75rem);
+    font-weight: 400;
+    line-height: 1.1;
+  }
+
+  &__lead {
+    margin: 0 0 1.65rem;
+    font-size: 1rem;
+    line-height: 1.7;
+    opacity: 0.88;
+    max-width: 58ch;
+  }
+
+  &__sublist {
+    margin-bottom: 1.75rem;
+  }
+
+  &__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.9rem;
+  }
+}
+
+.svc-sub-pills {
+  list-style: none;
+  margin: 0.65rem 0 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.55rem;
+}
+
+.svc-sub-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  min-height: 40px;
+  padding: 0.42rem 0.9rem;
+  font-size: 0.82rem;
+  font-weight: 500;
+  text-decoration: none;
+  border: 1px solid currentColor;
+  color: inherit;
+  opacity: 0.86;
+  transition: opacity var(--dur-fast) ease, transform var(--dur-fast) ease, border-color var(--dur-fast) ease;
+
+  &:hover {
+    opacity: 1;
+    border-color: var(--color-gold);
+    transform: translateY(-1px);
+  }
+
+  &__arrow {
+    font-size: 0.85rem;
+    opacity: 0.72;
+  }
+}
+
+.svc-atlas-empty {
+  padding: 4rem 0;
+  text-align: center;
+  font-size: 1.05rem;
+  color: var(--color-ivory);
+}
+
+// 5. Individual Service Category Monograph (/services/<slug>/)
+.service-monograph {
+  &--obsidian,
+  &--charcoal,
+  &--basalt {
+    background: var(--color-obsidian);
+    color: var(--color-ivory);
+  }
+
+  &--ivory,
+  &--sandstone {
+    background: var(--color-ivory);
+    color: var(--color-obsidian);
+  }
+}
+
+.svc-hero {
+  padding: calc(var(--header-height) + clamp(2.5rem, 5vw, 4.25rem)) 0 clamp(3.5rem, 6vw, 5.5rem);
+
+  &--obsidian { background: var(--color-obsidian); color: var(--color-ivory); }
+  &--charcoal { background: var(--color-charcoal); color: var(--color-ivory); }
+  &--basalt { background: var(--color-basalt); color: var(--color-ivory); }
+  &--ivory { background: var(--color-ivory); color: var(--color-obsidian); }
+  &--sandstone { background: var(--color-sandstone); color: var(--color-obsidian); }
+
+  &__title {
+    margin: 0.65rem 0 1.15rem;
+  }
+
+  &__hook {
+    font-family: var(--font-serif);
+    font-style: italic;
+    font-size: clamp(1.18rem, 2vw, 1.5rem);
+    margin: 0 0 1.1rem;
+    color: var(--color-gold-soft);
+  }
+
+  &--ivory &__hook,
+  &--sandstone &__hook {
+    color: var(--color-gold-deep);
+  }
+
+  &__actions {
+    margin-top: 2rem;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.9rem;
+  }
+
+  &__editorial-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+    gap: clamp(2rem, 5vw, 4.5rem);
+    align-items: center;
+
+    @media (max-width: 900px) {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+
+  &__frames {
+    position: relative;
+  }
+
+  &__frame-secondary {
+    width: 44%;
+    margin-left: auto;
+    margin-top: -18%;
+    position: relative;
+    z-index: 2;
+    border: 6px solid var(--color-obsidian);
+
+    @media (max-width: 640px) {
+      width: 55%;
+      margin-top: -10%;
+    }
+  }
+
+  &__asymmetric-head {
+    max-width: 820px;
+    margin-bottom: 2.5rem;
+  }
+
+  &__meta-row {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1rem;
+  }
+
+  &__hindi {
+    font-family: var(--font-deva);
+    font-size: 0.95rem;
+    opacity: 0.78;
+  }
+
+  &__asymmetric-media {
+    display: grid;
+    grid-template-columns: minmax(0, 1.4fr) minmax(0, 0.8fr);
+    gap: clamp(1.5rem, 3.5vw, 3rem);
+    align-items: end;
+
+    @media (max-width: 900px) {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+
+  &__aside-card {
+    padding: 1.5rem;
+    border: 1px solid var(--line-dark);
+    background: rgba(11, 10, 9, 0.04);
+  }
+
+  &__aside-quote {
+    margin: 1rem 0 1.25rem;
+    font-family: var(--font-serif);
+    font-style: italic;
+    font-size: 1.15rem;
+    line-height: 1.45;
+  }
+
+  &__cinema-meta {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 0.75rem;
+  }
+
+  &__timing-badge {
+    font-size: 0.75rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    padding: 0.35rem 0.85rem;
+    border: 1px solid var(--line-gold);
+    color: var(--color-gold-soft);
+  }
+
+  &__title--wide {
+    max-width: 18ch;
+  }
+
+  &__cinema-split {
+    margin-top: 2rem;
+    display: grid;
+    grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.9fr);
+    gap: clamp(2rem, 4vw, 3.5rem);
+    align-items: center;
+
+    @media (max-width: 900px) {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+
+  &__philosophy {
+    margin-top: 1.15rem;
+    font-size: 0.96rem;
+    line-height: 1.65;
+    color: var(--color-taupe-light);
+  }
+
+  &__atelier {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 0.95fr);
+    gap: clamp(2rem, 5vw, 4.5rem);
+    align-items: center;
+
+    @media (max-width: 900px) {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+
+  &__asset-note {
+    margin-top: 0.75rem;
+    font-size: 0.8rem;
+    opacity: 0.76;
+    line-height: 1.5;
+  }
+}
+
+.svc-breadcrumb {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+  margin-bottom: 1.75rem;
+  font-size: 0.75rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  opacity: 0.82;
+
+  a {
+    color: inherit;
+    text-decoration: none;
+
+    &:hover {
+      text-decoration: underline;
+    }
+  }
+}
+
+.svc-subservices {
+  padding: var(--section-pad) 0;
+  border-top: 1px solid var(--line-light);
+
+  &__head {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 0.9fr);
+    gap: 2rem;
+    align-items: end;
+    margin-bottom: clamp(2.25rem, 4vw, 3.5rem);
+
+    @media (max-width: 820px) {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+
+  &__note {
+    margin: 0;
+    font-size: 0.98rem;
+    line-height: 1.7;
+    opacity: 0.84;
+  }
+
+  &__grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 290px), 1fr));
+    gap: 1.5rem;
+  }
+}
+
+.sub-card {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 1.75rem;
+  border: 1px solid var(--line-gold);
+  background: rgba(198, 164, 109, 0.04);
+
+  &__top {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 0.75rem;
+    margin-bottom: 1rem;
+  }
+
+  &__index {
+    font-family: var(--font-serif);
+    font-size: 1.45rem;
+    color: var(--color-gold);
+  }
+
+  &__timing {
+    font-size: 0.72rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    opacity: 0.75;
+    text-align: right;
+  }
+
+  &__title {
+    margin: 0 0 0.65rem;
+    font-family: var(--font-serif);
+    font-size: 1.45rem;
+    font-weight: 400;
+    line-height: 1.25;
+  }
+
+  &__desc {
+    margin: 0 0 1.45rem;
+    font-size: 0.94rem;
+    line-height: 1.65;
+    opacity: 0.85;
+  }
+
+  &__footer {
+    padding-top: 1rem;
+    border-top: 1px solid var(--line-gold);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 0.75rem;
+  }
+
+  &__cta {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    font-size: 0.76rem;
+    font-weight: 500;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    text-decoration: none;
+    color: inherit;
+
+    &:hover {
+      text-decoration: underline;
+    }
+  }
+
+  &__alt {
+    font-size: 0.74rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    text-decoration: none;
+    padding: 0.35rem 0.65rem;
+    border: 1px solid currentColor;
+    color: inherit;
+    opacity: 0.78;
+
+    &:hover {
+      opacity: 1;
+    }
+  }
+}
+
+.svc-ledger {
+  background: var(--color-charcoal);
+  color: var(--color-ivory);
+  padding: var(--section-pad) 0;
+
+  &__grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+    gap: clamp(2.25rem, 5vw, 4.5rem);
+    align-items: start;
+
+    @media (max-width: 900px) {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+
+  &__markdown {
+    margin: 1.5rem 0;
+    font-size: 1.02rem;
+    line-height: 1.75;
+    color: var(--color-ivory);
+
+    a {
+      color: var(--color-gold-soft);
+    }
+  }
+
+  &__transparency {
+    margin-top: 1.5rem;
+    padding: 1rem 1.25rem;
+    border-left: 2px solid var(--color-gold);
+    font-size: 0.88rem;
+    color: var(--color-taupe-light);
+    background: rgba(255, 255, 255, 0.02);
+  }
+
+  &__specs {
+    display: grid;
+    gap: 1.75rem;
+    padding: clamp(1.5rem, 3vw, 2.25rem);
+    background: var(--color-obsidian);
+    border: 1px solid var(--line-gold);
+  }
+}
+
+.svc-spec-block__value {
+  margin: 0.35rem 0 0;
+  font-size: 1rem;
+  color: var(--color-gold-soft);
+}
+
+.svc-spec-list {
+  margin: 0.5rem 0 0;
+  padding-left: 1.15rem;
+  font-size: 0.94rem;
+  line-height: 1.65;
+  color: var(--color-ivory);
+
+  li + li {
+    margin-top: 0.45rem;
+  }
+}
+
+.svc-related {
+  padding: var(--section-pad) 0;
+
+  &__header {
+    margin-bottom: 2.5rem;
+  }
+
+  &__grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1.75rem;
+
+    @media (max-width: 900px) {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+}
+
+.related-card {
+  display: block;
+  text-decoration: none;
+  color: inherit;
+  border: 1px solid var(--line-dark);
+  background: var(--color-white);
+  transition: transform var(--dur-fast) ease;
+
+  &:hover {
+    transform: translateY(-4px);
+  }
+
+  &__body {
+    padding: 1.25rem 1.35rem 1.5rem;
+  }
+
+  &__num {
+    font-size: 0.7rem;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--color-gold-deep);
+  }
+
+  &__title {
+    margin: 0.35rem 0 0.5rem;
+    font-family: var(--font-serif);
+    font-size: 1.35rem;
+    font-weight: 400;
+    color: var(--color-obsidian);
+  }
+
+  &__hook {
+    margin: 0;
+    font-size: 0.88rem;
+    line-height: 1.55;
+    color: var(--color-taupe-dark);
+  }
+}
+
+.svc-pager {
+  margin-top: 3.5rem;
+  padding-top: 2.25rem;
+  border-top: 1px solid var(--line-dark);
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1.25rem;
+
+  &__link {
+    text-decoration: none;
+    color: var(--color-obsidian);
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+
+    strong {
+      font-family: var(--font-serif);
+      font-size: 1.15rem;
+      font-weight: 500;
+    }
+
+    &:hover strong {
+      color: var(--color-gold-deep);
+    }
+  }
+
+  &__center {
+    padding: 0.65rem 1.25rem;
+    border: 1px solid var(--line-dark);
+    font-size: 0.72rem;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    text-decoration: none;
+    color: var(--color-obsidian);
+
+    &:hover {
+      background: var(--color-obsidian);
+      color: var(--color-ivory);
+    }
+  }
+}
+
+// 6. Varanasi Monograph (/varanasi/)
+.varanasi-channels {
+  padding: var(--section-pad) 0;
+
+  &__grid {
+    display: grid;
+    grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+    gap: clamp(2rem, 5vw, 4.5rem);
+    align-items: center;
+
+    @media (max-width: 900px) {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+}
+
+.varanasi-dual-cards {
+  margin-top: 2rem;
+  display: grid;
+  gap: 1.25rem;
+}
+
+.dual-card {
+  padding: 1.45rem;
+  border: 1px solid var(--line-dark);
+  background: var(--color-white);
+
+  &__head {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 0.5rem;
+    margin-bottom: 0.45rem;
+  }
+
+  &__handle {
+    font-family: var(--font-serif);
+    font-size: 1.35rem;
+    color: var(--color-obsidian);
+  }
+
+  &__role {
+    font-size: 0.72rem;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--color-gold-deep);
+  }
+
+  &__metrics {
+    margin: 0 0 0.45rem;
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: var(--color-sindoor);
+  }
+
+  &__focus {
+    margin: 0;
+    font-size: 0.94rem;
+    line-height: 1.6;
+    color: var(--color-taupe-dark);
+  }
+}
+
+.varanasi-light {
+  padding: var(--section-pad) 0;
+
+  &__head {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 0.85fr);
+    gap: 2rem;
+    align-items: end;
+    margin-bottom: 3rem;
+
+    @media (max-width: 820px) {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+}
+
+.light-cycles-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.5rem;
+
+  @media (max-width: 900px) {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.light-cycle-card {
+  padding: 2rem;
+  border: 1px solid var(--line-gold);
+  background: var(--color-charcoal);
+
+  &__top {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    margin-bottom: 1rem;
+  }
+
+  &__num {
+    font-family: var(--font-serif);
+    font-size: 2rem;
+    color: var(--color-gold);
+  }
+
+  &__time {
+    font-size: 0.72rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--color-gold-soft);
+  }
+
+  &__title {
+    margin: 0 0 0.35rem;
+    font-family: var(--font-serif);
+    font-size: 1.45rem;
+    color: var(--color-ivory);
+  }
+
+  &__palette {
+    margin: 0 0 0.85rem;
+    font-size: 0.78rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--color-gold);
+  }
+
+  &__desc {
+    margin: 0;
+    font-size: 0.94rem;
+    line-height: 1.65;
+    color: var(--color-taupe-light);
+  }
+}
+
+.varanasi-diptych {
+  margin-top: 2.75rem;
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+  gap: 1.75rem;
+  align-items: center;
+
+  @media (max-width: 900px) {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.varanasi-precincts {
+  padding: var(--section-pad) 0;
+}
+
+.precincts-grid {
+  margin-top: 2.5rem;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.5rem;
+
+  @media (max-width: 768px) {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.precinct-card {
+  padding: 1.75rem;
+  background: var(--color-ivory);
+  border: 1px solid var(--line-dark);
+
+  &__name {
+    margin: 0 0 0.65rem;
+    font-family: var(--font-serif);
+    font-size: 1.45rem;
+    color: var(--color-obsidian);
+  }
+
+  &__best {
+    margin: 0 0 0.5rem;
+    font-size: 0.94rem;
+    color: var(--color-obsidian);
+  }
+
+  &__note {
+    margin: 0;
+    font-size: 0.9rem;
+    color: var(--color-taupe-dark);
+    line-height: 1.6;
+  }
+}
+
+.season-strip {
+  margin-top: 2.5rem;
+  padding: 2rem;
+  background: var(--color-charcoal);
+  color: var(--color-ivory);
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.75rem;
+
+  @media (max-width: 820px) {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.season-item__title {
+  margin: 0.35rem 0 0.5rem;
+  font-family: var(--font-serif);
+  font-size: 1.25rem;
+  color: var(--color-gold-soft);
+}
+
+.season-item__notes {
+  margin: 0;
+  font-size: 0.9rem;
+  line-height: 1.6;
+  color: var(--color-taupe-light);
+}
+
+.varanasi-pathways {
+  margin-top: 3rem;
+  padding-top: 2.25rem;
+  border-top: 1px solid var(--line-dark);
+
+  h3 {
+    margin-bottom: 1.25rem;
+  }
+}
+
+.varanasi-pathway-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.85rem;
+}

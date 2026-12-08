@@ -12,7 +12,7 @@
       <div class="wa-concierge__identity">
         <span class="wa-concierge__emblem">{% include brand-emblem.html sizes="42px" eager=false %}</span>
         <div>
-          <p class="wa-concierge__eyebrow">Direct Studio Desk</p>
+          <p class="wa-concierge__eyebrow">Direct Studio Desk · Lanka, Varanasi</p>
           <h2 class="wa-concierge__title" id="wa-panel-title">WhatsApp Concierge</h2>
         </div>
       </div>
@@ -23,19 +23,21 @@
 
     <div class="wa-concierge__body">
       <p class="wa-concierge__greeting">
-        Namaste — speak directly with <strong>{{ site.brand.founder }}</strong> in {{ site.brand.city }}. Select your celebration focus below to open a tailored message.
+        Namaste — speak directly with <strong>{{ site.brand.founder }}</strong> at {{ site.brand.name }}. Select a discipline below to pre-fill your WhatsApp message.
       </p>
 
-      <div class="wa-concierge__categories" role="radiogroup" aria-label="Celebration category">
-        <button type="button" class="wa-cat-chip is-selected" data-wa-cat="Wedding Photography & Cinema" aria-pressed="true">Wedding</button>
-        <button type="button" class="wa-cat-chip" data-wa-cat="Pre-Wedding Ghat Session (Confirm Availability)" aria-pressed="false">Pre-Wedding</button>
-        <button type="button" class="wa-cat-chip" data-wa-cat="Milestone & Family Event Coverage" aria-pressed="false">Event</button>
-        <button type="button" class="wa-cat-chip" data-wa-cat="Curated Portrait / General Inquiry" aria-pressed="false">Other</button>
+      <div class="wa-concierge__categories" role="radiogroup" aria-label="Service discipline">
+        <button type="button" class="wa-cat-chip is-selected" data-wa-cat="Wedding / Pre-Wedding Photography & Cinema" aria-pressed="true">Wedding</button>
+        <button type="button" class="wa-cat-chip" data-wa-cat="Varanasi Tourist & Ghat Photoshoot" aria-pressed="false">Varanasi Travel</button>
+        <button type="button" class="wa-cat-chip" data-wa-cat="Birthday, Family Celebration or Puja / Inauguration" aria-pressed="false">Celebration / Puja</button>
+        <button type="button" class="wa-cat-chip" data-wa-cat="New Car or Bike Delivery Shoot & Reel" aria-pressed="false">Car / Bike Delivery</button>
+        <button type="button" class="wa-cat-chip" data-wa-cat="Maternity, Baby or Personal / Couple Shoot" aria-pressed="false">Maternity / Portrait</button>
+        <button type="button" class="wa-cat-chip" data-wa-cat="Cultural, Corporate or Live Event Coverage" aria-pressed="false">Events</button>
       </div>
 
       <div class="wa-concierge__mini-field">
-        <label for="wa-quick-date">Tentative Date / Venue <span class="optional">(optional)</span></label>
-        <input id="wa-quick-date" type="text" placeholder="e.g. Nov 2027 · Varanasi" data-wa-context-input>
+        <label for="wa-quick-date">Date, Ghat, Dealership or Venue <span class="optional">(optional)</span></label>
+        <input id="wa-quick-date" type="text" placeholder="e.g. Nov 2027 · Assi Ghat / Showroom" data-wa-context-input>
       </div>
 
       <div class="wa-concierge__actions">
@@ -52,7 +54,9 @@
         <div class="wa-concierge__secondary">
           <a href="tel:{{ site.brand.phone_tel }}" data-track="click_phone_call">Call {{ site.brand.phone_display }}</a>
           <span aria-hidden="true">·</span>
-          <a href="{{ '/inquire/' | relative_url }}">Full Date Form</a>
+          <a href="mailto:{{ site.brand.email }}">Email</a>
+          <span aria-hidden="true">·</span>
+          <a href="{{ '/inquire/' | relative_url }}">Full Form &amp; Map</a>
         </div>
       </div>
     </div>

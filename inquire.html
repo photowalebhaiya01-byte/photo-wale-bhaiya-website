@@ -1,45 +1,77 @@
 ---
 layout: page
-title: "Inquire for Wedding Dates & Bookings"
-description: "Check wedding photography and cinema availability with PHOTO WALE BHAIYA in Varanasi. Direct WhatsApp concierge (+91 62020 31810) and date inquiry form."
-eyebrow: "Contact & Bookings · Varanasi"
-hero_title: "Begin With Your Dates & Story"
+title: "Contact, Studio Map & Date Availability"
+description: "Book PHOTO WALE BHAIYA in Varanasi — House No. 100, Vaishnav Nagar Colony, Bhagwanpur, Lanka (221005). Call/WhatsApp +91 6202031810 or email Photowalebhaiya01@gmail.com."
+eyebrow: "Contact, Location & Bookings · Varanasi"
+hero_title: "Begin With Your Dates & Vision"
 lead: >-
-  Share your celebration dates, venue, or questions below. Every inquiry goes
-  directly to founder Vishal Kumar for personal date verification and calm planning.
+  Reach founder Vishal Kumar directly across all eight studio disciplines.
+  Call or WhatsApp +91 6202031810, email Photowalebhaiya01@gmail.com, or navigate to our Lanka studio pin below.
 header_theme: "dark"
 permalink: /inquire/
 ---
-{% include inquiry-concierge.html uid="page" %}
+{% include inquiry-concierge.html uid="page" show_map=true %}
 
 <section class="band band--ivory" aria-labelledby="coverage-regions-heading">
   <div class="container">
     <div class="architectural-triptych">
       <article class="triptych-col reveal">
         <span class="triptych-col__numeral">I</span>
-        <h2 id="coverage-regions-heading">Varanasi &amp; Local Coverage</h2>
+        <h2 id="coverage-regions-heading">Studio Headquarters &amp; Visits</h2>
         <p>
-          Operating as a studio &amp; on-location creative team serving Varanasi across
-          Assi Ghat, Dashashwamedh, Cantonment, Sigra, Lanka, Sarnath, Ramnagar,
-          Bhelupur, and Mahmoorganj. In-person consultations are scheduled by prior appointment.
+          Located at <strong>{{ site.brand.address.full }}</strong>.
+          Because our photographers are often on dawn shoots or venue assignments,
+          please confirm an appointment via <a href="tel:{{ site.brand.phone_tel }}">{{ site.brand.phone_display }}</a> prior to visiting.
         </p>
       </article>
       <article class="triptych-col reveal">
         <span class="triptych-col__numeral">II</span>
-        <h3>Uttar Pradesh &amp; Travel</h3>
+        <h3>Varanasi &amp; Uttar Pradesh</h3>
         <p>
-          Available across Prayagraj, Lucknow, Mirzapur, Chandauli, Jaunpur, and
-          select destination wedding locations across India upon itinerary consultation.
+          Serving Assi Ghat, Dashashwamedh, Lanka, BHU, Sigra, Cantonment, Sarnath,
+          Ramnagar dealerships, plus regional travel across Prayagraj, Ayodhya,
+          Lucknow, Mirzapur, and pan-India destination commissions.
         </p>
       </article>
       <article class="triptych-col reveal">
         <span class="triptych-col__numeral">III</span>
-        <h3>Helpful Details to Share</h3>
+        <h3>All 8 Disciplines Covered</h3>
         <p>
-          Sharing tentative dates, ceremony count (e.g., Haldi, Sangeet, Wedding),
-          and your hotel or city helps Vishal respond with tailored guidance immediately.
+          Whether booking Tourist &amp; Ghat shoots, Birthdays, Corporate/Cultural Events,
+          Maternity/Baby sessions, Car &amp; Bike Showroom Deliveries, Multi-Day Weddings,
+          or Griha Pravesh Pujas — share date &amp; area for prompt clarity.
         </p>
       </article>
+    </div>
+  </div>
+</section>
+
+<section class="band band--sandstone" aria-labelledby="inquire-faq-heading">
+  <div class="container container--narrow">
+    <div class="section-header reveal">
+      <div class="section-header__main">
+        <p class="eyebrow eyebrow--muted">Studio Logistics &amp; Booking FAQs</p>
+        <h2 id="inquire-faq-heading">Common Planning Questions</h2>
+      </div>
+    </div>
+
+    <div class="faq-list">
+      {% for faq in site.data.inquire.faqs_general %}
+      <div class="faq-item reveal">
+        <button
+          type="button"
+          class="faq-item__trigger"
+          aria-expanded="{% if forloop.first %}true{% else %}false{% endif %}"
+          aria-controls="faq-inq-panel-{{ forloop.index }}"
+          data-faq-trigger>
+          <span>{{ faq.q }}</span>
+          <span class="faq-item__icon" aria-hidden="true">+</span>
+        </button>
+        <div class="faq-item__panel" id="faq-inq-panel-{{ forloop.index }}"{% unless forloop.first %} hidden{% endunless %}>
+          <p>{{ faq.a }}</p>
+        </div>
+      </div>
+      {% endfor %}
     </div>
   </div>
 </section>

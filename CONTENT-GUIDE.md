@@ -1,62 +1,29 @@
-# PHOTO WALE BHAIYA — Owner Content & Replacement Guide
+# PHOTO WALE BHAIYA — Studio Content & Asset Guide (Non-Technical)
 
-This Jekyll website is structured so **Vishal Kumar** (or a studio manager) can update portfolio stories, wedding photographs, cinema films, reviews, and booking integrations strictly by editing clean YAML/Markdown files—without ever rewriting HTML or CSS layouts.
-
----
-
-## 1. Uploading Real Wedding Photographs (Zero Layout Edits Needed)
-
-1. Export **unwatermarked** high-resolution images (recommended: `1600×2000px` for `4:5` portrait slots, `2400×1600px` for `3:2` wide spreads, `1920×1080px` for `16:9` film posters). Compress gently (~200–450 KB JPEG/WebP).
-2. Place new celebration folders inside:
-   ```
-   assets/images/stories/<couple-slug>/
-     01-cover.jpg
-     02-prep.jpg
-     ...
-   ```
-3. Duplicate a file in `_stories/` (for example `_stories/heritage-ghat-wedding-concept.md`), change:
-   - `status: "published"`
-   - `title`, `slug`, `location_tag`, `venue_label`
-   - Set `cover_custom_src: "/assets/images/stories/<couple-slug>/01-cover.jpg"` (and remove `cover_slug` / `cover_badge`).
-   - Inside `chapters:`, replace placeholder frames (`slot_code`, `prompt`) with:
-     ```yaml
-     - custom_src: "/assets/images/stories/<couple-slug>/02-prep.jpg"
-       alt: "Descriptive ritual and venue alt text for Google image SEO"
-       width: 1600
-       height: 2000
-       ratio_class: "ratio-4-5"
-       caption: "Optional quiet editorial caption"
-     ```
-4. Delete or unpublish (`published: false`) the concept placeholder files once 4–6 genuine celebrations are live.
+This guide explains how Vishal Kumar or studio coordinators can add genuine client photography, video reels, and verified reviews without modifying core templates.
 
 ---
 
-## 2. Replacing Hero & Founder Moodboard Frames
+## 1. Updating Real Client Photographs Across the 8 Services
+Each of the eight service disciplines (`/services/tourist-travel-photography/`, `/services/birthday-celebration-shoot/`, `/services/car-bike-delivery-shoot/`, `/services/puja-inauguration-shoot/`, etc.) reads from `_data/services.yml`:
+1. Place approved high-resolution images inside `assets/images/portfolio/<category-slug>/` (include `.jpg` plus `.webp` / `.avif` sizes if generating responsive variants).
+2. Avoid stock images or unrelated couples — only upload authentic photographs shot by PHOTO WALE BHAIYA with client consent.
+3. Update `primary_image`, `secondary_image`, and `asset_note` in `_data/services.yml` once dedicated service assets are added.
 
-- **Homepage Hero Lead Frame**: Open `_data/home.yml` -> `hero.image` and update to a custom `2400×1350` landscape wedding frame (or replace `assets/images/brand/varanasi-ghats-dawn.*`), then set `is_concept: false`.
-- **Founder Portrait (`/about/` & Homepage Section 06)**: Open `_data/home.yml` -> `founder_preview.image` and `about.html` to point to a candid portrait of Vishal Kumar (`896×1200px` / `4:5`).
+## 2. Enabling Live Cinema Reels (`/wedding-films/`)
+Edit `_data/films.yml`:
+- Add a direct `.mp4` path in `mp4_url`, OR
+- Set `video_type: "youtube"` and `video_id: "YOUR_YOUTUBE_ID"` (or `vimeo`).
+- Replace `poster_image` with a crisp 16:9 still frame from that real film.
 
----
+## 3. Publishing Verified Client Reflections
+1. Never add invented names or testimonials.
+2. Add genuine permissioned quotes in `_data/testimonials.yml` under `published:`.
+3. Set `show_verified_reviews: true` inside `_config.yml`.
 
-## 3. Adding Real Wedding Films (`/wedding-films/` & Homepage Theater)
-
-Open `_data/films.yml`:
-- Set `status: "published"`
-- Set `video_type: "youtube"` or `"vimeo"` or `"mp4"`
-- Populate `video_id` (e.g. YouTube/Vimeo ID) or `mp4_url`
-- Set a clean 16:9 poster image path.
-
----
-
-## 4. Enabling Confirmed Pre-Wedding Scope & Verified Client Reviews
-
-- **Pre-Wedding Confirmation**: In `_config.yml`, change `features.pre_wedding_confirmed: true` once Vishal confirms availability and uploads genuine ghat/couple portraits.
-- **Verified Testimonials**: Add genuine couple quotes with written permission to `_data/testimonials.yml` under `published:`, then set `features.show_verified_reviews: true` in `_config.yml`. Never publish unverified or synthetic quotes.
-
----
-
-## 5. External Form Backend & Analytics Integration
-
-- **Enquiry Form Email Delivery (Optional)**: The inquiry concierge already formats all 5 fields into a clean pre-filled WhatsApp thread for `+91 62020 31810` right out of the box. To *also* receive email copies via [Formspree](https://formspree.io/), paste your endpoint URL into `_config.yml` -> `integrations.formspree_endpoint`.
-- **Google Analytics 4**: Add your Measurement ID (`G-...`) to `_config.yml` -> `integrations.ga4_measurement_id`. Custom conversion events (`generate_lead`, `click_whatsapp`, `click_phone_call`, `play_wedding_film`) are already wired in `assets/js/main.js`.
-- **Canonical Domain & Email**: Update `url` and `brand.email` in `_config.yml` as soon as DNS (`photowalebhaiya.in` or `photowalebhaiyastudio.com`) goes live.
+## 4. Official Business Details (Synchronized Across Footer, Concierge & Schema)
+- **Studio Name:** `PHOTO WALE BHAIYA`
+- **Founder:** `Vishal Kumar`
+- **Address:** `House No. 100, Vaishnav Nagar Colony, Bhagwanpur, Lanka, Varanasi, Uttar Pradesh – 221005, India.`
+- **Phone / WhatsApp:** `+91 6202031810`
+- **Email:** `Photowalebhaiya01@gmail.com`
