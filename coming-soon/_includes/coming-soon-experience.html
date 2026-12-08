@@ -1,0 +1,509 @@
+{% assign cfg = site.data.launch %}
+{% assign founder = cfg.act_people.leaders | first %}
+
+<!-- =========================================================================
+     5-STAGE CINEMATIC PRELOADER
+     01 Dark void -> 02 Official PWB Seal & Brand Name -> 03 Volumetric Light
+     -> 04 Authentic Founder Portrait Aperture -> 05 Smooth Transition to Hero
+     ========================================================================= -->
+<div class="cs-preloader" id="cs-preloader" role="dialog" aria-modal="true" aria-label="{{ cfg.brand.name }} Launch Introduction">
+  <div class="cs-preloader-backdrop" aria-hidden="true"></div>
+  <div class="cs-preloader-glow" aria-hidden="true"></div>
+  <div class="cs-preloader-beam" aria-hidden="true"></div>
+
+  <div class="cs-preloader-stage">
+    <!-- Stage 02: Existing Brand Seal & Official Name -->
+    <div class="cs-preloader-brand">
+      <div class="cs-preloader-seal" aria-hidden="true">
+        <svg class="cs-seal-svg" viewBox="0 0 64 64" width="60" height="60" aria-hidden="true">
+          <circle cx="32" cy="32" r="30" fill="#0B0A09" stroke="rgba(198,164,109,0.22)" stroke-width="0.6"/>
+          <circle class="cs-seal-orbit" cx="32" cy="32" r="27.5" fill="none" stroke="#C6A46D" stroke-width="1.2"/>
+          <circle cx="32" cy="32" r="24" fill="none" stroke="#C6A46D" stroke-opacity="0.35" stroke-width="0.6"/>
+          <text x="32" y="34.5" text-anchor="middle" fill="#F4EFE6" font-family="'Bodoni Moda', Georgia, serif" font-size="14.5" font-weight="500" letter-spacing="2.4">{{ cfg.brand.monogram }}</text>
+          <text x="32" y="45" text-anchor="middle" fill="#C6A46D" font-family="'Manrope', system-ui, sans-serif" font-size="4.4" font-weight="500" letter-spacing="1.8">VARANASI</text>
+        </svg>
+      </div>
+
+      <p class="cs-preloader-eyebrow">{{ cfg.preloader.eyebrow }}</p>
+      <div class="cs-mask-clip">
+        <p class="cs-preloader-title">{{ cfg.preloader.title }}</p>
+      </div>
+      <p class="cs-preloader-provenance">{{ cfg.preloader.provenance }}</p>
+      <div class="cs-preloader-rule" aria-hidden="true"></div>
+    </div>
+
+    <!-- Stage 04: Authentic Founder Portrait Reveal -->
+    <div class="cs-preloader-portrait-stage">
+      <div class="cs-preloader-aperture">
+        <picture>
+          <source type="image/avif" srcset="{{ founder.image_base | relative_url }}.avif">
+          <source type="image/webp" srcset="{{ founder.image_base | relative_url }}.webp">
+          <img
+            src="{{ founder.image_base | relative_url }}.jpg"
+            alt="{{ founder.alt }}"
+            width="{{ founder.width }}"
+            height="{{ founder.height }}"
+            loading="eager"
+            decoding="sync"
+            fetchpriority="high"
+            class="cs-preloader-img"
+            style="object-position: {{ founder.object_pos }};"
+          >
+        </picture>
+        <div class="cs-preloader-img-vignette" aria-hidden="true"></div>
+      </div>
+      <p class="cs-preloader-portrait-caption">{{ cfg.preloader.portrait_label }}</p>
+    </div>
+  </div>
+
+  <button type="button" class="cs-preloader-skip" id="cs-skip-btn">
+    <span>{{ cfg.preloader.skip_label }}</span>
+    <span class="cs-skip-arrow" aria-hidden="true">&#8594;</span>
+  </button>
+</div>
+
+<!-- Subtle Atmospheric Grain & Ambient Glow Layers -->
+<div class="cs-ambient-grain" aria-hidden="true"></div>
+<div class="cs-ambient-beam" id="cs-ambient-beam" aria-hidden="true"></div>
+
+<!-- Minimal Luxury Header -->
+<header class="cs-topbar" id="cs-topbar">
+  <a href="#hero" class="cs-topbar-brand" aria-label="{{ cfg.brand.name }} — {{ cfg.brand.provenance_line }}">
+    <svg class="cs-topbar-seal" viewBox="0 0 64 64" width="36" height="36" aria-hidden="true">
+      <circle cx="32" cy="32" r="30" fill="#0B0A09" stroke="#C6A46D" stroke-width="1.2"/>
+      <circle cx="32" cy="32" r="24" fill="none" stroke="#C6A46D" stroke-opacity="0.35" stroke-width="0.6"/>
+      <text x="32" y="34.5" text-anchor="middle" fill="#F4EFE6" font-family="'Bodoni Moda', Georgia, serif" font-size="14.5" font-weight="500" letter-spacing="2.4">{{ cfg.brand.monogram }}</text>
+      <text x="32" y="45" text-anchor="middle" fill="#C6A46D" font-family="'Manrope', system-ui, sans-serif" font-size="4.4" font-weight="500" letter-spacing="1.8">VARANASI</text>
+    </svg>
+    <span class="cs-topbar-text">
+      <span class="cs-topbar-name">{{ cfg.brand.name }}</span>
+      <span class="cs-topbar-sub">{{ cfg.brand.provenance_line }}</span>
+    </span>
+  </a>
+
+  <div class="cs-topbar-meta">
+    <span class="cs-topbar-coords">{{ cfg.brand.city | upcase }} &middot; {{ cfg.brand.coordinates }}</span>
+    <a href="#act-countdown" class="cs-topbar-pill">
+      <span class="cs-live-dot" aria-hidden="true"></span>
+      <span>04 JAN 2027</span>
+    </a>
+  </div>
+</header>
+
+<main id="main-content" class="cs-main">
+
+  <!-- =========================================================================
+       HERO — AUTHENTIC FOUNDER CENTERPIECE & OFFICIAL BRAND MONUMENT
+       ========================================================================= -->
+  <section class="cs-hero" id="hero" aria-label="{{ cfg.brand.name }} Official Launch Hero">
+    <div class="cs-hero-atmosphere" aria-hidden="true">
+      <picture>
+        <source type="image/avif" srcset="{{ '/assets/images/varanasi-ghats-dawn.avif' | relative_url }}">
+        <source type="image/webp" srcset="{{ '/assets/images/varanasi-ghats-dawn.webp' | relative_url }}">
+        <img
+          src="{{ '/assets/images/varanasi-ghats-dawn.jpg' | relative_url }}"
+          alt=""
+          width="1376"
+          height="768"
+          loading="eager"
+          decoding="async"
+          class="cs-hero-ghats-bg"
+          data-parallax="0.14"
+        >
+      </picture>
+      <div class="cs-hero-scrim"></div>
+    </div>
+
+    <div class="cs-container cs-hero-grid">
+      <!-- Column A: Editorial Brand Monument -->
+      <div class="cs-hero-editorial">
+        <div class="cs-hero-kicker cs-hero-anim" style="--cs-delay: 0ms;">
+          <span class="cs-devanagari" lang="hi">{{ cfg.brand.devanagari_mark }}</span>
+          <span class="cs-kicker-sep" aria-hidden="true">/</span>
+          <span>{{ cfg.hero.act_label }}</span>
+        </div>
+
+        <h1 class="cs-hero-title cs-hero-anim" style="--cs-delay: 90ms;">
+          {{ cfg.hero.title }}
+        </h1>
+
+        <p class="cs-hero-provenance cs-hero-anim" style="--cs-delay: 160ms;">
+          <span>{{ cfg.hero.provenance }}</span>
+          <span class="cs-meta-sep" aria-hidden="true">&middot;</span>
+          <span class="cs-domain-tag">{{ cfg.brand.domain }}</span>
+        </p>
+
+        <div class="cs-hero-statement-block cs-hero-anim" style="--cs-delay: 240ms;">
+          <p class="cs-hero-statement">{{ cfg.hero.statement }}</p>
+          <p class="cs-hero-substatement">{{ cfg.hero.substatement }}</p>
+          <p class="cs-hero-body">{{ cfg.hero.body }}</p>
+        </div>
+
+        <div class="cs-launch-plaquet cs-hero-anim" style="--cs-delay: 330ms;">
+          <div class="cs-plaquet-top">
+            <span class="cs-plaquet-kicker">{{ cfg.hero.launch_kicker }}</span>
+            <span class="cs-plaquet-tz">{{ cfg.hero.launch_time_note }}</span>
+          </div>
+          <p class="cs-plaquet-date">{{ cfg.hero.launch_date }}</p>
+          <div class="cs-plaquet-rule" aria-hidden="true"></div>
+        </div>
+
+        <div class="cs-hero-actions cs-hero-anim" style="--cs-delay: 420ms;">
+          <a href="#act-countdown" class="cs-btn cs-btn-primary">
+            <span>{{ cfg.hero.cta_countdown }}</span>
+            <span class="cs-btn-arrow" aria-hidden="true">&#8595;</span>
+          </a>
+          <a href="#act-brand" class="cs-btn cs-btn-ghost">
+            <span>{{ cfg.hero.cta_story }}</span>
+          </a>
+        </div>
+      </div>
+
+      <!-- Column B: Authentic Founder Photograph Monument Stage -->
+      <figure class="cs-hero-founder-stage cs-hero-anim" style="--cs-delay: 140ms;" data-parallax="-0.08">
+        <div class="cs-founder-aura" aria-hidden="true"></div>
+        <div class="cs-founder-frame">
+          <div class="cs-founder-light-sweep" aria-hidden="true"></div>
+          <picture class="cs-founder-picture">
+            <source type="image/avif" srcset="{{ founder.image_base | relative_url }}.avif">
+            <source type="image/webp" srcset="{{ founder.image_base | relative_url }}.webp">
+            <img
+              src="{{ founder.image_base | relative_url }}.jpg"
+              alt="{{ founder.alt }}"
+              width="{{ founder.width }}"
+              height="{{ founder.height }}"
+              loading="eager"
+              decoding="sync"
+              fetchpriority="high"
+              class="cs-founder-photo"
+              style="object-position: {{ founder.object_pos }};"
+            >
+          </picture>
+          <div class="cs-founder-vignette" aria-hidden="true"></div>
+          <div class="cs-founder-plate-meta">
+            <span class="cs-plate-index">{{ cfg.hero.portrait_plate }}</span>
+            <span class="cs-plate-honour">{{ cfg.hero.portrait_caption }}</span>
+          </div>
+        </div>
+      </figure>
+    </div>
+
+    <a href="#act-brand" class="cs-scroll-cue" aria-label="Scroll to Act I">
+      <span class="cs-scroll-line" aria-hidden="true"></span>
+      <span class="cs-scroll-text">SCROLL</span>
+    </a>
+  </section>
+
+  <!-- =========================================================================
+       ACT I — THE BRAND (IDENTITY, LINEAGE & EMBLEM ARTWORK)
+       ========================================================================= -->
+  <section class="cs-act cs-act-brand" id="act-brand" aria-labelledby="act-brand-heading">
+    <div class="cs-container cs-split-grid">
+      <div class="cs-split-copy" data-reveal>
+        <div class="cs-act-header">
+          <span class="cs-act-roman">{{ cfg.act_brand.roman }}</span>
+          <span class="cs-act-divider" aria-hidden="true"></span>
+          <span class="cs-act-eyebrow">{{ cfg.act_brand.eyebrow }}</span>
+        </div>
+
+        <h2 class="cs-act-heading" id="act-brand-heading">{{ cfg.act_brand.heading }}</h2>
+        <p class="cs-act-lead">{{ cfg.act_brand.lead }}</p>
+        <p class="cs-act-body">{{ cfg.act_brand.house_note }}</p>
+
+        <div class="cs-stats-strip">
+          {% for stat in cfg.act_brand.stats %}
+          <div class="cs-stat-item">
+            <span class="cs-stat-value">{{ stat.value }}</span>
+            <span class="cs-stat-label">{{ stat.label }}</span>
+          </div>
+          {% endfor %}
+        </div>
+      </div>
+
+      <figure class="cs-emblem-plate" data-reveal data-parallax="-0.05">
+        <div class="cs-emblem-inner">
+          <picture>
+            <source type="image/avif" srcset="{{ '/assets/images/pwb-client-emblem.avif' | relative_url }} 832w, {{ '/assets/images/pwb-client-emblem-416.avif' | relative_url }} 416w" sizes="(max-width: 767px) 92vw, 420px">
+            <source type="image/webp" srcset="{{ '/assets/images/pwb-client-emblem.webp' | relative_url }} 832w, {{ '/assets/images/pwb-client-emblem-416.webp' | relative_url }} 416w" sizes="(max-width: 767px) 92vw, 420px">
+            <img
+              src="{{ '/assets/images/pwb-client-emblem.jpg' | relative_url }}"
+              alt="{{ cfg.act_brand.emblem_alt }}"
+              width="832"
+              height="1024"
+              loading="lazy"
+              decoding="async"
+              class="cs-emblem-img"
+            >
+          </picture>
+          <div class="cs-emblem-glaze" aria-hidden="true"></div>
+        </div>
+        <figcaption class="cs-plate-caption">{{ cfg.act_brand.emblem_caption }}</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <!-- =========================================================================
+       ACT II — THE FACE (VISHAL KUMAR PHILOSOPHY & ARCHIVAL FOLIO)
+       ========================================================================= -->
+  <section class="cs-act cs-act-face" id="act-face" aria-labelledby="act-face-heading">
+    <div class="cs-container cs-face-grid">
+      <figure class="cs-folio-stage" data-reveal data-parallax="0.06">
+        <div class="cs-folio-frame">
+          <picture>
+            <source type="image/avif" srcset="{{ '/assets/images/heirloom-linen-album.avif' | relative_url }} 1376w, {{ '/assets/images/heirloom-linen-album-688.avif' | relative_url }} 688w" sizes="(max-width: 900px) 92vw, 540px">
+            <source type="image/webp" srcset="{{ '/assets/images/heirloom-linen-album.webp' | relative_url }} 1376w, {{ '/assets/images/heirloom-linen-album-688.webp' | relative_url }} 688w" sizes="(max-width: 900px) 92vw, 540px">
+            <img
+              src="{{ '/assets/images/heirloom-linen-album.jpg' | relative_url }}"
+              alt="{{ cfg.act_face.folio_alt }}"
+              width="1376"
+              height="768"
+              loading="lazy"
+              decoding="async"
+              class="cs-folio-img"
+            >
+          </picture>
+          <div class="cs-folio-glaze" aria-hidden="true"></div>
+        </div>
+        <figcaption class="cs-plate-caption">{{ cfg.act_face.folio_caption }}</figcaption>
+      </figure>
+
+      <div class="cs-face-copy" data-reveal>
+        <div class="cs-act-header">
+          <span class="cs-act-roman">{{ cfg.act_face.roman }}</span>
+          <span class="cs-act-divider" aria-hidden="true"></span>
+          <span class="cs-act-eyebrow">{{ cfg.act_face.eyebrow }}</span>
+        </div>
+
+        <h2 class="cs-act-heading" id="act-face-heading">{{ cfg.act_face.heading }}</h2>
+
+        <blockquote class="cs-editorial-quote">
+          <p>&ldquo;{{ cfg.act_face.quote }}&rdquo;</p>
+          <footer class="cs-quote-attr">&mdash; {{ founder.name }}, {{ founder.role }}</footer>
+        </blockquote>
+
+        <p class="cs-act-body">{{ cfg.act_face.body }}</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================================
+       ACT III — THE ANTICIPATION (ARCHITECTURAL MANIFESTO ROWS)
+       ========================================================================= -->
+  <section class="cs-act cs-act-anticipation" id="act-anticipation" aria-labelledby="act-anticipation-heading">
+    <div class="cs-container">
+      <div class="cs-section-intro" data-reveal>
+        <div class="cs-act-header">
+          <span class="cs-act-roman">{{ cfg.act_anticipation.roman }}</span>
+          <span class="cs-act-divider" aria-hidden="true"></span>
+          <span class="cs-act-eyebrow">{{ cfg.act_anticipation.eyebrow }}</span>
+        </div>
+        <h2 class="cs-act-heading" id="act-anticipation-heading">{{ cfg.act_anticipation.heading }}</h2>
+        <p class="cs-act-lead">{{ cfg.act_anticipation.lead }}</p>
+      </div>
+
+      <ol class="cs-manifesto-list">
+        {% for pillar in cfg.act_anticipation.pillars %}
+        <li class="cs-manifesto-row" data-reveal>
+          <span class="cs-manifesto-num">{{ pillar.number }}</span>
+          <h3 class="cs-manifesto-title">{{ pillar.title }}</h3>
+          <p class="cs-manifesto-detail">{{ pillar.detail }}</p>
+        </li>
+        {% endfor %}
+      </ol>
+    </div>
+  </section>
+
+  <!-- =========================================================================
+       ACT IV — THE COUNTDOWN (REAL-TIME IST MONUMENT)
+       ========================================================================= -->
+  <section class="cs-act cs-act-countdown" id="act-countdown" aria-labelledby="act-countdown-heading">
+    <div class="cs-countdown-atmosphere" aria-hidden="true">
+      <picture>
+        <source type="image/avif" srcset="{{ '/assets/images/varanasi-ghats-dawn.avif' | relative_url }}">
+        <source type="image/webp" srcset="{{ '/assets/images/varanasi-ghats-dawn.webp' | relative_url }}">
+        <img
+          src="{{ '/assets/images/varanasi-ghats-dawn.jpg' | relative_url }}"
+          alt=""
+          width="1376"
+          height="768"
+          loading="lazy"
+          decoding="async"
+          class="cs-countdown-bg-img"
+          data-parallax="0.1"
+        >
+      </picture>
+      <div class="cs-countdown-scrim"></div>
+    </div>
+
+    <div class="cs-container cs-countdown-inner" data-reveal>
+      <div class="cs-act-header cs-act-header--centered">
+        <span class="cs-act-roman">{{ cfg.countdown.roman }}</span>
+        <span class="cs-act-divider" aria-hidden="true"></span>
+        <span class="cs-act-eyebrow">{{ cfg.countdown.eyebrow }}</span>
+      </div>
+
+      <h2 class="cs-countdown-heading" id="act-countdown-heading">{{ cfg.countdown.heading }}</h2>
+      <p class="cs-countdown-subcopy">{{ cfg.countdown.subcopy }}</p>
+
+      <div
+        class="cs-countdown-stage"
+        id="cs-countdown"
+        data-target-iso="{{ cfg.countdown.target_iso }}"
+        role="timer"
+        aria-live="off"
+        aria-label="Countdown to 04 January 2027, 00:00:00 IST"
+      >
+        <div class="cs-countdown-grid" data-countdown-live>
+          <div class="cs-unit">
+            <div class="cs-digit-window"><span class="cs-unit-value" data-unit="days">00</span></div>
+            <span class="cs-unit-label">{{ cfg.countdown.labels.days }}</span>
+          </div>
+
+          <span class="cs-unit-sep" aria-hidden="true"></span>
+
+          <div class="cs-unit">
+            <div class="cs-digit-window"><span class="cs-unit-value" data-unit="hours">00</span></div>
+            <span class="cs-unit-label">{{ cfg.countdown.labels.hours }}</span>
+          </div>
+
+          <span class="cs-unit-sep" aria-hidden="true"></span>
+
+          <div class="cs-unit">
+            <div class="cs-digit-window"><span class="cs-unit-value" data-unit="minutes">00</span></div>
+            <span class="cs-unit-label">{{ cfg.countdown.labels.minutes }}</span>
+          </div>
+
+          <span class="cs-unit-sep" aria-hidden="true"></span>
+
+          <div class="cs-unit cs-unit--seconds">
+            <div class="cs-digit-window"><span class="cs-unit-value" data-unit="seconds">00</span></div>
+            <span class="cs-unit-label">{{ cfg.countdown.labels.seconds }}</span>
+          </div>
+        </div>
+
+        <div class="cs-countdown-complete" data-countdown-complete hidden>
+          <p class="cs-complete-zero">00 : 00 : 00 : 00</p>
+          <p class="cs-complete-eyebrow">{{ cfg.countdown.complete_eyebrow }}</p>
+          <h3 class="cs-complete-heading">{{ cfg.countdown.complete_heading }}</h3>
+          <p class="cs-complete-body">{{ cfg.countdown.complete_body }}</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================================
+       ACT V — THE PEOPLE (EDITORIAL ASYMMETRIC LEADERSHIP SPREAD)
+       ========================================================================= -->
+  <section class="cs-act cs-act-people" id="act-people" aria-labelledby="act-people-heading">
+    <div class="cs-container">
+      <div class="cs-section-intro" data-reveal>
+        <div class="cs-act-header">
+          <span class="cs-act-roman">{{ cfg.act_people.roman }}</span>
+          <span class="cs-act-divider" aria-hidden="true"></span>
+          <span class="cs-act-eyebrow">{{ cfg.act_people.eyebrow }}</span>
+        </div>
+        <h2 class="cs-act-heading" id="act-people-heading">{{ cfg.act_people.heading }}</h2>
+        <p class="cs-act-lead">{{ cfg.act_people.lead }}</p>
+      </div>
+
+      <div class="cs-people-spread">
+        {% for person in cfg.act_people.leaders %}
+        <article class="cs-person-item {% if forloop.index == 2 %}cs-person-item--offset{% endif %}" data-reveal>
+          <figure class="cs-person-frame" data-parallax="{% if forloop.index == 1 %}-0.04{% else %}0.05{% endif %}">
+            <picture>
+              <source
+                type="image/avif"
+                srcset="{{ person.image_base | relative_url }}-{{ person.image_small_w }}.avif {{ person.image_small_w }}w, {{ person.image_base | relative_url }}.avif {{ person.image_full_w }}w"
+                sizes="(max-width: 767px) 88vw, 390px"
+              >
+              <source
+                type="image/webp"
+                srcset="{{ person.image_base | relative_url }}-{{ person.image_small_w }}.webp {{ person.image_small_w }}w, {{ person.image_base | relative_url }}.webp {{ person.image_full_w }}w"
+                sizes="(max-width: 767px) 88vw, 390px"
+              >
+              <img
+                src="{{ person.image_base | relative_url }}.jpg"
+                alt="{{ person.alt }}"
+                width="{{ person.width }}"
+                height="{{ person.height }}"
+                loading="lazy"
+                decoding="async"
+                class="cs-person-photo"
+                style="object-position: {{ person.object_pos }};"
+              >
+            </picture>
+            <div class="cs-person-vignette" aria-hidden="true"></div>
+            <span class="cs-person-plate">{{ person.plate }}</span>
+          </figure>
+
+          <div class="cs-person-details">
+            <p class="cs-person-role">{{ person.role }}</p>
+            <h3 class="cs-person-name">{{ person.name }}</h3>
+            <p class="cs-person-honour">{{ person.honour }}</p>
+            <p class="cs-person-bio">{{ person.bio }}</p>
+            <p class="cs-person-handles">{{ person.handles }}</p>
+          </div>
+        </article>
+        {% endfor %}
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================================
+       ACT VI — THE GRAND ANNOUNCEMENT
+       ========================================================================= -->
+  <section class="cs-act cs-act-announcement" id="act-announcement" aria-labelledby="act-announcement-heading">
+    <div class="cs-container cs-announcement-inner" data-reveal>
+      <div class="cs-act-header cs-act-header--centered">
+        <span class="cs-act-roman">{{ cfg.act_announcement.roman }}</span>
+        <span class="cs-act-divider" aria-hidden="true"></span>
+        <span class="cs-act-eyebrow">{{ cfg.act_announcement.eyebrow }}</span>
+      </div>
+
+      <h2 class="cs-announcement-date" id="act-announcement-heading">{{ cfg.act_announcement.heading }}</h2>
+      <p class="cs-announcement-sub">{{ cfg.act_announcement.subheading }}</p>
+      <p class="cs-announcement-body">{{ cfg.act_announcement.body }}</p>
+
+      <div class="cs-announcement-actions">
+        <a href="mailto:{{ cfg.brand.email }}?subject=Banaras%20Wale%20Bhaiya%20%E2%80%94%202027%20Inquiry" class="cs-btn cs-btn-primary">
+          <span>{{ cfg.act_announcement.email_cta }}</span>
+          <span class="cs-btn-arrow" aria-hidden="true">&#8599;</span>
+        </a>
+        <a href="{{ cfg.brand.instagram_url }}" target="_blank" rel="noopener noreferrer" class="cs-btn cs-btn-ghost">
+          <span>{{ cfg.act_announcement.ig_cta }}</span>
+          <span class="cs-btn-arrow" aria-hidden="true">&#8599;</span>
+        </a>
+        <a href="{{ cfg.brand.studio_url }}" target="_blank" rel="noopener noreferrer" class="cs-btn cs-btn-ghost">
+          <span>{{ cfg.act_announcement.studio_cta }}</span>
+          <span class="cs-btn-arrow" aria-hidden="true">&#8599;</span>
+        </a>
+      </div>
+
+      <p class="cs-announcement-note">{{ cfg.act_announcement.note }}</p>
+    </div>
+  </section>
+
+</main>
+
+<!-- Architectural Footer -->
+<footer class="cs-footer" role="contentinfo">
+  <div class="cs-container cs-footer-grid">
+    <div class="cs-footer-brand">
+      <svg class="cs-footer-seal" viewBox="0 0 64 64" width="44" height="44" aria-hidden="true">
+        <circle cx="32" cy="32" r="30" fill="#0B0A09" stroke="#C6A46D" stroke-width="1.2"/>
+        <circle cx="32" cy="32" r="24" fill="none" stroke="#C6A46D" stroke-opacity="0.35" stroke-width="0.6"/>
+        <text x="32" y="34.5" text-anchor="middle" fill="#F4EFE6" font-family="'Bodoni Moda', Georgia, serif" font-size="14.5" font-weight="500" letter-spacing="2.4">{{ cfg.brand.monogram }}</text>
+        <text x="32" y="45" text-anchor="middle" fill="#C6A46D" font-family="'Manrope', system-ui, sans-serif" font-size="4.4" font-weight="500" letter-spacing="1.8">VARANASI</text>
+      </svg>
+      <div>
+        <p class="cs-footer-line">{{ cfg.footer.line }}</p>
+        <p class="cs-footer-place">{{ cfg.footer.place }} &middot; {{ cfg.brand.coordinates }}</p>
+      </div>
+    </div>
+
+    <div class="cs-footer-meta">
+      <p class="cs-footer-status">{{ cfg.footer.status }}</p>
+      <p class="cs-footer-copy">&copy; {{ cfg.brand.copyright_years }} {{ cfg.brand.name }}. {{ cfg.brand.domain }}</p>
+    </div>
+  </div>
+</footer>

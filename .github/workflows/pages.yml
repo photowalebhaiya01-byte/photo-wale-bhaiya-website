@@ -14,6 +14,12 @@ concurrency:
   group: "pages"
   cancel-in-progress: false
 
+env:
+  # Temporary Coming Soon switch for https://banaraswalebhaiya.com (Official Launch: 04 January 2027)
+  # Override via GitHub Repository Variable `PRODUCTION_COMING_SOON` ("true" or "false"),
+  # or change the fallback value below from 'true' to 'false' to restore the full website publicly.
+  PRODUCTION_COMING_SOON: ${{ vars.PRODUCTION_COMING_SOON || 'true' }}
+
 jobs:
   build:
     runs-on: ubuntu-latest
@@ -30,10 +36,24 @@ jobs:
       - name: Configure GitHub Pages
         uses: actions/configure-pages@v5
 
-      - name: Build Jekyll site with Sass Embedded (Production)
+      - name: Build Jekyll site (Coming Soon vs Full Production)
         env:
           JEKYLL_ENV: production
-        run: bundle exec jekyll build --destination ./_site
+        run: |
+          rm -rf ./_site
+          if [ "$PRODUCTION_COMING_SOON" = "true" ]; then
+            echo "Building isolated Coming Soon experience for banaraswalebhaiya.com..."
+            bundle exec jekyll build --source ./coming-soon --config ./_config_coming_soon.yml --destination ./_site
+            rm -f ./_site/sitemap.xml
+            if [ -f ./CNAME ]; then
+              cp ./CNAME ./_site/CNAME
+            else
+              printf "banaraswalebhaiya.com\n" > ./_site/CNAME
+            fi
+          else
+            echo "Building full production website..."
+            bundle exec jekyll build --destination ./_site
+          fi
 
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@v3

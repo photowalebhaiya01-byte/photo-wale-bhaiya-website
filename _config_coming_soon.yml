@@ -1,0 +1,37 @@
+# ==============================================================================
+# BANARAS WALE BHAIYA — Isolated Production Coming Soon Configuration
+# Used ONLY when PRODUCTION_COMING_SOON=true during pre-launch (until 04 Jan 2027)
+# ==============================================================================
+
+title: "BANARAS WALE BHAIYA — Launching 04 January 2027 | Varanasi"
+description: >-
+  Something exceptional is being prepared. A new digital experience is coming
+  to Banaras. Official launch on 04 January 2027.
+
+url: "https://banaraswalebhaiya.com"
+baseurl: ""
+lang: "en-IN"
+
+# Temporary SEO Protection: prevent indexing placeholder Coming Soon page
+# without adding permanent deindexing rules to robots.txt.
+seo_robots: "noindex, nofollow"
+
+# Jekyll Build Settings (Isolated Coming Soon Source)
+source: "coming-soon"
+markdown: kramdown
+
+sass:
+  sass_dir: "_sass"
+  style: compressed
+
+# Disable sitemap generation on Coming Soon pages
+defaults:
+  - scope:
+      path: ""
+    values:
+      sitemap: false
+
+exclude:
+  - README.md
+  - .DS_Store
+  - Thumbs.db

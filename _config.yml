@@ -129,6 +129,8 @@ plugins:
 exclude:
   - .github
   - _config_dev.yml
+  - _config_coming_soon.yml
+  - coming-soon
   - Gemfile
   - Gemfile.lock
   - README.md

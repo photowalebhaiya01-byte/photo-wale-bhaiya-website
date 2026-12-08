@@ -1,0 +1,162 @@
+# ==============================================================================
+# BANARAS WALE BHAIYA — Temporary Production Coming Soon Configuration
+# ==============================================================================
+# Isolated entirely inside /coming-soon and never loaded by the local studio
+# build. Replace portrait images in /coming-soon/assets/images/leadership/ and
+# update image_base / width / height below if higher-resolution files are supplied.
+
+brand:
+  name: "BANARAS WALE BHAIYA"
+  parent_house: "PHOTO WALE BHAIYA"
+  provenance_line: "A House of Photo Wale Bhaiya · Varanasi"
+  monogram: "PWB"
+  domain: "banaraswalebhaiya.com"
+  city: "Varanasi"
+  region: "Uttar Pradesh"
+  country: "India"
+  locality: "Sigra · Varanasi"
+  coordinates: "25.3176° N · 82.9739° E"
+  devanagari_mark: "काशी से विश्व तक"
+  tagline: "Where Faith Meets Timeless Beauty"
+  instagram_handle: "@banaraswalebhaiya_"
+  instagram_url: "https://www.instagram.com/banaraswalebhaiya_/"
+  studio_handle: "@photowalebhaiya_01"
+  studio_url: "https://www.instagram.com/photowalebhaiya_01/"
+  email: "Photowalebhaiya01@gmail.com"
+  copyright_years: "2026–2027"
+
+seo:
+  title: "BANARAS WALE BHAIYA — The Grand Digital Launch · 04 January 2027"
+  description: "Banaras Wale Bhaiya — A House of Photo Wale Bhaiya, Varanasi. Something extraordinary is coming. The Grand Digital Launch arrives 04 January 2027 (00:00:00 IST)."
+  og_image: "/assets/images/og-cover.jpg"
+
+preloader:
+  eyebrow: "Official Digital Unveiling · Kashi"
+  title: "BANARAS WALE BHAIYA"
+  provenance: "A House of Photo Wale Bhaiya · Est. Varanasi"
+  portrait_label: "Vishal Kumar · Founder"
+  skip_label: "Enter Experience"
+
+hero:
+  act_label: "Premier Monograph · Launch Campaign"
+  title: "BANARAS WALE BHAIYA"
+  provenance: "A House of Photo Wale Bhaiya · Est. Varanasi"
+  statement: "A NEW CHAPTER IS ABOUT TO BEGIN."
+  substatement: "Something extraordinary is coming."
+  body: "An exclusive new digital experience is being prepared."
+  launch_kicker: "THE GRAND DIGITAL LAUNCH"
+  launch_date: "04 JANUARY 2027"
+  launch_time_note: "00:00:00 IST · Asia/Kolkata"
+  cta_countdown: "Follow the Countdown"
+  cta_story: "Read the Campaign"
+  portrait_plate: "Plate 01 · Vishal Kumar · Founder"
+  portrait_caption: "Honoured at U.P. Creators Impact Summit 2026"
+
+act_brand:
+  roman: "ACT I"
+  eyebrow: "The Brand Identity"
+  heading: "Born on the Ghats of Kashi. Built for Timeless Witnessing."
+  lead: "Before a single frame is released, there is the promise that shaped it: honouring Banaras with unhurried composition, reverent light, and stories that outlive the moment."
+  house_note: "Founded in Varanasi, BANARAS WALE BHAIYA (@banaraswalebhaiya_) unites one of Kashi's most evocative cultural storytelling voices—followed by 35,000+ viewers across 829+ visual chronicles—with the commissioned craft house PHOTO WALE BHAIYA (@photowalebhaiya_01)."
+  emblem_alt: "Official Banaras Wale Bhaiya and Photo Wale Bhaiya illustrated brand crest reading Where Faith Meets Timeless Beauty"
+  emblem_caption: "Archive Crest · Banaras Wale Bhaiya & Photo Wale Bhaiya"
+  stats:
+    - value: "35,000+"
+      label: "Cultural Community"
+    - value: "829+"
+      label: "Curated Stories"
+    - value: "2027"
+      label: "New Digital House"
+
+act_face:
+  roman: "ACT II"
+  eyebrow: "The Founder · Vishal Kumar"
+  heading: "Real Eyes Behind Every Frame."
+  quote: "Varanasi does not reward haste. When dawn arrives on the river, the stone teaches you patience—and the camera learns to listen before it speaks."
+  body: "At the heart of Banaras Wale Bhaiya is Vishal Kumar—whose lens turned morning walks along the ghats into an enduring visual chronicle. Recognised at the Uttar Pradesh Creators Impact Summit 2026 alongside co-founder Vinay Maurya, this next chapter translates years of lived storytelling into an international-calibre digital home."
+  folio_alt: "Handcrafted cream linen archival folio embossed PHOTO WALE BHAIYA VARANASI resting on dark natural stone"
+  folio_caption: "Studio Monograph · Varanasi"
+
+act_anticipation:
+  roman: "ACT III"
+  eyebrow: "The Anticipation"
+  heading: "Quietly Composed Behind Closed Doors."
+  lead: "Our private atelier remains offline while every detail of the upcoming flagship undergoes deliberate craft and curation."
+  pillars:
+    - number: "01"
+      title: "Sacred Light & Living Heritage"
+      detail: "Editorial storytelling steeped in Kashi's architecture, dawn rituals, and human stillness."
+    - number: "02"
+      title: "Dual-House Visual Architecture"
+      detail: "Bringing @banaraswalebhaiya_ and the bespoke commissions of Photo Wale Bhaiya under one unified sanctuary."
+    - number: "03"
+      title: "Curated Flagship Experience"
+      detail: "A serene, collector-grade digital destination opening publicly on 04 January 2027."
+
+countdown:
+  roman: "ACT IV"
+  eyebrow: "04 January 2027 · 00:00:00 IST"
+  heading: "Counting Every Second to Dawn."
+  subcopy: "Precision Synchronised to India Standard Time (Asia/Kolkata)"
+  target_iso: "2027-01-04T00:00:00+05:30"
+  complete_eyebrow: "04 January 2027 · Zero Hour Reached"
+  complete_heading: "The Grand Digital Launch Date Has Arrived."
+  complete_body: "04 January 2027 (00:00:00 IST) is now here. The public unveiling of Banaras Wale Bhaiya is ready for release."
+  labels:
+    days: "Days"
+    hours: "Hours"
+    minutes: "Minutes"
+    seconds: "Seconds"
+
+act_people:
+  roman: "ACT V"
+  eyebrow: "The People"
+  heading: "The Leadership Shaping the Next Chapter."
+  lead: "Every frame carries the signature of the two creators who built the house from Varanasi outward."
+  leaders:
+    - id: "vishal-kumar"
+      plate: "Portrait 01"
+      name: "Vishal Kumar"
+      role: "Founder & Creative Director"
+      handles: "@banaraswalebhaiya_ · @photowalebhaiya_01"
+      honour: "U.P. Creators Impact Summit 2026 Honouree"
+      bio: "Founder and principal visual voice of Banaras Wale Bhaiya and Photo Wale Bhaiya. Known for atmospheric storytelling rooted in Kashi's sacred architecture, riverscapes, and quiet human portraiture."
+      image_base: "/assets/images/leadership/vishal-kumar-founder"
+      image_small_w: 270
+      image_full_w: 406
+      width: 406
+      height: 545
+      object_pos: "58% 20%"
+      initials: "VK"
+      alt: "Authentic portrait of Founder Vishal Kumar holding his U.P. Creators Impact Summit 2026 Certificate of Appreciation"
+    - id: "vinay-maurya"
+      plate: "Portrait 02"
+      name: "Vinay Maurya"
+      role: "Co-Founder & Director of Operations"
+      handles: "Banaras Wale Bhaiya · Photo Wale Bhaiya"
+      honour: "U.P. Creators Impact Summit 2026 Honouree"
+      bio: "Co-founder guiding production architecture, cultural direction, and client stewardship—ensuring every commission and digital release meets disciplined editorial standards."
+      image_base: "/assets/images/leadership/vinay-maurya-cofounder"
+      image_small_w: 392
+      image_full_w: 783
+      width: 783
+      height: 952
+      object_pos: "62% 18%"
+      initials: "VM"
+      alt: "Authentic portrait of Co-Founder Vinay Maurya holding his U.P. Creators Impact Summit 2026 Certificate of Appreciation"
+
+act_announcement:
+  roman: "ACT VI"
+  eyebrow: "The Grand Announcement"
+  heading: "04 January 2027."
+  subheading: "BANARAS WALE BHAIYA RETURNS TO THE LIGHT."
+  body: "While the public experience awaits midnight IST on 04 January 2027, private correspondence and selected 2027 booking inquiries remain open directly with our Varanasi studio."
+  note: "Official Channels Only · Public Site Temporarily Held During Production Transition"
+  email_cta: "Write to Studio Concierge"
+  ig_cta: "Follow @banaraswalebhaiya_"
+  studio_cta: "Visit @photowalebhaiya_01"
+
+footer:
+  line: "BANARAS WALE BHAIYA — A House of PHOTO WALE BHAIYA"
+  place: "Sigra, Varanasi · Uttar Pradesh, India"
+  status: "Launching 04 January 2027 (00:00:00 IST)"
