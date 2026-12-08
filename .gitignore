@@ -1,4 +1,7 @@
 _site/
+_site_coming_soon/
+coming-soon/_site/
+coming-soon/.jekyll-cache/
 .sass-cache/
 .jekyll-cache/
 .jekyll-metadata

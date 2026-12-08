@@ -40,7 +40,7 @@ jobs:
         env:
           JEKYLL_ENV: production
         run: |
-          rm -rf ./_site
+          rm -rf ./_site ./_site_coming_soon
           if [ "$PRODUCTION_COMING_SOON" = "true" ]; then
             echo "Building isolated Coming Soon experience for banaraswalebhaiya.com..."
             bundle exec jekyll build --source ./coming-soon --config ./_config_coming_soon.yml --destination ./_site
@@ -50,6 +50,13 @@ jobs:
             else
               printf "banaraswalebhaiya.com\n" > ./_site/CNAME
             fi
+            # Fail-closed guard: verify Coming Soon built without original site routes
+            test -f ./_site/index.html
+            test -f ./_site/404.html
+            test ! -d ./_site/services
+            test ! -d ./_site/about
+            test ! -d ./_site/inquire
+            test ! -f ./_site/sitemap.xml
           else
             echo "Building full production website..."
             bundle exec jekyll build --destination ./_site

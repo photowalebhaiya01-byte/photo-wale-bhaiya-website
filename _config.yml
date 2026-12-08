@@ -130,6 +130,7 @@ exclude:
   - .github
   - _config_dev.yml
   - _config_coming_soon.yml
+  - _site_coming_soon
   - coming-soon
   - Gemfile
   - Gemfile.lock

@@ -16,8 +16,9 @@ lang: "en-IN"
 # without adding permanent deindexing rules to robots.txt.
 seo_robots: "noindex, nofollow"
 
-# Jekyll Build Settings (Isolated Coming Soon Source)
+# Jekyll Build Settings (Isolated Coming Soon Source & Separate Output Directory)
 source: "coming-soon"
+destination: "_site_coming_soon"
 markdown: kramdown
 
 sass:
