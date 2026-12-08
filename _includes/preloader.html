@@ -1,26 +1,44 @@
-<div class="preloader" id="pwb-preloader" role="status" aria-live="polite" aria-label="Loading PHOTO WALE BHAIYA" data-preloader>
-  <div class="preloader__canvas" aria-hidden="true" data-preloader-bg>
-    <div class="preloader__atmosphere"></div>
-    <div class="preloader__light-sweep"></div>
+<div class="preloader" id="pwb-preloader" role="status" aria-live="polite" aria-label="Entering PHOTO WALE BHAIYA Studio" data-preloader>
+  <!-- Bi-parting Obsidian Studio Curtain Doors -->
+  <div class="preloader__door preloader__door--left" aria-hidden="true" data-preloader-door-left></div>
+  <div class="preloader__door preloader__door--right" aria-hidden="true" data-preloader-door-right></div>
+
+  <!-- Soft Chiaroscuro Depth Plate (Varanasi Mist Under-Lighting) -->
+  <div class="preloader__still" aria-hidden="true" data-preloader-still>
+    <img src="{{ '/assets/images/brand/varanasi-ghats-dawn-688.jpg' | relative_url }}" alt="" width="688" height="384" decoding="async" fetchpriority="high">
+    <div class="preloader__vignette"></div>
   </div>
 
+  <!-- Architectural Centerpiece Lockup -->
   <div class="preloader__stage" data-preloader-stage>
-    <div class="preloader__emblem-mat" data-preloader-mat>
-      <div class="preloader__emblem-aperture" data-preloader-aperture>
-        {% include brand-emblem.html sizes="(max-width: 600px) 170px, 230px" alt="PHOTO WALE BHAIYA Official Studio Logo" %}
-      </div>
+    <div class="preloader__crest" aria-hidden="true" data-preloader-crest>
+      <svg class="preloader__crest-svg" width="112" height="112" viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <circle class="crest-ring crest-ring--outer" cx="60" cy="60" r="54" stroke="#C6A46D" stroke-width="0.9" stroke-opacity="0.78"/>
+        <circle class="crest-ring crest-ring--inner" cx="60" cy="60" r="46" stroke="#E0C79E" stroke-width="0.55" stroke-opacity="0.38"/>
+        <path class="crest-tick" d="M60 2V11 M60 109V118 M2 60H11 M109 60H118" stroke="#C6A46D" stroke-width="0.9" stroke-opacity="0.6"/>
+        <text class="crest-mono" x="60" y="64" text-anchor="middle" fill="#F4EFE6" font-family="'Bodoni Moda', Georgia, serif" font-size="22" font-weight="500" letter-spacing="4.5">PWB</text>
+        <text class="crest-city" x="60" y="79" text-anchor="middle" fill="#C6A46D" font-family="'Manrope', sans-serif" font-size="6.2" font-weight="500" letter-spacing="3.2">VARANASI</text>
+      </svg>
     </div>
 
-    <div class="preloader__titles">
-      <p class="preloader__brand" data-preloader-brand>{{ site.brand.name }}</p>
-      <p class="preloader__location" data-preloader-location>VARANASI · INDIA</p>
-    </div>
+    <p class="preloader__kashi" data-preloader-kashi>
+      <span lang="hi">काशी से विश्व तक</span>
+      <span aria-hidden="true">·</span>
+      <span>VARANASI, INDIA</span>
+    </p>
 
-    <div class="preloader__exposure" aria-hidden="true" data-preloader-exposure>
-      <span class="preloader__datum" data-preloader-datum></span>
-      <span class="preloader__count" data-preloader-pct>00</span>
-    </div>
+    <h2 class="preloader__brand" data-preloader-brand>{{ site.brand.name }}</h2>
+
+    <div class="preloader__rule" aria-hidden="true" data-preloader-rule></div>
+
+    <p class="preloader__descriptor" data-preloader-descriptor>Photography &amp; Cinematography House</p>
+    <p class="preloader__stewards" data-preloader-stewards>Vishal Kumar &nbsp;·&nbsp; Vinay Maurya</p>
   </div>
+
+  <button type="button" class="preloader__skip" data-preloader-skip aria-label="Skip studio introduction">
+    <span>Enter Studio</span>
+    <span aria-hidden="true">&rarr;</span>
+  </button>
 </div>
 
 <div class="page-veil" aria-hidden="true" data-page-veil></div>

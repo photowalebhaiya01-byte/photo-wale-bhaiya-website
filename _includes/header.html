@@ -2,7 +2,7 @@
 <header class="site-header site-header--{{ header_mode }}" data-header data-header-theme="{{ header_mode }}">
   <div class="site-header__inner container">
     <a class="brand-lockup" href="{{ '/' | relative_url }}" aria-label="{{ site.brand.name }} — Home">
-      <span class="brand-lockup__emblem">{% include brand-emblem.html sizes="44px" %}</span>
+      <span class="brand-lockup__emblem">{% include monogram-svg.html size=42 %}</span>
       <span class="brand-lockup__text">
         <span class="brand-lockup__name">{{ site.brand.name }}</span>
         <span class="brand-lockup__city">{{ site.brand.city }} · {{ site.brand.country }}</span>
@@ -64,7 +64,7 @@
       <div class="megamenu__intro">
         <span class="eyebrow">Studio Scope · 01–08</span>
         <p class="megamenu__title">Eight Specialized Photographic &amp; Cinema Disciplines</p>
-        <p class="megamenu__sub">Led by Vishal Kumar from Bhagwanpur, Lanka, Varanasi across ghats, residences, showrooms &amp; destination venues.</p>
+        <p class="megamenu__sub">Led by Founder Vishal Kumar &amp; Co-Founder Vinay Maurya from Bhagwanpur, Lanka, Varanasi across ghats, residences, showrooms &amp; destination venues.</p>
         <div class="megamenu__links">
           <a class="btn btn--outline-gold" href="{{ '/services/' | relative_url }}">Explore Full Service Atlas &rarr;</a>
           <a class="megamenu__sub-link" href="{{ '/pre-wedding/' | relative_url }}">Pre-Wedding Dawn Sessions</a>
@@ -94,10 +94,10 @@
   <div class="mobile-drawer__panel" role="dialog" aria-modal="true" aria-label="Site Navigation">
     <div class="mobile-drawer__top">
       <a class="brand-lockup brand-lockup--drawer" href="{{ '/' | relative_url }}">
-        <span class="brand-lockup__emblem">{% include brand-emblem.html sizes="44px" %}</span>
+        <span class="brand-lockup__emblem">{% include monogram-svg.html size=40 %}</span>
         <span class="brand-lockup__text">
           <span class="brand-lockup__name">{{ site.brand.name }}</span>
-          <span class="brand-lockup__city">{{ site.brand.city }} · Est. Studio</span>
+          <span class="brand-lockup__city">{{ site.brand.city }} · Studio House</span>
         </span>
       </a>
       <button class="mobile-drawer__close" type="button" aria-label="Close navigation menu" data-menu-close>

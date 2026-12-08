@@ -12,20 +12,32 @@
   "hasMap": "{{ site.brand.address.maps_url }}",
   "image": "{{ '/assets/images/brand/og-cover.jpg' | absolute_url }}",
   "logo": "{{ '/assets/images/brand/favicon.svg' | absolute_url }}",
-  "founder": {
-    "@type": "Person",
-    "name": "{{ site.brand.founder }}",
-    "jobTitle": "Founder & Principal Photographer",
-    "image": "{{ '/assets/images/brand/vishal-kumar-founder.jpg' | absolute_url }}",
-    "homeLocation": {
-      "@type": "Place",
-      "name": "{{ site.brand.city }}, {{ site.brand.region }}, {{ site.brand.country }}"
+  "founder": [
+    {
+      "@type": "Person",
+      "name": "{{ site.brand.founder }}",
+      "jobTitle": "Founder & Creative Director",
+      "image": "{{ '/assets/images/brand/vishal-kumar-founder.jpg' | absolute_url }}",
+      "homeLocation": {
+        "@type": "Place",
+        "name": "{{ site.brand.city }}, {{ site.brand.region }}, {{ site.brand.country }}"
+      },
+      "sameAs": [
+        "{{ site.brand.social.instagram_studio_url }}",
+        "{{ site.brand.social.instagram_culture_url }}"
+      ]
     },
-    "sameAs": [
-      "{{ site.brand.social.instagram_studio_url }}",
-      "{{ site.brand.social.instagram_culture_url }}"
-    ]
-  },
+    {
+      "@type": "Person",
+      "name": "Vinay Maurya",
+      "jobTitle": "Co-Founder & Production Leadership",
+      "image": "{{ '/assets/images/brand/vinay-maurya-cofounder.jpg' | absolute_url }}",
+      "homeLocation": {
+        "@type": "Place",
+        "name": "{{ site.brand.city }}, {{ site.brand.region }}, {{ site.brand.country }}"
+      }
+    }
+  ],
   "address": {
     "@type": "PostalAddress",
     "streetAddress": "{{ site.brand.address.house }}, {{ site.brand.address.colony }}, {{ site.brand.address.locality }}",

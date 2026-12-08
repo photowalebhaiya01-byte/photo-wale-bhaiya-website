@@ -3,7 +3,7 @@
     <div class="site-footer__top">
       <div class="site-footer__brand">
         <a class="brand-lockup brand-lockup--footer" href="{{ '/' | relative_url }}">
-          <span class="brand-lockup__emblem brand-lockup__emblem--footer">{% include brand-emblem.html sizes="64px" eager=false %}</span>
+          <span class="brand-lockup__emblem brand-lockup__emblem--footer">{% include monogram-svg.html size=54 %}</span>
           <span class="brand-lockup__text">
             <span class="brand-lockup__name">{{ site.brand.name }}</span>
             <span class="brand-lockup__city">{{ site.brand.city }}, {{ site.brand.region }}, {{ site.brand.country }}</span>
@@ -11,7 +11,7 @@
         </a>
         <p class="site-footer__tagline">{{ site.tagline }}</p>
         <p class="site-footer__note">
-          Established photography &amp; cinematography studio led by <strong>{{ site.brand.founder }}</strong> in Varanasi —
+          Established photography &amp; cinematography studio led by Founder <strong>{{ site.brand.founder }}</strong> &amp; Co-Founder <strong>Vinay Maurya</strong> in Varanasi —
           uniting Kashi cultural storytelling, heirloom wedding films, intimate milestones, showroom delivery reels, and auspicious ritual documentation.
         </p>
         <div class="site-footer__socials-inline">
@@ -70,7 +70,7 @@
     </div>
 
     <div class="site-footer__bottom">
-      <p>&copy; {{ "now" | date: "%Y" }} {{ site.brand.name }} · {{ site.brand.city }}. Founded by {{ site.brand.founder }}.</p>
+      <p>&copy; {{ "now" | date: "%Y" }} {{ site.brand.name }} · {{ site.brand.city }}. Founder {{ site.brand.founder }} &amp; Co-Founder Vinay Maurya.</p>
       <p class="site-footer__identity-note">Vaishnav Nagar Colony, Bhagwanpur, Lanka, Varanasi – {{ site.brand.postal_code }}</p>
     </div>
 

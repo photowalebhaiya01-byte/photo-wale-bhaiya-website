@@ -36,9 +36,6 @@ permalink: /
     </picture>
   </div>
   <div class="hero__scrim" aria-hidden="true"></div>
-  <div class="hero__frame-corners" aria-hidden="true">
-    <span></span><span></span><span></span><span></span>
-  </div>
 
   <div class="hero__content">
     <p class="hero__signature">
@@ -56,7 +53,7 @@ permalink: /
 
     <div class="hero__actions">
       <a class="btn btn--gold-solid" href="{{ h.hero.cta_primary_url | relative_url }}" data-magnetic>{{ h.hero.cta_primary }}</a>
-      <a class="btn btn--gold-outline" href="#inquire-concierge-home" data-magnetic>Book a Consultation</a>
+      <a class="btn btn--gold-outline" href="#inquire-concierge-home" data-magnetic>Reserve A Consultation</a>
     </div>
   </div>
 
@@ -66,6 +63,8 @@ permalink: /
     </span>
     <span>Scroll</span>
   </a>
+
+  <p class="hero__provenance" aria-hidden="true">Founder Vishal Kumar &nbsp;&middot;&nbsp; Co-Founder Vinay Maurya &nbsp;&middot;&nbsp; Varanasi</p>
 </section>
 
 <!-- VERIFIED VARANASI COORDINATES & CONTACT RIBBON -->
@@ -140,12 +139,17 @@ permalink: /
             <span class="discipline-row__sub">{{ cat.hindi_subtitle }} · {{ cat.kicker }}</span>
           </div>
           <h3 class="discipline-row__title">{{ cat.title }}</h3>
+          <div class="discipline-row__mobile-plate">
+            <picture>
+              <source type="image/avif" srcset="{{ '/assets/images/brand/' | append: cat.primary_image | append: '.avif' | relative_url }}">
+              <source type="image/webp" srcset="{{ '/assets/images/brand/' | append: cat.primary_image | append: '.webp' | relative_url }}">
+              <img src="{{ '/assets/images/brand/' | append: cat.primary_image | append: '.jpg' | relative_url }}" alt="{{ cat.image_alt | escape }}" width="896" height="1200" loading="lazy" decoding="async">
+            </picture>
+          </div>
           <p class="discipline-row__desc">{{ cat.summary }}</p>
-          <ul class="discipline-row__chips" aria-label="Included offerings in {{ cat.title }}">
-            {% for sub in cat.sub_services %}
-            <li>{{ sub.name }}</li>
-            {% endfor %}
-          </ul>
+          <p class="discipline-row__offerings" aria-label="Included offerings in {{ cat.title }}">
+            {% for sub in cat.sub_services %}{{ sub.name }}{% unless forloop.last %} &nbsp;&middot;&nbsp; {% endunless %}{% endfor %}
+          </p>
           <div class="discipline-row__foot">
             <span>{{ cat.preferred_timing }}</span>
             <a class="text-link link-gold" href="{{ '/services/' | append: cat.slug | append: '/' | relative_url }}">Explore {{ cat.short_title }} &rarr;</a>
@@ -220,17 +224,32 @@ permalink: /
   </div>
 
   <div class="container">
-    <div class="essay-ledger reveal" aria-label="Curated Multi-Chapter Essay Blueprints" data-stagger-group>
-      {% for story in sorted_stories %}
-      <a class="essay-row" href="{{ story.url | relative_url }}" data-stagger-item>
-        <span class="essay-row__num">0{{ forloop.index }}</span>
+    <div class="story-blueprint-triptych reveal" aria-label="Curated Visual Story Blueprints">
+      <div class="story-blueprint-triptych__head">
         <div>
-          <span class="essay-row__meta">{{ story.location_tag }} · {{ story.frame_target }}</span>
-          <div class="essay-row__title">{{ story.title }}</div>
+          <span class="eyebrow eyebrow--muted">Curated Storytelling</span>
+          <h3>Featured Narrative Blueprints</h3>
         </div>
-        <span class="essay-row__arrow">Inspect Essay &rarr;</span>
-      </a>
-      {% endfor %}
+        <a class="text-link" href="{{ '/stories/' | relative_url }}">View All Stories &rarr;</a>
+      </div>
+
+      <div class="story-blueprint-triptych__grid" data-stagger-group>
+        {% for story in sorted_stories %}
+        <a class="blueprint-card{% if forloop.first %} blueprint-card--lead{% endif %}" href="{{ story.url | relative_url }}" data-stagger-item>
+          <div class="blueprint-card__img">
+            {% assign cover_slug = story.cover_slug | default: "mandap-jasmine-brass" %}
+            <picture>
+              <source type="image/avif" srcset="{{ '/assets/images/brand/' | append: cover_slug | append: '.avif' | relative_url }}">
+              <source type="image/webp" srcset="{{ '/assets/images/brand/' | append: cover_slug | append: '.webp' | relative_url }}">
+              <img src="{{ '/assets/images/brand/' | append: cover_slug | append: '.jpg' | relative_url }}" alt="{{ story.cover_alt | escape }}" width="896" height="1200" loading="lazy" decoding="async">
+            </picture>
+          </div>
+          <span class="blueprint-card__meta">0{{ forloop.index }} · {{ story.location_tag }} · {{ story.frame_target }}</span>
+          <h4 class="blueprint-card__title">{{ story.title }}</h4>
+          <span class="blueprint-card__arrow">Inspect Essay &rarr;</span>
+        </a>
+        {% endfor %}
+      </div>
     </div>
   </div>
 </section>
@@ -330,52 +349,8 @@ permalink: /
   </div>
 </section>
 
-<!-- 07 · FOUNDER ATELIER — VISHAL KUMAR (COLLECTOR IVORY) -->
-<section class="band band--ivory" id="founder-section" aria-labelledby="founder-heading">
-  <div class="container">
-    <div class="founder-atelier" data-founder-atelier>
-      <div class="founder-atelier__stage">
-        {% include founder-portrait.html lightbox_group="home-founder" show_seal=true folio_code="FOLIO VI" %}
-      </div>
-
-      <div class="founder-atelier__content reveal">
-        <span class="founder-atelier__watermark" lang="hi" aria-hidden="true">विशाल कुमार</span>
-        <p class="eyebrow eyebrow--muted">07 · {{ h.founder_preview.eyebrow }}</p>
-        <h2 id="founder-heading" class="founder-atelier__heading" data-split-words>
-          {{ h.founder_preview.name }} — <em>{{ h.founder_preview.title }}</em>
-        </h2>
-
-        <div class="founder-atelier__body">
-          <p>{{ h.founder_preview.bio }}</p>
-        </div>
-
-        <div class="founder-dossier" data-stagger-group>
-          {% for cred in h.founder_preview.credentials %}
-          <div class="founder-dossier__row" data-stagger-item>
-            <span class="founder-dossier__code">0{{ forloop.index }}</span>
-            <div class="founder-dossier__info">
-              <h3>{{ cred.label }}</h3>
-              <p>{{ cred.value }}</p>
-            </div>
-          </div>
-          {% endfor %}
-        </div>
-
-        <div class="founder-atelier__footer">
-          <div class="founder-atelier__signoff">
-            <span class="founder-atelier__sign">{{ h.founder_preview.name }}</span>
-            <span class="founder-atelier__role">{{ site.brand.name }} · Bhagwanpur, Lanka, Varanasi</span>
-          </div>
-
-          <div class="cta-row">
-            <a class="btn btn--obsidian" href="{{ '/about/' | relative_url }}" data-magnetic>Read Studio Story</a>
-            <a class="btn btn--ghost-dark" href="{{ site.brand.social.instagram_studio_url }}" target="_blank" rel="noopener noreferrer">{{ site.brand.social.instagram_studio_handle }}</a>
-          </div>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
+<!-- 07 · STUDIO LEADERSHIP — FOUNDER VISHAL KUMAR & CO-FOUNDER VINAY MAURYA (COLLECTOR IVORY) -->
+{% include leadership-duo.html tone="ivory" lightbox_group="home-leadership" show_cta=true %}
 
 <!-- 08 · FLAGSHIP ARCHITECTURE & WEDDING PATHWAYS (SANDSTONE) -->
 <section class="band band--sandstone" aria-labelledby="pathways-heading">

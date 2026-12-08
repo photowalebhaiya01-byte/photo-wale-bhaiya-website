@@ -723,9 +723,16 @@
   display: flex;
   flex-direction: column;
   justify-content: space-between;
-  padding: 1.75rem;
-  border: 1px solid var(--line-gold);
-  background: rgba(198, 164, 109, 0.04);
+  padding: 1.65rem 0 1.45rem;
+  border-top: 1px solid var(--line-gold-strong);
+  border-bottom: 1px solid rgba(198, 164, 109, 0.18);
+  background: transparent;
+  transition: border-color var(--dur-fast) ease, transform var(--dur-fast) var(--ease-editorial);
+
+  &:hover {
+    border-top-color: var(--color-gold);
+    transform: translateY(-2px);
+  }
 
   &__top {
     display: flex;
@@ -992,9 +999,9 @@
 }
 
 .dual-card {
-  padding: 1.45rem;
-  border: 1px solid var(--line-dark);
-  background: var(--color-white);
+  padding: 1.5rem 0 1.4rem;
+  border-top: 1px solid var(--line-dark);
+  background: transparent;
 
   &__head {
     display: flex;
@@ -1060,9 +1067,10 @@
 }
 
 .light-cycle-card {
-  padding: 2rem;
-  border: 1px solid var(--line-gold);
-  background: var(--color-charcoal);
+  padding: 2rem 0 1.75rem;
+  border-top: 1px solid var(--line-gold-strong);
+  border-bottom: 1px solid var(--line-light);
+  background: transparent;
 
   &__top {
     display: flex;
@@ -1135,9 +1143,9 @@
 }
 
 .precinct-card {
-  padding: 1.75rem;
-  background: var(--color-ivory);
-  border: 1px solid var(--line-dark);
+  padding: 1.75rem 0 1.5rem;
+  background: transparent;
+  border-top: 1px solid var(--line-dark);
 
   &__name {
     margin: 0 0 0.65rem;

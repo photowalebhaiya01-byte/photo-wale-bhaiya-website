@@ -10,7 +10,7 @@
     data-wa-panel>
     <div class="wa-concierge__head">
       <div class="wa-concierge__identity">
-        <span class="wa-concierge__emblem">{% include brand-emblem.html sizes="42px" eager=false %}</span>
+        <span class="wa-concierge__emblem">{% include monogram-svg.html size=40 %}</span>
         <div>
           <p class="wa-concierge__eyebrow">Direct Studio Desk · Lanka, Varanasi</p>
           <h2 class="wa-concierge__title" id="wa-panel-title">WhatsApp Concierge</h2>
@@ -23,7 +23,7 @@
 
     <div class="wa-concierge__body">
       <p class="wa-concierge__greeting">
-        Namaste — speak directly with <strong>{{ site.brand.founder }}</strong> at {{ site.brand.name }}. Select a discipline below to pre-fill your WhatsApp message.
+        Namaste — speak directly with studio leadership (<strong>{{ site.brand.founder }}</strong> &amp; <strong>{{ site.brand.cofounder }}</strong>) in {{ site.brand.city }}. Select a discipline below to pre-fill your WhatsApp brief.
       </p>
 
       <div class="wa-concierge__categories" role="radiogroup" aria-label="Service discipline">

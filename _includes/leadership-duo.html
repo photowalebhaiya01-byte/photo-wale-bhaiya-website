@@ -1,0 +1,111 @@
+{% assign lead = site.data.leadership %}
+{% assign lb_group = include.lightbox_group | default: "studio-leadership" %}
+{% assign tone = include.tone | default: "ivory" %}
+
+<section class="band band--{{ tone }} leadership-house" id="leadership-section" aria-labelledby="leadership-heading">
+  <div class="container">
+    <header class="leadership-house__header">
+      <div class="leadership-house__header-copy">
+        <span class="devanagari-accent" lang="hi">नेतृत्व · काशी से विश्व</span>
+        <p class="eyebrow {% if tone == 'ivory' or tone == 'sandstone' %}eyebrow--muted{% else %}eyebrow--gold{% endif %}">
+          {{ include.eyebrow | default: lead.eyebrow }}
+        </p>
+        <h2 id="leadership-heading" data-split-words>{{ lead.headline }}</h2>
+      </div>
+      <p class="leadership-house__intro reveal">{{ lead.intro }}</p>
+    </header>
+
+    <!-- TWO EQUAL PILLARS — ASYMMETRIC ARCHITECTURAL DIPTYCH -->
+    <div class="leadership-diptych" data-stagger-group>
+      {% for person in lead.leaders %}
+      <article class="leader-monolith{% if forloop.index == 2 %} leader-monolith--offset{% endif %} reveal" data-stagger-item>
+        <div class="leader-monolith__meta-bar">
+          <span class="leader-monolith__role-index">{{ person.role_index }}</span>
+          <span class="leader-monolith__city">{{ person.location_tag }}</span>
+        </div>
+
+        <div class="leader-monolith__frame">
+          <button
+            type="button"
+            class="leader-monolith__trigger"
+            data-lightbox-trigger
+            data-cursor="view"
+            data-lightbox-group="{{ lb_group }}"
+            data-lightbox-src="{{ '/assets/images/brand/' | append: person.image_slug | append: '.jpg' | relative_url }}"
+            data-lightbox-caption="{{ person.caption | escape }}"
+            aria-label="Inspect full portrait of {{ person.name }} ({{ person.role_index }})">
+            <picture class="leader-monolith__picture">
+              <source
+                type="image/avif"
+                srcset="{{ '/assets/images/brand/' | append: person.image_slug | append: '-' | append: person.small_w | append: '.avif' | relative_url }} {{ person.small_w }}w, {{ '/assets/images/brand/' | append: person.image_slug | append: '.avif' | relative_url }} {{ person.full_w }}w"
+                sizes="(max-width: 767px) 92vw, 44vw">
+              <source
+                type="image/webp"
+                srcset="{{ '/assets/images/brand/' | append: person.image_slug | append: '-' | append: person.small_w | append: '.webp' | relative_url }} {{ person.small_w }}w, {{ '/assets/images/brand/' | append: person.image_slug | append: '.webp' | relative_url }} {{ person.full_w }}w"
+                sizes="(max-width: 767px) 92vw, 44vw">
+              <img
+                src="{{ '/assets/images/brand/' | append: person.image_slug | append: '.jpg' | relative_url }}"
+                srcset="{{ '/assets/images/brand/' | append: person.image_slug | append: '-' | append: person.small_w | append: '.jpg' | relative_url }} {{ person.small_w }}w, {{ '/assets/images/brand/' | append: person.image_slug | append: '.jpg' | relative_url }} {{ person.full_w }}w"
+                sizes="(max-width: 767px) 92vw, 44vw"
+                alt="{{ person.alt | escape }}"
+                width="{{ person.width }}"
+                height="{{ person.height }}"
+                loading="lazy"
+                decoding="async">
+            </picture>
+            <span class="leader-monolith__hover-cue" aria-hidden="true">Inspect Authentic Portrait</span>
+          </button>
+        </div>
+
+        <div class="leader-monolith__details">
+          <h3 class="leader-monolith__name">{{ person.name }}</h3>
+          <p class="leader-monolith__role">{{ person.role_title }}</p>
+          <p class="leader-monolith__summary">{{ person.summary }}</p>
+
+          <dl class="leader-monolith__ledger">
+            {% for hl in person.highlights %}
+            <div class="leader-monolith__ledger-row">
+              <dt>{{ hl.label }}</dt>
+              <dd>{{ hl.value }}</dd>
+            </div>
+            {% endfor %}
+          </dl>
+        </div>
+      </article>
+      {% endfor %}
+    </div>
+
+    <!-- INTERACTIVE STUDIO LEADERSHIP PERSPECTIVE SWITCHER -->
+    <div class="leadership-dialogue reveal" data-worlds-switcher>
+      <div class="leadership-dialogue__tabs" role="tablist" aria-label="Founder and Co-Founder perspectives">
+        {% for tab in lead.dialogue_tabs %}
+        <button
+          type="button"
+          class="leadership-dialogue__tab{% if forloop.first %} is-active{% endif %}"
+          role="tab"
+          aria-selected="{% if forloop.first %}true{% else %}false{% endif %}"
+          data-world-tab="{{ forloop.index0 }}">
+          <span class="leadership-dialogue__tab-num">0{{ forloop.index }}</span>
+          <span>{{ tab.label }}</span>
+        </button>
+        {% endfor %}
+      </div>
+
+      <div class="leadership-dialogue__stage">
+        {% for tab in lead.dialogue_tabs %}
+        <div class="leadership-dialogue__panel" data-world-panel="{{ forloop.index0 }}"{% unless forloop.first %} hidden{% endunless %}>
+          <h3 class="leadership-dialogue__title">{{ tab.title }}</h3>
+          <p class="leadership-dialogue__text">{{ tab.text }}</p>
+        </div>
+        {% endfor %}
+      </div>
+
+      {% if include.show_cta != false %}
+      <div class="leadership-dialogue__actions">
+        <a class="btn btn--obsidian" href="{{ '/about/' | relative_url }}" data-magnetic>Explore Full Studio &amp; Founders Story</a>
+        <a class="btn btn--ghost-dark" href="{{ '/inquire/' | relative_url }}">Speak Directly With Leadership</a>
+      </div>
+      {% endif %}
+    </div>
+  </div>
+</section>

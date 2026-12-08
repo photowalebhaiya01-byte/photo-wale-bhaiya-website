@@ -29,16 +29,17 @@
   });
 
   // ============================================================================
-  // 1. BESPOKE CINEMA PRELOADER — APERTURE UNMASK, CHARACTER STAGGER & DISSOLVE
+  // 1. SEVEN-STAR ARCHITECTURAL STUDIO PRELOADER — CURTAIN & CREST CHOREOGRAPHY
   // ============================================================================
   (function initPreloader() {
     var preloader = document.querySelector("[data-preloader]");
-    var datumEl = document.querySelector("[data-preloader-datum]");
-    var pctEl = document.querySelector("[data-preloader-pct]");
-    var apertureEl = document.querySelector("[data-preloader-aperture]");
-    var matEl = document.querySelector("[data-preloader-mat]");
     var brandEl = document.querySelector("[data-preloader-brand]");
-    var locEl = document.querySelector("[data-preloader-location]");
+    var kashiEl = document.querySelector("[data-preloader-kashi]");
+    var ruleEl = document.querySelector("[data-preloader-rule]");
+    var descEl = document.querySelector("[data-preloader-descriptor]");
+    var stewEl = document.querySelector("[data-preloader-stewards]");
+    var crestEl = document.querySelector("[data-preloader-crest]");
+    var skipBtn = document.querySelector("[data-preloader-skip]");
     var veil = document.querySelector("[data-page-veil]");
     var isActive = docEl.classList.contains("has-preloader");
 
@@ -65,7 +66,6 @@
       return;
     }
 
-    // Character-by-character GSAP opening title choreography when available
     var gsapAvail = typeof window.gsap !== "undefined";
     var tl = null;
     if (gsapAvail) {
@@ -73,21 +73,21 @@
       var g = window.gsap;
       tl = g.timeline();
 
-      if (matEl) {
+      if (crestEl) {
         tl.fromTo(
-          matEl,
-          { opacity: 0, clipPath: "inset(14% 0% 14% 0%)", scale: 0.96, y: 12 },
-          { opacity: 1, clipPath: "inset(0% 0% 0% 0%)", scale: 1, y: 0, duration: 0.72, ease: "power3.out" },
-          0
+          crestEl,
+          { opacity: 0, scale: 0.92, y: 8 },
+          { opacity: 1, scale: 1, y: 0, duration: 0.72, ease: "power3.out" },
+          0.04
         );
       }
 
-      if (apertureEl) {
+      if (kashiEl) {
         tl.fromTo(
-          apertureEl,
-          { scale: 1.045, filter: "brightness(0.72)" },
-          { scale: 1, filter: "brightness(1)", duration: 0.78, ease: "power3.out" },
-          0
+          kashiEl,
+          { y: 12, opacity: 0 },
+          { y: 0, opacity: 1, duration: 0.56, ease: "power3.out" },
+          0.18
         );
       }
 
@@ -108,62 +108,60 @@
         tl.fromTo(
           chars,
           { yPercent: 112, opacity: 0 },
-          { yPercent: 0, opacity: 1, duration: 0.46, stagger: 0.013, ease: "power3.out" },
-          0.12
+          { yPercent: 0, opacity: 1, duration: 0.52, stagger: 0.015, ease: "power3.out" },
+          0.22
         );
       }
 
-      if (locEl) {
+      if (ruleEl) {
         tl.fromTo(
-          locEl,
+          ruleEl,
+          { scaleX: 0, opacity: 0 },
+          { scaleX: 1, opacity: 1, duration: 0.62, ease: "power3.inOut" },
+          0.42
+        );
+      }
+
+      if (descEl) {
+        tl.fromTo(
+          descEl,
+          { y: 10, opacity: 0 },
+          { y: 0, opacity: 1, duration: 0.5, ease: "power3.out" },
+          0.5
+        );
+      }
+
+      if (stewEl) {
+        tl.fromTo(
+          stewEl,
           { y: 8, opacity: 0 },
           { y: 0, opacity: 1, duration: 0.48, ease: "power3.out" },
-          0.4
+          0.6
         );
       }
     }
 
     var startTime = Date.now();
-    var minShowMs = 1750;
-    var hardCapMs = 3100;
-    var targetRatio = 0.25;
-    var displayRatio = 0.04;
+    var minShowMs = 1700;
+    var hardCapMs = 2850;
     var finished = false;
-    var counterRaf = null;
     var introDoneAt = null;
 
     var introDonePromise = new Promise(function (resolve) {
       function markIntroDone() {
         introDoneAt = Date.now();
-        targetRatio = Math.max(targetRatio, 0.96);
         resolve();
       }
       if (tl) {
         tl.eventCallback("onComplete", markIntroDone);
       } else {
-        window.setTimeout(markIntroDone, 950);
+        window.setTimeout(markIntroDone, 1050);
       }
     });
-
-    function renderTelemetry() {
-      displayRatio += (targetRatio - displayRatio) * 0.16;
-      if (datumEl) {
-        datumEl.style.transform = "scaleX(" + Math.min(1, displayRatio).toFixed(4) + ")";
-      }
-      if (pctEl) {
-        var val = Math.min(100, Math.round(displayRatio * 100));
-        pctEl.textContent = (val < 10 ? "0" : "") + val;
-      }
-      if (!finished || displayRatio < 0.995) {
-        counterRaf = window.requestAnimationFrame(renderTelemetry);
-      }
-    }
-    counterRaf = window.requestAnimationFrame(renderTelemetry);
 
     function dismissPreloader(forceImmediate) {
       if (finished) return;
       finished = true;
-      targetRatio = 1;
       try {
         sessionStorage.setItem("pwb_intro_seen", "1");
       } catch (e) {}
@@ -172,49 +170,37 @@
       if (!forceImmediate) {
         var now = Date.now();
         var minFromStart = Math.max(0, minShowMs - (now - startTime));
-        var minFromIntro = introDoneAt ? Math.max(0, 520 - (now - introDoneAt)) : 0;
+        var minFromIntro = introDoneAt ? Math.max(0, 380 - (now - introDoneAt)) : 0;
         wait = Math.max(minFromStart, minFromIntro);
       }
 
       window.setTimeout(function () {
-        if (datumEl) datumEl.style.transform = "scaleX(1)";
-        if (pctEl) pctEl.textContent = "100";
-        if (counterRaf) window.cancelAnimationFrame(counterRaf);
         docEl.classList.add("is-preloader-done");
-        window.setTimeout(triggerHeroEntrance, 160);
+        window.setTimeout(triggerHeroEntrance, 180);
         window.setTimeout(function () {
           docEl.classList.add("is-preloader-gone");
-        }, 940);
+        }, 980);
       }, wait);
     }
 
-    var heroImg = document.querySelector("[data-hero-img]");
-    var logoImg = preloader.querySelector("img");
+    if (skipBtn) {
+      skipBtn.addEventListener("click", function () {
+        dismissPreloader(true);
+      });
+    }
 
-    var assetsReady = Promise.all([
-      new Promise(function (resolve) {
-        if (!logoImg || logoImg.complete) resolve();
-        else {
-          logoImg.addEventListener("load", resolve, { once: true });
-          logoImg.addEventListener("error", resolve, { once: true });
-        }
-      }),
-      new Promise(function (resolve) {
-        if (!heroImg || heroImg.complete) resolve();
-        else {
-          heroImg.addEventListener("load", resolve, { once: true });
-          heroImg.addEventListener("error", resolve, { once: true });
-        }
-      })
-    ]).then(function () {
-      targetRatio = Math.max(targetRatio, 0.78);
+    var heroImg = document.querySelector("[data-hero-img]");
+    var assetsReady = new Promise(function (resolve) {
+      if (!heroImg || heroImg.complete) resolve();
+      else {
+        heroImg.addEventListener("load", resolve, { once: true });
+        heroImg.addEventListener("error", resolve, { once: true });
+      }
     });
 
     var fontsReady =
       document.fonts && document.fonts.ready
-        ? document.fonts.ready.catch(function () {}).then(function () {
-            targetRatio = Math.max(targetRatio, 0.9);
-          })
+        ? document.fonts.ready.catch(function () {})
         : Promise.resolve();
 
     Promise.all([assetsReady, fontsReady, introDonePromise]).then(function () {
@@ -355,6 +341,25 @@
           }
         );
       }
+    });
+
+    // B3. Architectural curtain clip reveal on Leadership & Feature portrait plates
+    document.querySelectorAll(".leader-monolith__frame").forEach(function (frame) {
+      gsap.fromTo(
+        frame,
+        { clipPath: "inset(8% 0% 0% 0%)", opacity: 0.72 },
+        {
+          clipPath: "inset(0% 0% 0% 0%)",
+          opacity: 1,
+          duration: 0.95,
+          ease: "power3.out",
+          scrollTrigger: {
+            trigger: frame,
+            start: "top 86%",
+            once: true
+          }
+        }
+      );
     });
 
     // C. Staggered editorial groups

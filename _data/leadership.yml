@@ -1,0 +1,81 @@
+# ==============================================================================
+# PHOTO WALE BHAIYA — Studio Leadership Architecture (Verified Facts Only)
+# ==============================================================================
+
+eyebrow: "Founders & Studio Leadership · Varanasi"
+headline: "The Stewards Behind Every Frame"
+intro: >-
+  Led jointly by Founder Vishal Kumar and Co-Founder Vinay Maurya from Bhagwanpur,
+  Lanka, Varanasi, PHOTO WALE BHAIYA operates with unified personal accountability —
+  pairing artistic direction with calm, dependable production across every commission.
+
+leaders:
+  - id: "vishal-kumar"
+    role_index: "01 · Founder"
+    name: "Vishal Kumar"
+    role_title: "Founder · Lead Creative Director & Visual Storyteller"
+    image_slug: "vishal-kumar-founder"
+    small_w: 270
+    full_w: 406
+    width: 406
+    height: 545
+    alt: "Vishal Kumar, Founder of PHOTO WALE BHAIYA, photographed holding his Certificate of Appreciation at the Uttar Pradesh Creators Impact Summit 2026"
+    caption: "Vishal Kumar — Founder, PHOTO WALE BHAIYA · Certificate of Appreciation, Uttar Pradesh Creators Impact Summit 2026."
+    recognition: "Certificate of Appreciation · U.P. Creators Impact Summit 2026"
+    location_tag: "Varanasi, Uttar Pradesh"
+    summary: >-
+      Visionary behind PHOTO WALE BHAIYA (@photowalebhaiya_01) and co-steward of Kashi visual culture
+      through @banaraswalebhaiya_ (35,000+ community · 829 published visual chronicles) — shaping the studio's
+      signature balance of honest human emotion, Banarasi architectural light, and cinematic restraint.
+    highlights:
+      - label: "Commission Studio"
+        value: "@photowalebhaiya_01"
+      - label: "Kashi Culture Archive"
+        value: "@banaraswalebhaiya_ (35,000+ followers · 829 stories)"
+      - label: "Institutional Honor"
+        value: "U.P. Creators Impact Summit 2026 Certificate of Appreciation"
+
+  - id: "vinay-maurya"
+    role_index: "02 · Co-Founder"
+    name: "Vinay Maurya"
+    role_title: "Co-Founder · Studio Operations & Production Leadership"
+    image_slug: "vinay-maurya-cofounder"
+    small_w: 392
+    full_w: 783
+    width: 783
+    height: 952
+    alt: "Vinay Maurya, Co-Founder of PHOTO WALE BHAIYA, photographed holding his Certificate of Appreciation at the Uttar Pradesh Creators Impact Summit 2026 in Varanasi"
+    caption: "Vinay Maurya — Co-Founder, PHOTO WALE BHAIYA · Certificate of Appreciation, Uttar Pradesh Creators Impact Summit 2026 (Shri Vishwanath Group of Institutions, 06 Sep 2026)."
+    recognition: "Certificate of Appreciation · U.P. Creators Impact Summit 2026"
+    location_tag: "Varanasi, Uttar Pradesh"
+    summary: >-
+      Co-Founder and operational backbone of PHOTO WALE BHAIYA — orchestrating crew preparedness,
+      multi-day wedding itineraries, dealership vehicle handover schedules, ceremonial venue logistics,
+      and attentive client hospitality from initial WhatsApp conversation to archival delivery.
+    highlights:
+      - label: "Studio Role"
+        value: "Co-Founder & Production Stewardship"
+      - label: "Base of Operations"
+        value: "Vaishnav Nagar Colony, Bhagwanpur, Lanka, Varanasi"
+      - label: "Institutional Honor"
+        value: "U.P. Creators Impact Summit 2026 Certificate of Appreciation (06 Sep 2026)"
+
+dialogue_tabs:
+  - label: "Joint Studio Mandate"
+    title: "Two Voices. One Undivided Accountability."
+    text: >-
+      Families welcoming PHOTO WALE BHAIYA do not work with anonymous subcontractors. From dawn Kashi boat timing
+      and multi-day hotel banquets to intimate newborn sessions and auspicious Griha Pravesh rituals, Vishal Kumar
+      and Vinay Maurya personally oversee visual aesthetics, crew preparedness, and client comfort together.
+  - label: "Vishal Kumar · Artistic Direction"
+    title: "Listening To Light Before Pressing The Shutter"
+    text: >-
+      Inspired by years spent chronicling Kashi mornings, stone temples, and quiet human gestures through
+      @banaraswalebhaiya_, Vishal directs every portrait, bridal frame, and cinema sequence with patient framing —
+      choosing dignity and atmosphere over fleeting filters.
+  - label: "Vinay Maurya · Production & Experience"
+    title: "Quiet Precision Beneath Complex Schedules"
+    text: >-
+      Celebrations, live events, and showroom deliveries run on tight windows. Vinay aligns location access,
+      crew synchronization, equipment readiness, and calm client communication so couples, families, and hosts
+      remain completely present while every frame comes together effortlessly.

@@ -16,14 +16,19 @@ Edit `_data/films.yml`:
 - Set `video_type: "youtube"` and `video_id: "YOUR_YOUTUBE_ID"` (or `vimeo`).
 - Replace `poster_image` with a crisp 16:9 still frame from that real film.
 
-## 3. Publishing Verified Client Reflections
+## 3. Updating Leadership Profiles (Vishal Kumar & Vinay Maurya)
+Edit `_data/leadership.yml`:
+- Authentic portraits live in `assets/images/brand/vishal-kumar-founder.jpg` and `assets/images/brand/vinay-maurya-cofounder.jpg` (with matching `-270` / `-392` responsive `.webp` and `.avif` variants).
+- Only publish verified credentials, event certificates, and studio roles.
+
+## 4. Publishing Verified Client Reflections
 1. Never add invented names or testimonials.
 2. Add genuine permissioned quotes in `_data/testimonials.yml` under `published:`.
 3. Set `show_verified_reviews: true` inside `_config.yml`.
 
-## 4. Official Business Details (Synchronized Across Footer, Concierge & Schema)
+## 5. Official Business Details (Synchronized Across Footer, Concierge & Schema)
 - **Studio Name:** `PHOTO WALE BHAIYA`
-- **Founder:** `Vishal Kumar`
+- **Founder & Co-Founder:** `Vishal Kumar` & `Vinay Maurya`
 - **Address:** `House No. 100, Vaishnav Nagar Colony, Bhagwanpur, Lanka, Varanasi, Uttar Pradesh – 221005, India.`
 - **Phone / WhatsApp:** `+91 6202031810`
 - **Email:** `Photowalebhaiya01@gmail.com`
