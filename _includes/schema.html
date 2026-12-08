@@ -2,11 +2,11 @@
 {
   "@context": "https://schema.org",
   "@type": "ProfessionalService",
-  "@id": "{{ site.url }}/#business",
+  "@id": "{{ '/#business' | absolute_url }}",
   "name": "{{ site.brand.name }}",
   "alternateName": "{{ site.brand.alternate_name }}",
   "description": {{ site.description | jsonify }},
-  "url": "{{ site.url }}",
+  "url": "{{ '/' | absolute_url }}",
   "telephone": "{{ site.brand.phone_tel }}",
   "email": "{{ site.brand.email }}",
   "hasMap": "{{ site.brand.address.maps_url }}",

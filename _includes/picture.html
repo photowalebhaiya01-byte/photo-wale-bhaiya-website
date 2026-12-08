@@ -49,13 +49,20 @@
 <figure class="editorial-frame {{ ratio_class }} {{ img_class }} reveal-media">
   <div class="editorial-frame__media">
     {% if include.lightbox_src or include.lightbox %}
+    {% if include.lightbox_src and include.lightbox_src != "" %}
+      {% assign lb_path = include.lightbox_src %}
+    {% elsif img_custom and img_custom != "" %}
+      {% assign lb_path = img_custom %}
+    {% else %}
+      {% assign lb_path = '/assets/images/brand/' | append: img_slug | append: '.jpg' %}
+    {% endif %}
     <button
       type="button"
       class="editorial-frame__zoom-trigger"
       data-lightbox-trigger
       data-cursor="view"
       data-lightbox-group="{{ include.lightbox_group | default: 'gallery' }}"
-      data-lightbox-src="{{ include.lightbox_src | default: img_custom | default: '/assets/images/brand/' | append: img_slug | append: '.jpg' | relative_url }}"
+      data-lightbox-src="{{ lb_path | relative_url }}"
       data-lightbox-caption="{{ include.caption | default: img_alt | escape }}"
       aria-label="Enlarge frame: {{ img_alt | escape }}">
     {% endif %}

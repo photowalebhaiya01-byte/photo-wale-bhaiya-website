@@ -23,13 +23,16 @@ Ensure Ruby and Bundler/Jekyll are installed (`ruby -v`, `jekyll -v`).
    ```powershell
    bundle install
    ```
-2. Start local preview server with live reload:
+2. Start local preview server with live reload at `http://127.0.0.1:4000/` (uses empty `baseurl` via `_config_dev.yml`):
    ```powershell
-   bundle exec jekyll serve --livereload
+   bundle exec jekyll serve --config _config.yml,_config_dev.yml --livereload
    ```
-   Open `http://127.0.0.1:4000/` in your browser.
+   Or override baseurl directly via CLI:
+   ```powershell
+   bundle exec jekyll serve --baseurl "" --livereload
+   ```
 
-> Note: On Windows if running `jekyll` directly without `bundle exec`, ensure Ruby's `bin` folder is on `PATH` and run `jekyll serve`.
+> Note: `_config.yml` sets `baseurl: "/photo-wale-bhaiya-website"` for the live GitHub Pages project URL (`https://photowalebhaiya01-byte.github.io/photo-wale-bhaiya-website/`), while `.github/workflows/pages.yml` builds Jekyll 4.4 + Sass Embedded natively via GitHub Actions.
 
 ---
 
