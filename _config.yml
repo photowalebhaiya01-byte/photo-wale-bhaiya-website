@@ -12,9 +12,9 @@ description: >-
   maternity & baby portraits, vehicle delivery reels, personal & couple shoots,
   and sacred puja & inauguration documentation.
 
-# Active GitHub Pages Project Deployment
-url: "https://photowalebhaiya01-byte.github.io"
-baseurl: "/photo-wale-bhaiya-website"
+# Active Custom Domain Deployment
+url: "https://banaraswalebhaiya.com"
+baseurl: ""
 
 # Future Custom Domain Configuration (Preserve for future deployment; do NOT modify DNS until ready):
 # 1. Uncomment the two lines below and comment out the GitHub Pages project url/baseurl above:
