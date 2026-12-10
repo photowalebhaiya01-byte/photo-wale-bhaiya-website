@@ -1,19 +1,19 @@
 {% assign cfg = site.data.launch %}
-{% assign wa_default = cfg.brand.whatsapp_default_text | url_encode %}
+{% assign wa_default = cfg.brand.whatsapp_prefill | url_encode %}
 
 <!-- =========================================================================
-     CINEMATIC FILM-OPENING PRELOADER
-     Obsidian Curtains · Atmospheric River Mist · Official PWB Seal · Progress
+     ACT 0 — OPTICAL APERTURE & CINEMA LETTERBOX PRELOADER
+     Anamorphic vertical cinema shutters · Mechanical lens dial · Official PWB seal
      ========================================================================= -->
 <div
   class="cs-preloader"
   id="cs-preloader"
   role="dialog"
   aria-modal="true"
-  aria-label="{{ cfg.brand.name }} — Studio Opening Sequence"
+  aria-label="{{ cfg.brand.name }} — Official Launch Opening Sequence"
 >
-  <div class="cs-preloader-curtain cs-preloader-curtain--left" aria-hidden="true"></div>
-  <div class="cs-preloader-curtain cs-preloader-curtain--right" aria-hidden="true"></div>
+  <div class="cs-preloader-shutter cs-preloader-shutter--top" aria-hidden="true"></div>
+  <div class="cs-preloader-shutter cs-preloader-shutter--bottom" aria-hidden="true"></div>
 
   <div class="cs-preloader-backdrop" aria-hidden="true">
     <picture>
@@ -34,20 +34,28 @@
     <div class="cs-preloader-sheen"></div>
   </div>
 
-  <!-- Minimal Viewfinder Frame Corners -->
-  <div class="cs-preloader-reticle" aria-hidden="true">
-    <span class="cs-reticle-corner cs-reticle-corner--tl"></span>
-    <span class="cs-reticle-corner cs-reticle-corner--tr"></span>
-    <span class="cs-reticle-corner cs-reticle-corner--bl"></span>
-    <span class="cs-reticle-corner cs-reticle-corner--br"></span>
+  <!-- Golden-Ratio Optical Crosshairs & Corner Framing -->
+  <div class="cs-preloader-gridlines" aria-hidden="true">
+    <span class="cs-gridline cs-gridline--h"></span>
+    <span class="cs-gridline cs-gridline--v"></span>
+    <span class="cs-reticle cs-reticle--tl"></span>
+    <span class="cs-reticle cs-reticle--tr"></span>
+    <span class="cs-reticle cs-reticle--bl"></span>
+    <span class="cs-reticle cs-reticle--br"></span>
   </div>
 
   <div class="cs-preloader-stage">
-    <!-- Official Existing PWB Seal -->
-    <div class="cs-preloader-seal" aria-hidden="true">
-      <svg class="cs-seal-svg" viewBox="0 0 64 64" width="76" height="76" aria-hidden="true">
-        <circle cx="32" cy="32" r="30" fill="#080706" stroke="rgba(196, 162, 101, 0.16)" stroke-width="0.6"/>
-        <circle class="cs-seal-ring-outer" cx="32" cy="32" r="27.5" fill="none" stroke="#C4A265" stroke-width="1.15"/>
+    <!-- Precision Mechanical Lens Ring + Official PWB Seal -->
+    <div class="cs-preloader-aperture" aria-hidden="true">
+      <svg class="cs-aperture-dial" viewBox="0 0 180 180" width="168" height="168">
+        <circle class="cs-dial-outer" cx="90" cy="90" r="84" fill="none" stroke="rgba(196, 162, 101, 0.22)" stroke-width="0.7" stroke-dasharray="2 7"/>
+        <circle class="cs-dial-sweep" cx="90" cy="90" r="74" fill="none" stroke="rgba(196, 162, 101, 0.45)" stroke-width="0.8"/>
+        <path class="cs-dial-ticks" d="M90 2V12 M90 168V178 M2 90H12 M168 90H178" stroke="#C4A265" stroke-width="0.9" stroke-opacity="0.65"/>
+      </svg>
+
+      <svg class="cs-seal-svg" viewBox="0 0 64 64" width="76" height="76">
+        <circle cx="32" cy="32" r="30" fill="#070606" stroke="rgba(196, 162, 101, 0.16)" stroke-width="0.6"/>
+        <circle class="cs-seal-ring-outer" cx="32" cy="32" r="27.5" fill="none" stroke="#C4A265" stroke-width="1.2"/>
         <circle class="cs-seal-ring-inner" cx="32" cy="32" r="24" fill="none" stroke="#C4A265" stroke-opacity="0.42" stroke-width="0.6"/>
         <text class="cs-seal-text" x="32" y="34.5" text-anchor="middle" fill="#F4EFE6" font-family="'Bodoni Moda', Georgia, serif" font-size="14.5" font-weight="500" letter-spacing="2.4">{{ cfg.brand.monogram }}</text>
         <text class="cs-seal-sub" x="32" y="45" text-anchor="middle" fill="#C4A265" font-family="'Manrope', system-ui, sans-serif" font-size="4.4" font-weight="500" letter-spacing="1.8">VARANASI</text>
@@ -57,19 +65,18 @@
     <p class="cs-preloader-kicker">
       <span class="cs-devanagari" lang="hi">{{ cfg.brand.devanagari_mark }}</span>
       <span class="cs-kicker-dot" aria-hidden="true">&middot;</span>
-      <span class="cs-kicker-place">{{ cfg.preloader.kicker }}</span>
+      <span>{{ cfg.preloader.kicker }}</span>
     </p>
 
     <div class="cs-mask-clip">
-      <p class="cs-preloader-title">{{ cfg.preloader.title }}</p>
+      <p class="cs-preloader-title">{{ cfg.preloader.brand_name }}</p>
     </div>
 
     <div class="cs-preloader-rule" aria-hidden="true"></div>
 
-    <p class="cs-preloader-descriptor">{{ cfg.preloader.descriptor }}</p>
-    <p class="cs-preloader-founder">{{ cfg.preloader.founder_line }}</p>
+    <p class="cs-preloader-note">{{ cfg.preloader.launch_note }}</p>
 
-    <!-- Refined Progress Track -->
+    <!-- Calibrated Progress Hairline -->
     <div class="cs-preloader-progress" aria-hidden="true">
       <div class="cs-preloader-track">
         <span class="cs-preloader-bar" id="cs-preloader-bar"></span>
@@ -81,44 +88,45 @@
     </div>
   </div>
 
-  <button type="button" class="cs-preloader-skip" id="cs-skip-btn" aria-label="Enter Coming Soon experience">
+  <button type="button" class="cs-preloader-skip" id="cs-skip-btn" aria-label="Skip opening sequence">
     <span>{{ cfg.preloader.skip_label }}</span>
-    <span class="cs-skip-arrow" aria-hidden="true">&rarr;</span>
+    <span aria-hidden="true">&rarr;</span>
   </button>
 </div>
 
 <a class="cs-skip-link" href="#main-content">Skip to main content</a>
 
-<!-- Subtle Ambient Grain & Soft Gold Cursor Light -->
+<!-- Atmospheric River-Light Bokeh, Film Grain & Optical Specular Beam -->
+<canvas class="cs-bokeh-canvas" id="cs-bokeh-canvas" aria-hidden="true"></canvas>
 <div class="cs-ambient-grain" aria-hidden="true"></div>
 <div class="cs-ambient-beam" id="cs-ambient-beam" aria-hidden="true"></div>
 
 <!-- =========================================================================
-     MINIMAL LUXURY HEADER
+     ARCHITECTURAL TOP BAR
      ========================================================================= -->
 <header class="cs-header" id="cs-topbar">
   <div class="cs-header-inner">
-    <a href="#hero" class="cs-brand-lockup" aria-label="{{ cfg.brand.name }} — {{ cfg.brand.provenance_line }}">
+    <a href="#hero" class="cs-brand-lockup" aria-label="{{ cfg.brand.name }} — Varanasi, India">
       <svg class="cs-brand-seal" viewBox="0 0 64 64" width="38" height="38" aria-hidden="true">
-        <circle cx="32" cy="32" r="30" fill="#080706" stroke="#C4A265" stroke-width="1.15"/>
+        <circle cx="32" cy="32" r="30" fill="#070606" stroke="#C4A265" stroke-width="1.2"/>
         <circle cx="32" cy="32" r="24" fill="none" stroke="#C4A265" stroke-opacity="0.38" stroke-width="0.6"/>
         <text x="32" y="34.5" text-anchor="middle" fill="#F4EFE6" font-family="'Bodoni Moda', Georgia, serif" font-size="14.5" font-weight="500" letter-spacing="2.4">{{ cfg.brand.monogram }}</text>
         <text x="32" y="45" text-anchor="middle" fill="#C4A265" font-family="'Manrope', system-ui, sans-serif" font-size="4.4" font-weight="500" letter-spacing="1.8">VARANASI</text>
       </svg>
       <span class="cs-brand-text">
         <span class="cs-brand-name">{{ cfg.brand.name }}</span>
-        <span class="cs-brand-sub">{{ cfg.brand.provenance_line }}</span>
+        <span class="cs-brand-sub">{{ cfg.brand.city }}, {{ cfg.brand.country }}</span>
       </span>
     </a>
 
-    <nav class="cs-header-nav" aria-label="Primary Page Navigation">
-      <a href="#atelier" class="cs-nav-link">The Vision</a>
-      <a href="#disciplines" class="cs-nav-link">Disciplines</a>
-      <a href="#founders" class="cs-nav-link">Founders</a>
-      <a href="#concierge" class="cs-header-cta">
+    <nav class="cs-header-nav" aria-label="Launch Navigation">
+      <a href="#edition" class="cs-nav-link">Proclamation</a>
+      <a href="#founders" class="cs-nav-link">Leadership</a>
+      <a href="#contact" class="cs-nav-link">Contact</a>
+      <a href="#hero" class="cs-header-badge">
         <span class="cs-live-dot" aria-hidden="true"></span>
-        <span class="cs-cta-full">Private Enquiries</span>
-        <span class="cs-cta-short">Enquire</span>
+        <span class="cs-badge-full">Launching 04.01.2027</span>
+        <span class="cs-badge-short">04.01.27</span>
       </a>
     </nav>
   </div>
@@ -127,7 +135,7 @@
 <main id="main-content" tabindex="-1">
 
   <!-- =========================================================================
-       MOVEMENT 00 — IMMERSIVE PHOTOGRAPHIC HERO
+       ACT I — THE LAUNCH MONUMENT & LIVE COUNTDOWN INSTRUMENT
        ========================================================================= -->
   <section class="cs-hero" id="hero" aria-labelledby="hero-title">
     <div class="cs-hero-backdrop" aria-hidden="true">
@@ -148,387 +156,212 @@
           width="1376"
           height="768"
           loading="eager"
-          decoding="async"
+          decoding="sync"
           fetchpriority="high"
           class="cs-hero-bg-img"
-          data-parallax="0.12"
+          data-parallax="0.1"
         >
       </picture>
       <div class="cs-hero-scrim"></div>
     </div>
 
-    <div class="cs-container cs-hero-grid">
-      <!-- Column A: Editorial Headline & Brand Identity -->
-      <div class="cs-hero-editorial">
-        <p class="cs-hero-eyebrow cs-hero-anim" style="--cs-delay: 40ms;">
-          <span class="cs-devanagari" lang="hi">{{ cfg.brand.devanagari_mark }}</span>
-          <span class="cs-eyebrow-rule" aria-hidden="true"></span>
-          <span>{{ cfg.hero.eyebrow }}</span>
-        </p>
+    <div class="cs-container cs-hero-stage">
+      <p class="cs-hero-eyebrow cs-hero-anim" style="--cs-delay: 40ms;">
+        <span class="cs-devanagari" lang="hi">{{ cfg.brand.devanagari_mark }}</span>
+        <span class="cs-eyebrow-rule" aria-hidden="true"></span>
+        <span>{{ cfg.hero.eyebrow }}</span>
+      </p>
 
-        <h1 class="cs-hero-title" id="hero-title">
-          <span class="cs-line-mask">
-            <span class="cs-line-inner cs-hero-anim" style="--cs-delay: 120ms;">{{ cfg.hero.headline_line_1 }}</span>
-          </span>
-          <span class="cs-line-mask">
-            <span class="cs-line-inner cs-hero-anim" style="--cs-delay: 200ms;">{{ cfg.hero.headline_line_2 }} <em>{{ cfg.hero.headline_emphasis }}</em></span>
-          </span>
-        </h1>
+      <h1 class="cs-hero-title" id="hero-title">
+        <span class="cs-mask-clip">
+          <span class="cs-hero-title-inner cs-hero-anim" style="--cs-delay: 120ms;">{{ cfg.hero.title }}</span>
+        </span>
+      </h1>
 
-        <p class="cs-hero-copy cs-hero-anim" style="--cs-delay: 280ms;">
-          {{ cfg.hero.body }}
-        </p>
+      <p class="cs-hero-statement cs-hero-anim" style="--cs-delay: 210ms;">
+        {{ cfg.hero.statement_prefix }} <em class="cs-launch-date-inline">{{ cfg.hero.statement_emphasis }}</em>
+      </p>
 
-        <dl class="cs-identity-strip cs-hero-anim" style="--cs-delay: 350ms;">
-          {% for item in cfg.hero.identity_items %}
-          <div class="cs-identity-cell">
-            <dt>{{ item.label }}</dt>
-            <dd>{{ item.value }}</dd>
-          </div>
-          {% endfor %}
-        </dl>
+      <p class="cs-hero-subcopy cs-hero-anim" style="--cs-delay: 280ms;">
+        {{ cfg.hero.subcopy }}
+      </p>
 
-        <div class="cs-hero-actions cs-hero-anim" style="--cs-delay: 430ms;">
-          <a href="#concierge" class="cs-btn cs-btn-primary">
-            <span>{{ cfg.hero.cta_primary }}</span>
-            <span class="cs-btn-arrow" aria-hidden="true">&#8594;</span>
-          </a>
-          <a href="#atelier" class="cs-btn cs-btn-ghost cs-hero-secondary-btn">
-            <span>{{ cfg.hero.cta_secondary }}</span>
-          </a>
+      <!-- Live Horological Countdown Console (Days · Hours · Minutes · Seconds) -->
+      <div
+        class="cs-chronograph cs-hero-anim"
+        style="--cs-delay: 360ms;"
+        id="cs-countdown"
+        data-target-iso="{{ cfg.countdown.target_iso }}"
+        role="timer"
+        aria-live="off"
+        aria-label="Countdown to 4 January 2027 at 12:00 AM IST"
+      >
+        <div class="cs-chrono-corners" aria-hidden="true">
+          <span></span><span></span><span></span><span></span>
         </div>
 
-        <p class="cs-hero-stamp cs-hero-anim" style="--cs-delay: 500ms;">
-          <span class="cs-stamp-dot" aria-hidden="true"></span>
-          <span>{{ cfg.hero.launch_stamp }}</span>
-        </p>
+        <div class="cs-chrono-head">
+          <span class="cs-chrono-kicker">{{ cfg.countdown.kicker }}</span>
+          <span class="cs-chrono-tz">{{ cfg.countdown.timezone_note }}</span>
+        </div>
+
+        <div class="cs-chrono-grid" data-countdown-live>
+          <div class="cs-chrono-unit">
+            <div class="cs-digit-clip">
+              <span class="cs-chrono-val" data-unit="days">00</span>
+            </div>
+            <span class="cs-chrono-label">{{ cfg.countdown.labels.days }}</span>
+          </div>
+
+          <span class="cs-chrono-sep" aria-hidden="true"></span>
+
+          <div class="cs-chrono-unit">
+            <div class="cs-digit-clip">
+              <span class="cs-chrono-val" data-unit="hours">00</span>
+            </div>
+            <span class="cs-chrono-label">{{ cfg.countdown.labels.hours }}</span>
+          </div>
+
+          <span class="cs-chrono-sep" aria-hidden="true"></span>
+
+          <div class="cs-chrono-unit">
+            <div class="cs-digit-clip">
+              <span class="cs-chrono-val" data-unit="minutes">00</span>
+            </div>
+            <span class="cs-chrono-label">{{ cfg.countdown.labels.minutes }}</span>
+          </div>
+
+          <span class="cs-chrono-sep" aria-hidden="true"></span>
+
+          <div class="cs-chrono-unit cs-chrono-unit--sec">
+            <div class="cs-digit-clip">
+              <span class="cs-chrono-val" data-unit="seconds">00</span>
+            </div>
+            <span class="cs-chrono-label">{{ cfg.countdown.labels.seconds }}</span>
+          </div>
+        </div>
+
+        <div class="cs-chrono-sweep-track" aria-hidden="true">
+          <span class="cs-chrono-sweep-bar" data-chrono-sweep></span>
+        </div>
+
+        <div class="cs-chrono-complete" data-countdown-complete hidden>
+          <p class="cs-chrono-complete-eyebrow">{{ cfg.countdown.complete_eyebrow }}</p>
+          <p class="cs-chrono-complete-heading">{{ cfg.countdown.complete_heading }}</p>
+          <p class="cs-chrono-complete-body">{{ cfg.countdown.complete_body }}</p>
+        </div>
       </div>
 
-      <!-- Column B: Interactive Curated 4-Plate Photographic Showcase -->
-      <div class="cs-hero-stage cs-hero-anim" style="--cs-delay: 180ms;" data-hero-showcase>
-        <div class="cs-stage-frame-wrap" data-parallax="-0.06">
-          <div class="cs-stage-frame">
-            <div class="cs-stage-corners" aria-hidden="true">
-              <span></span><span></span><span></span><span></span>
-            </div>
+      <div class="cs-hero-footer-cue cs-hero-anim" style="--cs-delay: 440ms;">
+        <p class="cs-hero-stewards">
+          <span>Founder <strong>Vishal Kumar</strong></span>
+          <span class="cs-dot-sep" aria-hidden="true">&middot;</span>
+          <span>Co-Founder <strong>Vinay Maurya</strong></span>
+          <span class="cs-dot-sep cs-dot-sep--domain" aria-hidden="true">&middot;</span>
+          <span class="cs-hero-domain">{{ cfg.brand.domain }}</span>
+        </p>
 
-            {% for plate in cfg.hero.gallery_plates %}
-            <figure
-              class="cs-stage-slide{% if forloop.first %} is-active{% endif %}"
-              data-hero-slide="{{ forloop.index0 }}"
-              aria-hidden="{% if forloop.first %}false{% else %}true{% endif %}"
-            >
-              <picture>
-                <source
-                  type="image/avif"
-                  srcset="{{ '/assets/images/' | append: plate.slug | append: '-448.avif' | relative_url }} 448w, {{ '/assets/images/' | append: plate.slug | append: '.avif' | relative_url }} 896w"
-                  sizes="(max-width: 767px) 92vw, 440px"
-                >
-                <source
-                  type="image/webp"
-                  srcset="{{ '/assets/images/' | append: plate.slug | append: '-448.webp' | relative_url }} 448w, {{ '/assets/images/' | append: plate.slug | append: '.webp' | relative_url }} 896w"
-                  sizes="(max-width: 767px) 92vw, 440px"
-                >
-                <img
-                  src="{{ '/assets/images/' | append: plate.slug | append: '.jpg' | relative_url }}"
-                  alt="{{ plate.alt }}"
-                  width="896"
-                  height="1200"
-                  {% if forloop.first %}loading="eager" fetchpriority="high" decoding="sync"{% else %}loading="lazy" decoding="async"{% endif %}
-                  class="cs-stage-img"
-                >
-              </picture>
-              <div class="cs-stage-vignette" aria-hidden="true"></div>
-            </figure>
-            {% endfor %}
-
-            <div class="cs-stage-overlay-meta">
-              <span class="cs-stage-index" data-hero-slide-index>Plate 01 / 04</span>
-              <span class="cs-stage-caption" data-hero-slide-caption>{{ cfg.hero.gallery_plates.first.caption }}</span>
-            </div>
-          </div>
-
-          <div class="cs-stage-controls" role="tablist" aria-label="Featured Studio Photographic Plates">
-            {% for plate in cfg.hero.gallery_plates %}
-            <button
-              type="button"
-              class="cs-stage-tab{% if forloop.first %} is-active{% endif %}"
-              role="tab"
-              aria-selected="{% if forloop.first %}true{% else %}false{% endif %}"
-              data-hero-tab="{{ forloop.index0 }}"
-              data-plate-caption="{{ plate.caption | escape }}"
-              data-plate-index="Plate {{ plate.index }} / 04"
-            >
-              <span class="cs-tab-num">{{ plate.index }}</span>
-              <span class="cs-tab-label">{{ plate.short_label }}</span>
-            </button>
-            {% endfor %}
-          </div>
-        </div>
+        <a href="#edition" class="cs-scroll-cue" aria-label="Scroll to Launch Proclamation and Leadership">
+          <span class="cs-scroll-stem" aria-hidden="true"><span class="cs-scroll-drop"></span></span>
+          <span class="cs-scroll-text">{{ cfg.hero.scroll_label }}</span>
+        </a>
       </div>
     </div>
-
-    <a href="#atelier" class="cs-scroll-cue" aria-label="Scroll to The Vision">
-      <span class="cs-scroll-stem" aria-hidden="true"><span class="cs-scroll-pulse"></span></span>
-      <span class="cs-scroll-label">Scroll</span>
-    </a>
   </section>
 
   <!-- =========================================================================
-       MOVEMENT I — THE VISION & VARANASI PROVENANCE
+       ACT II — OFFICIAL LAUNCH PROCLAMATION & MONOGRAPH
        ========================================================================= -->
-  <section class="cs-section cs-atelier" id="atelier" aria-labelledby="atelier-heading">
-    <div class="cs-container cs-atelier-grid">
-      <figure class="cs-atelier-plate" data-reveal>
-        <div class="cs-plate-media" data-parallax="-0.04">
+  <section class="cs-section cs-edition" id="edition" aria-labelledby="edition-heading">
+    <div class="cs-container cs-edition-grid">
+      <figure class="cs-edition-plate" data-reveal>
+        <div class="cs-edition-frame" data-parallax="-0.04">
           <picture>
             <source
               type="image/avif"
-              srcset="{{ '/assets/images/' | append: cfg.manifesto.image_slug | append: '-688.avif' | relative_url }} 688w, {{ '/assets/images/' | append: cfg.manifesto.image_slug | append: '.avif' | relative_url }} 1376w"
-              sizes="(max-width: 960px) 94vw, 52vw"
+              srcset="{{ '/assets/images/' | append: cfg.edition.image_slug | append: '-688.avif' | relative_url }} 688w, {{ '/assets/images/' | append: cfg.edition.image_slug | append: '.avif' | relative_url }} 1376w"
+              sizes="(max-width: 960px) 94vw, 50vw"
             >
             <source
               type="image/webp"
-              srcset="{{ '/assets/images/' | append: cfg.manifesto.image_slug | append: '-688.webp' | relative_url }} 688w, {{ '/assets/images/' | append: cfg.manifesto.image_slug | append: '.webp' | relative_url }} 1376w"
-              sizes="(max-width: 960px) 94vw, 52vw"
+              srcset="{{ '/assets/images/' | append: cfg.edition.image_slug | append: '-688.webp' | relative_url }} 688w, {{ '/assets/images/' | append: cfg.edition.image_slug | append: '.webp' | relative_url }} 1376w"
+              sizes="(max-width: 960px) 94vw, 50vw"
             >
             <img
-              src="{{ '/assets/images/' | append: cfg.manifesto.image_slug | append: '.jpg' | relative_url }}"
-              alt="{{ cfg.manifesto.image_alt }}"
+              src="{{ '/assets/images/' | append: cfg.edition.image_slug | append: '.jpg' | relative_url }}"
+              alt="{{ cfg.edition.image_alt }}"
               width="1376"
               height="768"
               loading="lazy"
               decoding="async"
-              class="cs-plate-img"
+              class="cs-edition-img"
             >
           </picture>
-          <div class="cs-plate-scrim" aria-hidden="true"></div>
+          <div class="cs-edition-scrim" aria-hidden="true"></div>
         </div>
-        <figcaption class="cs-caption-line">{{ cfg.manifesto.image_caption }}</figcaption>
+        <figcaption class="cs-caption">{{ cfg.edition.image_caption }}</figcaption>
       </figure>
 
-      <div class="cs-atelier-copy" data-reveal>
-        <div class="cs-section-header">
-          <span class="cs-roman">{{ cfg.manifesto.roman }}</span>
-          <span class="cs-header-rule" aria-hidden="true"></span>
-          <span class="cs-eyebrow">{{ cfg.manifesto.eyebrow }}</span>
+      <div class="cs-edition-copy" data-reveal>
+        <div class="cs-section-head">
+          <span class="cs-roman">{{ cfg.edition.roman }}</span>
+          <span class="cs-head-rule" aria-hidden="true"></span>
+          <span class="cs-eyebrow">{{ cfg.edition.eyebrow }}</span>
         </div>
 
-        <h2 class="cs-section-heading" id="atelier-heading">{{ cfg.manifesto.heading }}</h2>
-        <p class="cs-lead">{{ cfg.manifesto.lead }}</p>
-        <p class="cs-prose">{{ cfg.manifesto.body }}</p>
+        <p class="cs-date-monument">{{ cfg.edition.date_stamp }}</p>
+        <p class="cs-date-sub">{{ cfg.edition.time_stamp }}</p>
 
-        <blockquote class="cs-quote">
-          <p>&ldquo;{{ cfg.manifesto.quote }}&rdquo;</p>
-          <footer>&mdash; {{ cfg.manifesto.quote_author }}</footer>
-        </blockquote>
+        <h2 class="cs-section-heading" id="edition-heading">{{ cfg.edition.heading }}</h2>
+        <p class="cs-prose">{{ cfg.edition.body }}</p>
 
-        <div class="cs-metrics-strip">
-          {% for metric in cfg.manifesto.metrics %}
-          <div class="cs-metric">
-            <span class="cs-metric-value">{{ metric.value }}</span>
-            <span class="cs-metric-label">{{ metric.label }}</span>
+        <dl class="cs-provenance-row">
+          <div>
+            <dt>Brand</dt>
+            <dd>{{ cfg.brand.name }}</dd>
           </div>
-          {% endfor %}
-        </div>
+          <div>
+            <dt>Domain</dt>
+            <dd>{{ cfg.brand.domain }}</dd>
+          </div>
+          <div>
+            <dt>Origin</dt>
+            <dd>{{ cfg.brand.city }}, {{ cfg.brand.country }}</dd>
+          </div>
+        </dl>
       </div>
     </div>
   </section>
 
   <!-- =========================================================================
-       MOVEMENT II — SEVEN SPECIALIZATIONS IN QUIET PREPARATION
-       ========================================================================= -->
-  <section class="cs-section cs-disciplines" id="disciplines" aria-labelledby="disciplines-heading">
-    <div class="cs-container">
-      <div class="cs-disciplines-head" data-reveal>
-        <div class="cs-section-header">
-          <span class="cs-roman">{{ cfg.disciplines.roman }}</span>
-          <span class="cs-header-rule" aria-hidden="true"></span>
-          <span class="cs-eyebrow">{{ cfg.disciplines.eyebrow }}</span>
-        </div>
-        <h2 class="cs-section-heading" id="disciplines-heading">{{ cfg.disciplines.heading }}</h2>
-        <p class="cs-lead cs-lead--narrow">{{ cfg.disciplines.lead }}</p>
-      </div>
-
-      <div class="cs-disciplines-layout" data-disciplines>
-        <ol class="cs-discipline-list">
-          {% for item in cfg.disciplines.items %}
-          <li
-            class="cs-discipline-item{% if forloop.first %} is-active{% endif %}"
-            data-discipline-item="{{ forloop.index0 }}"
-            data-reveal
-          >
-            <button
-              type="button"
-              class="cs-discipline-trigger"
-              aria-expanded="{% if forloop.first %}true{% else %}false{% endif %}"
-              data-discipline-trigger="{{ forloop.index0 }}"
-            >
-              <span class="cs-disc-num">{{ item.number }}</span>
-              <span class="cs-disc-main">
-                <span class="cs-disc-title">{{ item.title }}</span>
-                <span class="cs-disc-tagline">{{ item.tagline }}</span>
-              </span>
-              <span class="cs-disc-indicator" aria-hidden="true"></span>
-            </button>
-
-            <div class="cs-discipline-panel">
-              <p class="cs-disc-detail">{{ item.detail }}</p>
-              <div class="cs-disc-mobile-img">
-                <picture>
-                  <source
-                    type="image/avif"
-                    srcset="{{ '/assets/images/' | append: item.image_slug | append: '.avif' | relative_url }}"
-                  >
-                  <source
-                    type="image/webp"
-                    srcset="{{ '/assets/images/' | append: item.image_slug | append: '.webp' | relative_url }}"
-                  >
-                  <img
-                    src="{{ '/assets/images/' | append: item.image_slug | append: '.jpg' | relative_url }}"
-                    alt="{{ item.image_alt }}"
-                    width="{{ item.image_w }}"
-                    height="{{ item.image_h }}"
-                    loading="lazy"
-                    decoding="async"
-                  >
-                </picture>
-              </div>
-              <a
-                href="#concierge"
-                class="cs-disc-enquire"
-                data-select-topic="{{ item.wa_topic | escape }}"
-              >
-                <span>Enquire for {{ item.title }}</span>
-                <span aria-hidden="true">&rarr;</span>
-              </a>
-            </div>
-          </li>
-          {% endfor %}
-        </ol>
-
-        <div class="cs-discipline-preview" aria-hidden="true">
-          <div class="cs-preview-sticky">
-            <div class="cs-preview-stage">
-              {% for item in cfg.disciplines.items %}
-              <figure
-                class="cs-preview-slide{% if forloop.first %} is-active{% endif %}"
-                data-discipline-slide="{{ forloop.index0 }}"
-              >
-                <picture>
-                  <source
-                    type="image/avif"
-                    srcset="{{ '/assets/images/' | append: item.image_slug | append: '.avif' | relative_url }}"
-                  >
-                  <source
-                    type="image/webp"
-                    srcset="{{ '/assets/images/' | append: item.image_slug | append: '.webp' | relative_url }}"
-                  >
-                  <img
-                    src="{{ '/assets/images/' | append: item.image_slug | append: '.jpg' | relative_url }}"
-                    alt="{{ item.image_alt }}"
-                    width="{{ item.image_w }}"
-                    height="{{ item.image_h }}"
-                    loading="lazy"
-                    decoding="async"
-                    class="cs-preview-img"
-                  >
-                </picture>
-                <div class="cs-preview-vignette"></div>
-              </figure>
-              {% endfor %}
-            </div>
-            <div class="cs-preview-meta">
-              <span class="cs-preview-num" data-discipline-preview-num>01 / 07</span>
-              <span class="cs-preview-label" data-discipline-preview-label>{{ cfg.disciplines.items.first.title }} — {{ cfg.disciplines.items.first.tagline }}</span>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- =========================================================================
-       MOVEMENT III — TACTILE CRAFT & VISUAL ANTHOLOGY
-       ========================================================================= -->
-  <section class="cs-section cs-anthology" id="anthology" aria-labelledby="anthology-heading">
-    <div class="cs-container">
-      <div class="cs-anthology-head" data-reveal>
-        <div class="cs-section-header">
-          <span class="cs-roman">{{ cfg.anthology.roman }}</span>
-          <span class="cs-header-rule" aria-hidden="true"></span>
-          <span class="cs-eyebrow">{{ cfg.anthology.eyebrow }}</span>
-        </div>
-        <h2 class="cs-section-heading" id="anthology-heading">{{ cfg.anthology.heading }}</h2>
-        <p class="cs-lead cs-lead--narrow">{{ cfg.anthology.lead }}</p>
-      </div>
-
-      <div class="cs-anthology-grid">
-        {% for plate in cfg.anthology.plates %}
-        <figure class="cs-anthology-card{% if forloop.first %} cs-anthology-card--lead{% endif %}" data-reveal>
-          <div class="cs-anthology-media" data-parallax="{% if forloop.first %}-0.03{% else %}0.04{% endif %}">
-            <picture>
-              <source
-                type="image/avif"
-                srcset="{{ '/assets/images/' | append: plate.slug | append: '-688.avif' | relative_url }} 688w, {{ '/assets/images/' | append: plate.slug | append: '.avif' | relative_url }} 1376w"
-                sizes="{% if forloop.first %}(max-width: 900px) 94vw, 88vw{% else %}(max-width: 900px) 94vw, 44vw{% endif %}"
-              >
-              <source
-                type="image/webp"
-                srcset="{{ '/assets/images/' | append: plate.slug | append: '-688.webp' | relative_url }} 688w, {{ '/assets/images/' | append: plate.slug | append: '.webp' | relative_url }} 1376w"
-                sizes="{% if forloop.first %}(max-width: 900px) 94vw, 88vw{% else %}(max-width: 900px) 94vw, 44vw{% endif %}"
-              >
-              <img
-                src="{{ '/assets/images/' | append: plate.slug | append: '.jpg' | relative_url }}"
-                alt="{{ plate.alt }}"
-                width="{{ plate.width }}"
-                height="{{ plate.height }}"
-                loading="lazy"
-                decoding="async"
-                class="cs-anthology-img"
-              >
-            </picture>
-            <div class="cs-anthology-scrim" aria-hidden="true"></div>
-          </div>
-          <figcaption class="cs-anthology-caption">
-            <span class="cs-anthology-title">{{ plate.title }}</span>
-            <span class="cs-anthology-sub">{{ plate.subtitle }}</span>
-          </figcaption>
-        </figure>
-        {% endfor %}
-      </div>
-    </div>
-  </section>
-
-  <!-- =========================================================================
-       MOVEMENT IV — LEADERSHIP & HERITAGE PROVENANCE
+       ACT III — FOUNDER & CO-FOUNDER
        ========================================================================= -->
   <section class="cs-section cs-leadership" id="founders" aria-labelledby="leadership-heading">
     <div class="cs-container">
       <div class="cs-leadership-head" data-reveal>
-        <div class="cs-section-header">
+        <div class="cs-section-head">
           <span class="cs-roman">{{ cfg.leadership.roman }}</span>
-          <span class="cs-header-rule" aria-hidden="true"></span>
+          <span class="cs-head-rule" aria-hidden="true"></span>
           <span class="cs-eyebrow">{{ cfg.leadership.eyebrow }}</span>
         </div>
         <h2 class="cs-section-heading" id="leadership-heading">{{ cfg.leadership.heading }}</h2>
-        <p class="cs-lead cs-lead--narrow">{{ cfg.leadership.lead }}</p>
+        <p class="cs-lead">{{ cfg.leadership.lead }}</p>
       </div>
 
-      <div class="cs-leadership-grid">
+      <div class="cs-founders-spread">
         {% for person in cfg.leadership.leaders %}
-        <article class="cs-leader-card" data-reveal>
-          <figure class="cs-leader-frame">
+        <article class="cs-founder-card{% if forloop.index == 2 %} cs-founder-card--offset{% endif %}" data-reveal>
+          <figure class="cs-founder-frame" data-parallax="{% if forloop.index == 1 %}-0.03{% else %}0.04{% endif %}">
             <picture>
               <source
                 type="image/avif"
                 srcset="{{ person.image_base | relative_url }}-{{ person.image_small_w }}.avif {{ person.image_small_w }}w, {{ person.image_base | relative_url }}.avif {{ person.image_full_w }}w"
-                sizes="(max-width: 767px) 88vw, 340px"
+                sizes="(max-width: 767px) 92vw, 440px"
               >
               <source
                 type="image/webp"
                 srcset="{{ person.image_base | relative_url }}-{{ person.image_small_w }}.webp {{ person.image_small_w }}w, {{ person.image_base | relative_url }}.webp {{ person.image_full_w }}w"
-                sizes="(max-width: 767px) 88vw, 340px"
+                sizes="(max-width: 767px) 92vw, 440px"
               >
               <img
                 src="{{ person.image_base | relative_url }}.jpg"
@@ -537,206 +370,82 @@
                 height="{{ person.height }}"
                 loading="lazy"
                 decoding="async"
-                class="cs-leader-photo"
+                class="cs-founder-photo"
                 style="object-position: {{ person.object_pos }};"
               >
             </picture>
-            <div class="cs-leader-vignette" aria-hidden="true"></div>
-            <span class="cs-leader-index">{{ person.index }}</span>
+            <div class="cs-founder-vignette" aria-hidden="true"></div>
+            <div class="cs-founder-plate-badge">
+              <span>{{ person.index }}</span>
+              <span aria-hidden="true">&middot;</span>
+              <span>{{ person.role }}</span>
+            </div>
           </figure>
 
-          <div class="cs-leader-info">
-            <p class="cs-leader-role">{{ person.role }}</p>
-            <h3 class="cs-leader-name">{{ person.name }}</h3>
-            <p class="cs-leader-honour">{{ person.honour }}</p>
-            <p class="cs-leader-bio">{{ person.bio }}</p>
-            <p class="cs-leader-handles">{{ person.handles }}</p>
+          <div class="cs-founder-details">
+            <p class="cs-founder-role">{{ person.title }}</p>
+            <h3 class="cs-founder-name">{{ person.name }}</h3>
+            <p class="cs-founder-honour">{{ person.honour }}</p>
+            <p class="cs-founder-bio">{{ person.bio }}</p>
+            <p class="cs-founder-meta">{{ person.meta }}</p>
           </div>
         </article>
         {% endfor %}
-
-        <!-- Official Brand Seal / Provenance Plate -->
-        <aside class="cs-emblem-card" data-reveal>
-          <figure class="cs-emblem-frame">
-            <picture>
-              <source
-                type="image/avif"
-                srcset="{{ '/assets/images/pwb-client-emblem-416.avif' | relative_url }} 416w, {{ '/assets/images/pwb-client-emblem.avif' | relative_url }} 832w"
-                sizes="(max-width: 767px) 88vw, 340px"
-              >
-              <source
-                type="image/webp"
-                srcset="{{ '/assets/images/pwb-client-emblem-416.webp' | relative_url }} 416w, {{ '/assets/images/pwb-client-emblem.webp' | relative_url }} 832w"
-                sizes="(max-width: 767px) 88vw, 340px"
-              >
-              <img
-                src="{{ '/assets/images/pwb-client-emblem.jpg' | relative_url }}"
-                alt="{{ cfg.leadership.emblem_alt }}"
-                width="832"
-                height="1024"
-                loading="lazy"
-                decoding="async"
-                class="cs-emblem-photo"
-              >
-            </picture>
-            <div class="cs-leader-vignette" aria-hidden="true"></div>
-          </figure>
-          <div class="cs-leader-info">
-            <p class="cs-leader-role">House Identity</p>
-            <h3 class="cs-leader-name">{{ cfg.brand.name }}</h3>
-            <p class="cs-leader-honour">{{ cfg.brand.tagline }}</p>
-            <p class="cs-leader-bio">{{ cfg.leadership.emblem_caption }}</p>
-            <div class="cs-emblem-links">
-              <a href="{{ cfg.brand.instagram_url }}" target="_blank" rel="noopener noreferrer">{{ cfg.brand.instagram_handle }} &#8599;</a>
-              <a href="{{ cfg.brand.studio_url }}" target="_blank" rel="noopener noreferrer">{{ cfg.brand.studio_handle }} &#8599;</a>
-            </div>
-          </div>
-        </aside>
       </div>
     </div>
   </section>
 
   <!-- =========================================================================
-       MOVEMENT V — LAUNCH HORIZON & PRIVATE STUDIO CONCIERGE
+       ACT IV — DIRECT CORRESPONDENCE
        ========================================================================= -->
-  <section class="cs-section cs-concierge" id="concierge" aria-labelledby="concierge-heading">
-    <div class="cs-container">
-
-      <!-- Understated Launch Horizon Timepiece -->
-      <div class="cs-horizon-bar" data-reveal>
-        <div class="cs-horizon-copy">
-          <p class="cs-eyebrow">{{ cfg.countdown.eyebrow }}</p>
-          <h2 class="cs-horizon-title">{{ cfg.countdown.heading }}</h2>
+  <section class="cs-section cs-contact" id="contact" aria-labelledby="contact-heading">
+    <div class="cs-container cs-contact-grid" data-reveal>
+      <div class="cs-contact-intro">
+        <div class="cs-section-head">
+          <span class="cs-roman">{{ cfg.correspondence.roman }}</span>
+          <span class="cs-head-rule" aria-hidden="true"></span>
+          <span class="cs-eyebrow">{{ cfg.correspondence.eyebrow }}</span>
         </div>
+        <h2 class="cs-section-heading" id="contact-heading">{{ cfg.correspondence.heading }}</h2>
+        <p class="cs-prose">{{ cfg.correspondence.lead }}</p>
 
-        <div
-          class="cs-countdown"
-          id="cs-countdown"
-          data-target-iso="{{ cfg.countdown.target_iso }}"
-          role="timer"
-          aria-live="off"
-          aria-label="Countdown to 04 January 2027, 00:00:00 IST"
-        >
-          <div class="cs-countdown-grid" data-countdown-live>
-            <div class="cs-cd-unit">
-              <span class="cs-cd-val" data-unit="days">00</span>
-              <span class="cs-cd-label">{{ cfg.countdown.labels.days }}</span>
-            </div>
-            <span class="cs-cd-sep" aria-hidden="true"></span>
-            <div class="cs-cd-unit">
-              <span class="cs-cd-val" data-unit="hours">00</span>
-              <span class="cs-cd-label">{{ cfg.countdown.labels.hours }}</span>
-            </div>
-            <span class="cs-cd-sep" aria-hidden="true"></span>
-            <div class="cs-cd-unit">
-              <span class="cs-cd-val" data-unit="minutes">00</span>
-              <span class="cs-cd-label">{{ cfg.countdown.labels.minutes }}</span>
-            </div>
-            <span class="cs-cd-sep" aria-hidden="true"></span>
-            <div class="cs-cd-unit cs-cd-unit--sec">
-              <span class="cs-cd-val" data-unit="seconds">00</span>
-              <span class="cs-cd-label">{{ cfg.countdown.labels.seconds }}</span>
-            </div>
-          </div>
-
-          <div class="cs-countdown-done" data-countdown-complete hidden>
-            <p class="cs-cd-done-heading">{{ cfg.countdown.complete_heading }}</p>
-            <p class="cs-cd-done-body">{{ cfg.countdown.complete_body }}</p>
-          </div>
+        <div class="cs-contact-actions">
+          <a
+            href="https://wa.me/{{ cfg.brand.whatsapp_number }}?text={{ wa_default }}"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="cs-btn cs-btn-primary"
+          >
+            <span>WhatsApp &middot; {{ cfg.brand.phone_display }}</span>
+            <span aria-hidden="true">&#8599;</span>
+          </a>
+          <a href="mailto:{{ cfg.brand.email }}?subject=PHOTO%20WALE%20BHAIYA%20%E2%80%94%20Pre-Launch%20Inquiry" class="cs-btn cs-btn-ghost">
+            <span>{{ cfg.brand.email }}</span>
+          </a>
         </div>
       </div>
 
-      <!-- Private Concierge & Verified Studio Directory -->
-      <div class="cs-concierge-grid" data-reveal>
-        <div class="cs-concierge-invite">
-          <div class="cs-section-header">
-            <span class="cs-roman">{{ cfg.concierge.roman }}</span>
-            <span class="cs-header-rule" aria-hidden="true"></span>
-            <span class="cs-eyebrow">{{ cfg.concierge.eyebrow }}</span>
-          </div>
-
-          <h2 class="cs-section-heading" id="concierge-heading">{{ cfg.concierge.heading }}</h2>
-          <p class="cs-prose cs-prose--wide">{{ cfg.concierge.lead }}</p>
-
-          <!-- Interactive WhatsApp Occasion Chips -->
-          <div class="cs-topic-selector" data-wa-concierge data-wa-number="{{ cfg.brand.whatsapp_number }}">
-            <p class="cs-topic-prompt">Select an occasion to pre-fill your WhatsApp brief:</p>
-            <div class="cs-topic-chips" role="group" aria-label="Enquiry Occasion">
-              {% for topic in cfg.concierge.topics %}
-              <button
-                type="button"
-                class="cs-topic-chip{% if forloop.first %} is-selected{% endif %}"
-                aria-pressed="{% if forloop.first %}true{% else %}false{% endif %}"
-                data-wa-chip
-                data-topic-label="{{ topic.label | escape }}"
-                data-wa-message="{{ topic.message | escape }}"
-              >
-                {{ topic.label }}
-              </button>
-              {% endfor %}
-            </div>
-
-            <div class="cs-concierge-actions">
-              <a
-                href="https://wa.me/{{ cfg.brand.whatsapp_number }}?text={{ wa_default }}"
-                target="_blank"
-                rel="noopener noreferrer"
-                class="cs-btn cs-btn-primary"
-                data-wa-cta
-              >
-                <span>{{ cfg.concierge.whatsapp_cta }}</span>
-                <span class="cs-btn-arrow" aria-hidden="true">&#8599;</span>
-              </a>
-              <a href="tel:{{ cfg.brand.phone_tel }}" class="cs-btn cs-btn-ghost">
-                <span>{{ cfg.concierge.call_cta }} &middot; {{ cfg.brand.phone_display }}</span>
-              </a>
-              <a href="mailto:{{ cfg.brand.email }}?subject=Banaras%20Wale%20Bhaiya%20%E2%80%94%202027%20Studio%20Enquiry" class="cs-btn cs-btn-ghost">
-                <span>{{ cfg.concierge.email_cta }}</span>
-              </a>
-            </div>
-          </div>
+      <dl class="cs-contact-directory">
+        <div class="cs-dir-row">
+          <dt>Telephone</dt>
+          <dd><a href="tel:{{ cfg.brand.phone_tel }}">{{ cfg.brand.phone_display }}</a></dd>
         </div>
-
-        <aside class="cs-directory" aria-label="Verified Studio Contact Details">
-          <dl class="cs-directory-list">
-            <div class="cs-dir-row">
-              <dt>Founder &amp; Leadership</dt>
-              <dd>{{ cfg.brand.founder }} (Founder) &amp; {{ cfg.brand.cofounder }} (Co-Founder)</dd>
-            </div>
-            <div class="cs-dir-row">
-              <dt>WhatsApp &amp; Telephone</dt>
-              <dd>
-                <a href="https://wa.me/{{ cfg.brand.whatsapp_number }}?text={{ wa_default }}" target="_blank" rel="noopener noreferrer">
-                  {{ cfg.brand.phone_display }} &#8599;
-                </a>
-              </dd>
-            </div>
-            <div class="cs-dir-row">
-              <dt>Official Correspondence</dt>
-              <dd>
-                <a href="mailto:{{ cfg.brand.email }}">{{ cfg.brand.email }}</a>
-              </dd>
-            </div>
-            <div class="cs-dir-row">
-              <dt>Instagram Journals</dt>
-              <dd class="cs-dir-links">
-                <a href="{{ cfg.brand.instagram_url }}" target="_blank" rel="noopener noreferrer">{{ cfg.brand.instagram_handle }} &#8599;</a>
-                <span aria-hidden="true">&middot;</span>
-                <a href="{{ cfg.brand.studio_url }}" target="_blank" rel="noopener noreferrer">{{ cfg.brand.studio_handle }} &#8599;</a>
-              </dd>
-            </div>
-            <div class="cs-dir-row">
-              <dt>Varanasi Studio</dt>
-              <dd>
-                <address class="cs-address">{{ cfg.brand.address_full }}</address>
-                <a href="{{ cfg.brand.maps_url }}" target="_blank" rel="noopener noreferrer" class="cs-map-link">
-                  Open in Google Maps &#8599;
-                </a>
-              </dd>
-            </div>
-          </dl>
-        </aside>
-      </div>
+        <div class="cs-dir-row">
+          <dt>Instagram</dt>
+          <dd class="cs-dir-links">
+            <a href="{{ cfg.brand.instagram_studio_url }}" target="_blank" rel="noopener noreferrer">{{ cfg.brand.instagram_studio_handle }} &#8599;</a>
+            <span aria-hidden="true">&middot;</span>
+            <a href="{{ cfg.brand.instagram_culture_url }}" target="_blank" rel="noopener noreferrer">{{ cfg.brand.instagram_culture_handle }} &#8599;</a>
+          </dd>
+        </div>
+        <div class="cs-dir-row">
+          <dt>Varanasi Studio</dt>
+          <dd>
+            <address class="cs-address">{{ cfg.brand.address_full }}</address>
+            <a href="{{ cfg.brand.maps_url }}" target="_blank" rel="noopener noreferrer" class="cs-map-link">View Location &#8599;</a>
+          </dd>
+        </div>
+      </dl>
     </div>
   </section>
 
@@ -749,20 +458,20 @@
   <div class="cs-container cs-footer-inner">
     <div class="cs-footer-brand">
       <svg class="cs-footer-seal" viewBox="0 0 64 64" width="44" height="44" aria-hidden="true">
-        <circle cx="32" cy="32" r="30" fill="#080706" stroke="#C4A265" stroke-width="1.15"/>
+        <circle cx="32" cy="32" r="30" fill="#070606" stroke="#C4A265" stroke-width="1.15"/>
         <circle cx="32" cy="32" r="24" fill="none" stroke="#C4A265" stroke-opacity="0.38" stroke-width="0.6"/>
         <text x="32" y="34.5" text-anchor="middle" fill="#F4EFE6" font-family="'Bodoni Moda', Georgia, serif" font-size="14.5" font-weight="500" letter-spacing="2.4">{{ cfg.brand.monogram }}</text>
         <text x="32" y="45" text-anchor="middle" fill="#C4A265" font-family="'Manrope', system-ui, sans-serif" font-size="4.4" font-weight="500" letter-spacing="1.8">VARANASI</text>
       </svg>
       <div>
-        <p class="cs-footer-title">{{ cfg.footer.line }}</p>
-        <p class="cs-footer-sub">{{ cfg.footer.note }}</p>
+        <p class="cs-footer-title">{{ cfg.footer.title }}</p>
+        <p class="cs-footer-sub">{{ cfg.footer.provenance }}</p>
       </div>
     </div>
 
     <div class="cs-footer-meta">
-      <p class="cs-footer-coords">{{ cfg.brand.coordinates }} &middot; {{ cfg.brand.city | upcase }}</p>
-      <p class="cs-footer-copy">&copy; {{ cfg.brand.copyright_years }} {{ cfg.brand.name }}. {{ cfg.brand.domain }}</p>
+      <p class="cs-footer-launch">{{ cfg.footer.subtitle }}</p>
+      <p class="cs-footer-copy">&copy; {{ cfg.brand.copyright_years }} {{ cfg.brand.name }} &middot; {{ cfg.brand.domain }}</p>
     </div>
   </div>
 </footer>

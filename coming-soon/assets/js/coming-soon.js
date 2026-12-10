@@ -1,7 +1,7 @@
 /**
- * BANARAS WALE BHAIYA — Luxury Coming Soon Motion & Interaction Controller
- * Zero external dependencies. Deterministic preloader choreography, smooth
- * showcase crossfades, discipline index, WhatsApp brief composer, and IST clock.
+ * PHOTO WALE BHAIYA — Launch Cinema Engine
+ * Isolated inside /coming-soon. Zero external dependencies.
+ * Orchestrates Optical Aperture Preloader, IST Chronograph, Bokeh Motes & Parallax.
  */
 (function () {
   "use strict";
@@ -13,8 +13,12 @@
     typeof window.matchMedia === "function" &&
     window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
+  function pad2(num) {
+    return num < 10 ? "0" + num : String(num);
+  }
+
   /* --------------------------------------------------------------------------
-     1. Cinematic Film-Opening Preloader
+     1. Optical Aperture & Vertical Cinema Shutter Preloader
      -------------------------------------------------------------------------- */
   var preloader = document.getElementById("cs-preloader");
   var skipBtn = document.getElementById("cs-skip-btn");
@@ -22,10 +26,6 @@
   var pctEl = document.getElementById("cs-preloader-pct");
   var dismissed = false;
   var progressRaf = 0;
-
-  function pad2(num) {
-    return num < 10 ? "0" + num : String(num);
-  }
 
   function setProgress(ratio) {
     var clamped = Math.max(0, Math.min(1, ratio));
@@ -47,7 +47,7 @@
 
     try {
       if (window.sessionStorage) {
-        sessionStorage.setItem("bwb_cs_intro_seen", "1");
+        sessionStorage.setItem("pwb_launch_intro_seen", "1");
       }
     } catch (err) {}
 
@@ -68,7 +68,7 @@
       root.classList.remove("has-cs-preloader");
       root.classList.add("is-cs-preloader-gone");
       if (preloader) preloader.setAttribute("aria-hidden", "true");
-    }, 920);
+    }, 940);
   }
 
   window.addEventListener("pageshow", function (ev) {
@@ -81,15 +81,14 @@
     dismissPreloader(true);
   } else {
     var startTs = performance.now ? performance.now() : Date.now();
-    var targetDuration = 1950;
+    var targetDuration = 2050;
     var assetsLoaded = false;
 
     function tickProgress(nowTs) {
       if (dismissed) return;
       var elapsed = (nowTs || (performance.now ? performance.now() : Date.now())) - startTs;
       var raw = Math.min(1, elapsed / targetDuration);
-      // Cubic ease-out so progress glides swiftly then eases smoothly into 100%
-      var eased = 1 - Math.pow(1 - raw, 3);
+      var eased = 0.55 * raw + 0.45 * (1 - Math.pow(1 - raw, 2));
       var cap = assetsLoaded ? eased : Math.min(0.92, eased);
       setProgress(cap);
       if (!dismissed && (elapsed < targetDuration || !assetsLoaded)) {
@@ -99,30 +98,25 @@
 
     progressRaf = window.requestAnimationFrame(tickProgress);
 
-    var heroImgs = Array.prototype.slice.call(
-      document.querySelectorAll(".cs-hero-bg-img, .cs-stage-slide.is-active img")
-    );
-    var imgReady = Promise.all(
-      heroImgs.map(function (img) {
-        if (!img || img.complete) return Promise.resolve();
-        return Promise.race([
+    var heroBg = document.querySelector(".cs-hero-bg-img");
+    var imgReady = !heroBg || heroBg.complete
+      ? Promise.resolve()
+      : Promise.race([
           new Promise(function (resolve) {
-            img.addEventListener("load", resolve, { once: true });
-            img.addEventListener("error", resolve, { once: true });
+            heroBg.addEventListener("load", resolve, { once: true });
+            heroBg.addEventListener("error", resolve, { once: true });
           }),
           new Promise(function (resolve) {
             window.setTimeout(resolve, 1100);
           })
         ]);
-      })
-    );
 
     var fontReady =
       document.fonts && document.fonts.ready
         ? Promise.race([
             document.fonts.ready.catch(function () {}),
             new Promise(function (resolve) {
-              window.setTimeout(resolve, 850);
+              window.setTimeout(resolve, 900);
             })
           ])
         : Promise.resolve();
@@ -139,13 +133,12 @@
       setProgress(1);
       window.setTimeout(function () {
         dismissPreloader(false);
-      }, 140);
+      }, 150);
     });
 
-    // Strict failsafe preventing infinite loading under any network condition
     window.setTimeout(function () {
       dismissPreloader(false);
-    }, 3400);
+    }, 3500);
 
     if (skipBtn) {
       skipBtn.addEventListener("click", function () {
@@ -161,166 +154,7 @@
   }
 
   /* --------------------------------------------------------------------------
-     2. Hero 4-Plate Curated Photographic Showcase
-     -------------------------------------------------------------------------- */
-  var showcase = document.querySelector("[data-hero-showcase]");
-  if (showcase) {
-    var slides = Array.prototype.slice.call(showcase.querySelectorAll("[data-hero-slide]"));
-    var tabs = Array.prototype.slice.call(showcase.querySelectorAll("[data-hero-tab]"));
-    var indexEl = showcase.querySelector("[data-hero-slide-index]");
-    var captionEl = showcase.querySelector("[data-hero-slide-caption]");
-    var activeHeroIdx = 0;
-    var heroInterval = 0;
-    var userPaused = false;
-
-    function activateHeroSlide(idx) {
-      if (!slides.length) return;
-      activeHeroIdx = (idx + slides.length) % slides.length;
-
-      slides.forEach(function (slide, i) {
-        var on = i === activeHeroIdx;
-        slide.classList.toggle("is-active", on);
-        slide.setAttribute("aria-hidden", on ? "false" : "true");
-      });
-
-      tabs.forEach(function (tab, i) {
-        var on = i === activeHeroIdx;
-        tab.classList.toggle("is-active", on);
-        tab.setAttribute("aria-selected", on ? "true" : "false");
-        if (on) {
-          if (indexEl) indexEl.textContent = tab.getAttribute("data-plate-index") || "";
-          if (captionEl) captionEl.textContent = tab.getAttribute("data-plate-caption") || "";
-        }
-      });
-    }
-
-    tabs.forEach(function (tab) {
-      tab.addEventListener("click", function () {
-        var idx = parseInt(tab.getAttribute("data-hero-tab") || "0", 10);
-        userPaused = true;
-        if (heroInterval) window.clearInterval(heroInterval);
-        activateHeroSlide(idx);
-      });
-    });
-
-    if (!reducedMotion && slides.length > 1) {
-      heroInterval = window.setInterval(function () {
-        if (!userPaused && !document.hidden) {
-          activateHeroSlide(activeHeroIdx + 1);
-        }
-      }, 5200);
-
-      showcase.addEventListener("mouseenter", function () {
-        userPaused = true;
-      });
-      showcase.addEventListener("mouseleave", function () {
-        userPaused = false;
-      });
-    }
-  }
-
-  /* --------------------------------------------------------------------------
-     3. Seven Disciplines Interactive Index & Concierge Topic Bridge
-     -------------------------------------------------------------------------- */
-  var discSection = document.querySelector("[data-disciplines]");
-  if (discSection) {
-    var discItems = Array.prototype.slice.call(discSection.querySelectorAll("[data-discipline-item]"));
-    var discSlides = Array.prototype.slice.call(discSection.querySelectorAll("[data-discipline-slide]"));
-    var discNumEl = discSection.querySelector("[data-discipline-preview-num]");
-    var discLabelEl = discSection.querySelector("[data-discipline-preview-label]");
-
-    function selectDiscipline(idx) {
-      discItems.forEach(function (item, i) {
-        var on = i === idx;
-        item.classList.toggle("is-active", on);
-        var btn = item.querySelector("[data-discipline-trigger]");
-        if (btn) btn.setAttribute("aria-expanded", on ? "true" : "false");
-
-        if (on) {
-          var num = item.querySelector(".cs-disc-num");
-          var title = item.querySelector(".cs-disc-title");
-          var tag = item.querySelector(".cs-disc-tagline");
-          if (discNumEl && num) {
-            discNumEl.textContent = num.textContent + " / " + pad2(discItems.length);
-          }
-          if (discLabelEl && title && tag) {
-            discLabelEl.textContent = title.textContent + " — " + tag.textContent;
-          }
-        }
-      });
-
-      discSlides.forEach(function (slide, i) {
-        slide.classList.toggle("is-active", i === idx);
-      });
-    }
-
-    discItems.forEach(function (item, idx) {
-      var trigger = item.querySelector("[data-discipline-trigger]");
-      if (trigger) {
-        trigger.addEventListener("click", function () {
-          selectDiscipline(idx);
-        });
-      }
-      item.addEventListener("mouseenter", function () {
-        if (window.innerWidth >= 1024) {
-          selectDiscipline(idx);
-        }
-      });
-    });
-  }
-
-  /* --------------------------------------------------------------------------
-     4. WhatsApp Concierge Occasion Composer
-     -------------------------------------------------------------------------- */
-  var waConcierge = document.querySelector("[data-wa-concierge]");
-  if (waConcierge) {
-    var waNumber = waConcierge.getAttribute("data-wa-number") || "916202031810";
-    var waChips = Array.prototype.slice.call(waConcierge.querySelectorAll("[data-wa-chip]"));
-    var waCta = waConcierge.querySelector("[data-wa-cta]");
-
-    function applyWaTopic(chip) {
-      if (!chip) return;
-      waChips.forEach(function (c) {
-        var on = c === chip;
-        c.classList.toggle("is-selected", on);
-        c.setAttribute("aria-pressed", on ? "true" : "false");
-      });
-      var message = chip.getAttribute("data-wa-message") || "";
-      if (waCta && message) {
-        waCta.setAttribute("href", "https://wa.me/" + waNumber + "?text=" + encodeURIComponent(message));
-      }
-    }
-
-    waChips.forEach(function (chip) {
-      chip.addEventListener("click", function () {
-        applyWaTopic(chip);
-      });
-    });
-
-    if (waChips.length) {
-      applyWaTopic(waChips[0]);
-    }
-
-    // Connect discipline "Enquire for ..." links directly to matching WhatsApp occasion
-    var topicLinks = Array.prototype.slice.call(document.querySelectorAll("[data-select-topic]"));
-    topicLinks.forEach(function (link) {
-      link.addEventListener("click", function () {
-        var topicName = (link.getAttribute("data-select-topic") || "").toLowerCase();
-        var match = waChips[0];
-        if (topicName.indexOf("couple") !== -1 || topicName.indexOf("editorial") !== -1) {
-          match = waChips[1] || waChips[0];
-        } else if (topicName.indexOf("film") !== -1) {
-          match = waChips[2] || waChips[0];
-        } else if (topicName.indexOf("celebration") !== -1) {
-          match = waChips[3] || waChips[0];
-        }
-        applyWaTopic(match);
-      });
-    });
-  }
-
-  /* --------------------------------------------------------------------------
-     5. Real-Time Countdown to 04 January 2027 — 00:00:00 IST (Asia/Kolkata)
+     2. Real-Time Countdown to 04 January 2027 — 12:00 AM IST (+05:30)
      -------------------------------------------------------------------------- */
   var countdownEl = document.getElementById("cs-countdown");
   if (countdownEl) {
@@ -328,6 +162,7 @@
     var targetEpoch = Date.parse(targetIso);
     var liveGrid = countdownEl.querySelector("[data-countdown-live]");
     var completeBox = countdownEl.querySelector("[data-countdown-complete]");
+    var sweepBar = countdownEl.querySelector("[data-chrono-sweep]");
     var prev = { days: "", hours: "", minutes: "", seconds: "" };
     var unitNodes = {
       days: countdownEl.querySelector('[data-unit="days"]'),
@@ -352,9 +187,11 @@
     function renderCountdown() {
       if (!Number.isFinite(targetEpoch)) return;
       var diffMs = targetEpoch - Date.now();
+
       if (diffMs <= 0) {
         if (liveGrid) liveGrid.hidden = true;
         if (completeBox) completeBox.hidden = false;
+        if (sweepBar) sweepBar.style.transform = "scaleX(1)";
         countdownEl.setAttribute("data-countdown-status", "complete");
         return;
       }
@@ -369,6 +206,11 @@
       updateUnit(unitNodes.hours, "hours", pad2(hours));
       updateUnit(unitNodes.minutes, "minutes", pad2(minutes));
       updateUnit(unitNodes.seconds, "seconds", pad2(seconds));
+
+      if (sweepBar) {
+        var progress = (60 - seconds) / 60;
+        sweepBar.style.transform = "scaleX(" + progress.toFixed(4) + ")";
+      }
     }
 
     renderCountdown();
@@ -381,7 +223,84 @@
   }
 
   /* --------------------------------------------------------------------------
-     6. Scroll Reveals, Header Elevation & Subtle GPU Parallax
+     3. Atmospheric Golden River-Light Bokeh Motes (Lightweight GPU Canvas)
+     -------------------------------------------------------------------------- */
+  var canvas = document.getElementById("cs-bokeh-canvas");
+  if (canvas && canvas.getContext && !reducedMotion) {
+    var ctx = canvas.getContext("2d");
+    var motes = [];
+    var cw = 0;
+    var ch = 0;
+    var dpr = 1;
+    var bokehRaf = 0;
+
+    function initCanvas() {
+      dpr = Math.min(window.devicePixelRatio || 1, 2);
+      cw = window.innerWidth;
+      ch = window.innerHeight;
+      canvas.width = Math.floor(cw * dpr);
+      canvas.height = Math.floor(ch * dpr);
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+      var count = cw < 680 ? 14 : 24;
+      motes = [];
+      for (var i = 0; i < count; i++) {
+        motes.push({
+          x: Math.random() * cw,
+          y: Math.random() * ch,
+          r: 1.2 + Math.random() * 2.6,
+          vy: -(0.12 + Math.random() * 0.24),
+          vx: (Math.random() - 0.5) * 0.14,
+          alpha: 0.08 + Math.random() * 0.22,
+          phase: Math.random() * Math.PI * 2
+        });
+      }
+    }
+
+    function drawBokeh() {
+      if (document.hidden) {
+        bokehRaf = window.requestAnimationFrame(drawBokeh);
+        return;
+      }
+      ctx.clearRect(0, 0, cw, ch);
+      for (var i = 0; i < motes.length; i++) {
+        var m = motes[i];
+        m.x += m.vx + Math.sin(m.phase) * 0.06;
+        m.y += m.vy;
+        m.phase += 0.012;
+
+        if (m.y < -10) {
+          m.y = ch + 10;
+          m.x = Math.random() * cw;
+        }
+        if (m.x < -10) m.x = cw + 10;
+        if (m.x > cw + 10) m.x = -10;
+
+        var pulseAlpha = m.alpha * (0.7 + 0.3 * Math.sin(m.phase));
+        var grad = ctx.createRadialGradient(m.x, m.y, 0, m.x, m.y, m.r * 3.2);
+        grad.addColorStop(0, "rgba(226, 197, 144, " + pulseAlpha.toFixed(3) + ")");
+        grad.addColorStop(1, "rgba(196, 162, 101, 0)");
+
+        ctx.fillStyle = grad;
+        ctx.beginPath();
+        ctx.arc(m.x, m.y, m.r * 3.2, 0, Math.PI * 2);
+        ctx.fill();
+      }
+      bokehRaf = window.requestAnimationFrame(drawBokeh);
+    }
+
+    initCanvas();
+    bokehRaf = window.requestAnimationFrame(drawBokeh);
+
+    var resizeTimer = 0;
+    window.addEventListener("resize", function () {
+      window.clearTimeout(resizeTimer);
+      resizeTimer = window.setTimeout(initCanvas, 200);
+    }, { passive: true });
+  }
+
+  /* --------------------------------------------------------------------------
+     4. Scroll Reveals, Header Elevation, Parallax & Optical Specular Beam
      -------------------------------------------------------------------------- */
   var revealNodes = Array.prototype.slice.call(document.querySelectorAll("[data-reveal]"));
   function revealNode(node) {
@@ -406,6 +325,16 @@
     revealNodes.forEach(function (node) {
       io.observe(node);
     });
+
+    // Guarantee all elements become revealed after initial entrance window or anchor jump
+    window.setTimeout(function () {
+      revealNodes.forEach(function (node) {
+        var r = node.getBoundingClientRect();
+        if (r.top <= (window.innerHeight || 900) * 1.15) {
+          revealNode(node);
+        }
+      });
+    }, 1500);
   }
 
   var topbar = document.getElementById("cs-topbar");
@@ -422,7 +351,6 @@
       topbar.classList.toggle("is-scrolled", y > 32);
     }
 
-    // Ensure any reveal block already scrolled into or above viewport becomes visible
     if (!reducedMotion && revealNodes.length) {
       revealNodes.forEach(function (node) {
         if (!node.classList.contains("is-revealed")) {
