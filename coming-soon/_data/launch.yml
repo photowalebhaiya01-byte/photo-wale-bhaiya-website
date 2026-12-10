@@ -1,9 +1,8 @@
 # ==============================================================================
-# BANARAS WALE BHAIYA — Temporary Production Coming Soon Configuration
+# BANARAS WALE BHAIYA — Luxury Coming Soon Experience Data
+# Isolated entirely inside /coming-soon. Every fact, handle, address & asset
+# verified against official studio records.
 # ==============================================================================
-# Isolated entirely inside /coming-soon and never loaded by the local studio
-# build. Replace portrait images in /coming-soon/assets/images/leadership/ and
-# update image_base / width / height below if higher-resolution files are supplied.
 
 brand:
   name: "BANARAS WALE BHAIYA"
@@ -11,13 +10,23 @@ brand:
   provenance_line: "A House of Photo Wale Bhaiya · Varanasi"
   monogram: "PWB"
   domain: "banaraswalebhaiya.com"
+  url: "https://banaraswalebhaiya.com/"
+  founder: "Vishal Kumar"
+  cofounder: "Vinay Maurya"
   city: "Varanasi"
   region: "Uttar Pradesh"
   country: "India"
-  locality: "Sigra · Varanasi"
-  coordinates: "25.3176° N · 82.9739° E"
+  locality: "Vaishnav Nagar Colony, Bhagwanpur, Lanka"
+  address_short: "Vaishnav Nagar Colony, Bhagwanpur, Lanka, Varanasi – 221005"
+  address_full: "House No. 100, Vaishnav Nagar Colony, Bhagwanpur, Lanka, Varanasi, Uttar Pradesh – 221005, India"
+  maps_url: "https://www.google.com/maps/search/?api=1&query=House+No.+100+Vaishnav+Nagar+Colony+Bhagwanpur+Lanka+Varanasi+Uttar+Pradesh+221005+India"
+  coordinates: "25.2764° N · 82.9913° E"
   devanagari_mark: "काशी से विश्व तक"
-  tagline: "Where Faith Meets Timeless Beauty"
+  tagline: "Every Story Deserves to Be Timeless"
+  phone_display: "+91 6202031810"
+  phone_tel: "+916202031810"
+  whatsapp_number: "916202031810"
+  whatsapp_default_text: "Namaste Vishal ji, I visited banaraswalebhaiya.com and would like to enquire about photography & cinematography availability for [Celebration / Dates]."
   instagram_handle: "@banaraswalebhaiya_"
   instagram_url: "https://www.instagram.com/banaraswalebhaiya_/"
   studio_handle: "@photowalebhaiya_01"
@@ -26,137 +35,237 @@ brand:
   copyright_years: "2026–2027"
 
 seo:
-  title: "BANARAS WALE BHAIYA — The Grand Digital Launch · 04 January 2027"
-  description: "Banaras Wale Bhaiya — A House of Photo Wale Bhaiya, Varanasi. Something extraordinary is coming. The Grand Digital Launch arrives 04 January 2027 (00:00:00 IST)."
+  title: "BANARAS WALE BHAIYA — Photography & Cinematography Studio | Varanasi"
+  description: "An artistic world of timeless celebrations, cinematic storytelling, and unforgettable moments is coming to life in the heart of Varanasi. Founded by Vishal Kumar."
   og_image: "/assets/images/og-cover.jpg"
 
 preloader:
-  eyebrow: "Official Digital Unveiling · Kashi"
+  kicker: "Varanasi · Uttar Pradesh · India"
   title: "BANARAS WALE BHAIYA"
-  provenance: "A House of Photo Wale Bhaiya · Est. Varanasi"
-  portrait_label: "Vishal Kumar · Founder"
-  skip_label: "Enter Experience"
+  descriptor: "Photography & Cinematography Studio"
+  founder_line: "Founded by Vishal Kumar"
+  progress_label: "Preparing the Canvas"
+  skip_label: "Enter"
 
 hero:
-  act_label: "Premier Monograph · Launch Campaign"
-  title: "BANARAS WALE BHAIYA"
-  provenance: "A House of Photo Wale Bhaiya · Est. Varanasi"
-  statement: "A NEW CHAPTER IS ABOUT TO BEGIN."
-  substatement: "Something extraordinary is coming."
-  body: "An exclusive new digital experience is being prepared."
-  launch_kicker: "THE GRAND DIGITAL LAUNCH"
-  launch_date: "04 JANUARY 2027"
-  launch_time_note: "00:00:00 IST · Asia/Kolkata"
-  cta_countdown: "Follow the Countdown"
-  cta_story: "Read the Campaign"
-  portrait_plate: "Plate 01 · Vishal Kumar · Founder"
-  portrait_caption: "Honoured at U.P. Creators Impact Summit 2026"
+  eyebrow: "Photography & Cinematography · Varanasi, India"
+  headline_line_1: "Every Story Deserves"
+  headline_line_2: "to Be"
+  headline_emphasis: "Timeless."
+  body: "An artistic world of timeless celebrations, cinematic storytelling, and unforgettable moments is coming to life in the heart of Varanasi."
+  identity_items:
+    - label: "Studio"
+      value: "BANARAS WALE BHAIYA"
+    - label: "Discipline"
+      value: "Photography & Cinematography"
+    - label: "Founder"
+      value: "Vishal Kumar"
+  cta_primary: "Private Enquiries"
+  cta_secondary: "Explore the Vision"
+  launch_stamp: "Official Digital Unveiling · 04 January 2027"
+  gallery_plates:
+    - index: "01"
+      slug: "mandap-jasmine-brass"
+      short_label: "Mandap"
+      caption: "Sacred Mandap · Jasmine, Brass & Banarasi Silk"
+      alt: "Sacred wedding mandap draped with ivory silk, jasmine-marigold garlands, brass kalash, and flickering earthen diyas"
+    - index: "02"
+      slug: "banarasi-silk-diya"
+      short_label: "Bridal Zari"
+      caption: "Heirloom Weave · Crimson Zari & Earthen Flame"
+      alt: "Crimson Banarasi zari silk border resting beside a glowing brass diya and marigold petals on carved dark stone"
+    - index: "03"
+      slug: "varanasi-courtyard-arch"
+      short_label: "Courtyard"
+      caption: "Haveli Architecture · Golden Morning Shafts"
+      alt: "Golden dawn sunbeams pouring through carved sandstone courtyard arches over scattered rose petals"
+    - index: "04"
+      slug: "camera-craft-study"
+      short_label: "Atelier"
+      caption: "The Craft · Rangefinder Optics on Handloom Zari"
+      alt: "Matte black rangefinder camera resting on antique gold zari textile beside cotton deckle paper"
 
-act_brand:
-  roman: "ACT I"
-  eyebrow: "The Brand Identity"
-  heading: "Born on the Ghats of Kashi. Built for Timeless Witnessing."
-  lead: "Before a single frame is released, there is the promise that shaped it: honouring Banaras with unhurried composition, reverent light, and stories that outlive the moment."
-  house_note: "Founded in Varanasi, BANARAS WALE BHAIYA (@banaraswalebhaiya_) unites one of Kashi's most evocative cultural storytelling voices—followed by 35,000+ viewers across 829+ visual chronicles—with the commissioned craft house PHOTO WALE BHAIYA (@photowalebhaiya_01)."
-  emblem_alt: "Official Banaras Wale Bhaiya and Photo Wale Bhaiya illustrated brand crest reading Where Faith Meets Timeless Beauty"
-  emblem_caption: "Archive Crest · Banaras Wale Bhaiya & Photo Wale Bhaiya"
-  stats:
+manifesto:
+  roman: "I"
+  eyebrow: "The Vision"
+  heading: "Something Extraordinary Is Being Framed."
+  lead: "Rooted along the riverbanks of Kashi and stewarded personally from our studio in Lanka, Varanasi, BANARAS WALE BHAIYA is crafting a refined digital flagship worthy of the celebrations we preserve."
+  body: "Uniting the cultural storytelling voice of @banaraswalebhaiya_—followed by over 35,000 admirers across 829 published chronicles—with the commissioned wedding and editorial cinema of PHOTO WALE BHAIYA (@photowalebhaiya_01), our upcoming home brings unhurried visual artistry together under one roof."
+  quote: "Varanasi does not reward haste. When dawn touches the sandstone, the river teaches you patience—and the lens learns to listen before it speaks."
+  quote_author: "Vishal Kumar · Founder & Creative Director"
+  image_slug: "varanasi-ghats-dawn"
+  image_alt: "Golden sunrise mist floating over ancient sandstone ghats and a solitary wooden boat on the Ganga in Varanasi"
+  image_caption: "Subah-e-Banaras · Dawn Mist & Sandstone Heritage, Varanasi"
+  metrics:
     - value: "35,000+"
-      label: "Cultural Community"
+      label: "Cultural Admirers"
     - value: "829+"
-      label: "Curated Stories"
-    - value: "2027"
-      label: "New Digital House"
+      label: "Kashi Chronicles"
+    - value: "04 Jan 2027"
+      label: "Digital Unveiling"
 
-act_face:
-  roman: "ACT II"
-  eyebrow: "The Founder · Vishal Kumar"
-  heading: "Real Eyes Behind Every Frame."
-  quote: "Varanasi does not reward haste. When dawn arrives on the river, the stone teaches you patience—and the camera learns to listen before it speaks."
-  body: "At the heart of Banaras Wale Bhaiya is Vishal Kumar—whose lens turned morning walks along the ghats into an enduring visual chronicle. Recognised at the Uttar Pradesh Creators Impact Summit 2026 alongside co-founder Vinay Maurya, this next chapter translates years of lived storytelling into an international-calibre digital home."
-  folio_alt: "Handcrafted cream linen archival folio embossed PHOTO WALE BHAIYA VARANASI resting on dark natural stone"
-  folio_caption: "Studio Monograph · Varanasi"
-
-act_anticipation:
-  roman: "ACT III"
-  eyebrow: "The Anticipation"
-  heading: "Quietly Composed Behind Closed Doors."
-  lead: "Our private atelier remains offline while every detail of the upcoming flagship undergoes deliberate craft and curation."
-  pillars:
+disciplines:
+  roman: "II"
+  eyebrow: "Craft & Specializations"
+  heading: "Seven Disciplines in Quiet Preparation"
+  lead: "Private commissions remain open ahead of our digital unveiling—each guided by honest natural light, emotional restraint, and enduring colour."
+  items:
     - number: "01"
-      title: "Sacred Light & Living Heritage"
-      detail: "Editorial storytelling steeped in Kashi's architecture, dawn rituals, and human stillness."
+      title: "Wedding Photography"
+      tagline: "Heirloom Multi-Day Chronicles"
+      detail: "Unscripted emotional storytelling across Haldi courtyards, twilight rituals, sacred phere, and timeless family portraits."
+      image_slug: "mandap-jasmine-brass"
+      image_w: 896
+      image_h: 1200
+      image_alt: "Sacred wedding mandap with ivory silk, jasmine garlands, brass kalash, and diyas"
+      wa_topic: "Wedding Photography"
     - number: "02"
-      title: "Dual-House Visual Architecture"
-      detail: "Bringing @banaraswalebhaiya_ and the bespoke commissions of Photo Wale Bhaiya under one unified sanctuary."
+      title: "Pre-Wedding Photography"
+      tagline: "Dawn Boats & Heritage Palaces"
+      detail: "Unhurried morning journeys along the ghats of Varanasi, sunlit sandstone arches, and intimate visual narratives before the wedding rush."
+      image_slug: "varanasi-ghats-dawn"
+      image_w: 1376
+      image_h: 768
+      image_alt: "Wooden rowboat on calm morning mist along historic Varanasi sandstone ghats"
+      wa_topic: "Pre-Wedding Photography"
     - number: "03"
-      title: "Curated Flagship Experience"
-      detail: "A serene, collector-grade digital destination opening publicly on 04 January 2027."
+      title: "Wedding Cinematography"
+      tagline: "Anamorphic Color & Live Vows"
+      detail: "Poetic moving pictures weaving real mantras, shehnai, ambient footsteps, and atmospheric light into films that deepen over decades."
+      image_slug: "ganga-twilight-diyas"
+      image_w: 1376
+      image_h: 768
+      image_alt: "Twilight brass oil lamps glowing along stone ghat steps with floating marigold garlands"
+      wa_topic: "Wedding Cinematography"
+    - number: "04"
+      title: "Couple Photography"
+      tagline: "Quiet Chemistry & Natural Poise"
+      detail: "Intimate golden-hour portraits capturing unforced tenderness, architectural depth, and honest human connection."
+      image_slug: "varanasi-courtyard-arch"
+      image_w: 896
+      image_h: 1200
+      image_alt: "Golden light filtering through heritage sandstone courtyard arches with rose petals"
+      wa_topic: "Couple Photography"
+    - number: "05"
+      title: "Editorial Photography"
+      tagline: "Fine-Art Portraiture & Textile Craft"
+      detail: "Magazine-calibre compositions sculpted with directional daylight, Banarasi handloom textures, and refined styling."
+      image_slug: "camera-craft-study"
+      image_w: 896
+      image_h: 1200
+      image_alt: "Rangefinder camera placed on Banarasi gold zari silk beside handmade cotton stationery"
+      wa_topic: "Editorial Photography"
+    - number: "06"
+      title: "Cinematic Films"
+      tagline: "Narrative Motion & Soundscape"
+      detail: "Bespoke visual essays, Kashi cultural reels, and milestone films shaped with deliberate pacing and cinema-grade optics."
+      image_slug: "cinema-lens-study"
+      image_w: 1376
+      image_h: 923
+      image_alt: "Cinema camera rig with vintage 35mm film reels in warm carved jali window light"
+      wa_topic: "Cinematic Films"
+    - number: "07"
+      title: "Celebration Photography"
+      tagline: "Milestones, Anniversaries & Rituals"
+      detail: "Warm documentary presence for family milestones, intimate anniversaries, auspicious pujas, and joyous gatherings."
+      image_slug: "banarasi-silk-diya"
+      image_w: 896
+      image_h: 1200
+      image_alt: "Crimson Banarasi silk border illuminated by a warm brass oil lamp and marigold petals"
+      wa_topic: "Celebration Photography"
 
-countdown:
-  roman: "ACT IV"
-  eyebrow: "04 January 2027 · 00:00:00 IST"
-  heading: "Counting Every Second to Dawn."
-  subcopy: "Precision Synchronised to India Standard Time (Asia/Kolkata)"
-  target_iso: "2027-01-04T00:00:00+05:30"
-  complete_eyebrow: "04 January 2027 · Zero Hour Reached"
-  complete_heading: "The Grand Digital Launch Date Has Arrived."
-  complete_body: "04 January 2027 (00:00:00 IST) is now here. The public unveiling of Banaras Wale Bhaiya is ready for release."
-  labels:
-    days: "Days"
-    hours: "Hours"
-    minutes: "Minutes"
-    seconds: "Seconds"
+anthology:
+  roman: "III"
+  eyebrow: "Tactile Craft"
+  heading: "Built to Outlive Screens."
+  lead: "From hand-bound linen monographs to anamorphic cinema grading, every commission is conceived as a physical and visual heirloom."
+  plates:
+    - slug: "heirloom-linen-album"
+      width: 1376
+      height: 768
+      title: "The Linen Monograph"
+      subtitle: "Embossed ivory linen volumes and obsidian keepsake boxes prepared for generations."
+      alt: "Handcrafted ivory linen album embossed PHOTO WALE BHAIYA VARANASI beside a dark obsidian keepsake box"
+    - slug: "cinema-lens-study"
+      width: 1376
+      height: 923
+      title: "Cinema Glass & Pacing"
+      subtitle: "Anamorphic optics, natural cadence, and unhurried storytelling in every frame."
+      alt: "Cinema camera with vintage film reels in carved stone jali sunlight"
+    - slug: "ganga-twilight-diyas"
+      width: 1376
+      height: 768
+      title: "Kashi at Blue Hour"
+      subtitle: "Brass lamps along ancient steps where stillness, ritual, and memory converge."
+      alt: "Evening earthen brass diyas along Varanasi ghats at twilight with floating marigold garlands"
 
-act_people:
-  roman: "ACT V"
-  eyebrow: "The People"
-  heading: "The Leadership Shaping the Next Chapter."
-  lead: "Every frame carries the signature of the two creators who built the house from Varanasi outward."
+leadership:
+  roman: "IV"
+  eyebrow: "Leadership & Provenance"
+  heading: "The Stewards Behind the Lens"
+  lead: "Founded in Varanasi by Vishal Kumar and co-stewarded with Vinay Maurya—uniting artistic intimacy with disciplined production across India."
+  emblem_alt: "Official Banaras Wale Bhaiya and Photo Wale Bhaiya illustrated brand crest reading Where Faith Meets Timeless Beauty"
+  emblem_caption: "Official House Crest · @banaraswalebhaiya_ & @photowalebhaiya_01"
   leaders:
     - id: "vishal-kumar"
-      plate: "Portrait 01"
+      index: "01"
       name: "Vishal Kumar"
-      role: "Founder & Creative Director"
+      role: "Founder & Lead Creative Director"
+      honour: "Certificate of Appreciation · U.P. Creators Impact Summit 2026"
+      bio: "Principal photographer and visual director of Banaras Wale Bhaiya and Photo Wale Bhaiya—renowned for atmospheric storytelling rooted in Kashi's mornings, sacred traditions, and deeply human portraiture."
       handles: "@banaraswalebhaiya_ · @photowalebhaiya_01"
-      honour: "U.P. Creators Impact Summit 2026 Honouree"
-      bio: "Founder and principal visual voice of Banaras Wale Bhaiya and Photo Wale Bhaiya. Known for atmospheric storytelling rooted in Kashi's sacred architecture, riverscapes, and quiet human portraiture."
       image_base: "/assets/images/leadership/vishal-kumar-founder"
       image_small_w: 270
       image_full_w: 406
       width: 406
       height: 545
       object_pos: "58% 20%"
-      initials: "VK"
-      alt: "Authentic portrait of Founder Vishal Kumar holding his U.P. Creators Impact Summit 2026 Certificate of Appreciation"
+      alt: "Vishal Kumar, Founder of Banaras Wale Bhaiya and Photo Wale Bhaiya, holding his U.P. Creators Impact Summit 2026 Certificate of Appreciation"
     - id: "vinay-maurya"
-      plate: "Portrait 02"
+      index: "02"
       name: "Vinay Maurya"
       role: "Co-Founder & Director of Operations"
-      handles: "Banaras Wale Bhaiya · Photo Wale Bhaiya"
-      honour: "U.P. Creators Impact Summit 2026 Honouree"
-      bio: "Co-founder guiding production architecture, cultural direction, and client stewardship—ensuring every commission and digital release meets disciplined editorial standards."
+      honour: "Certificate of Appreciation · U.P. Creators Impact Summit 2026"
+      bio: "Co-Founder guiding multi-day wedding logistics, venue choreography, crew readiness, and attentive client hospitality from initial consultation to archival handover."
+      handles: "Lanka, Varanasi · Pan-India Commissions"
       image_base: "/assets/images/leadership/vinay-maurya-cofounder"
       image_small_w: 392
       image_full_w: 783
       width: 783
       height: 952
       object_pos: "62% 18%"
-      initials: "VM"
-      alt: "Authentic portrait of Co-Founder Vinay Maurya holding his U.P. Creators Impact Summit 2026 Certificate of Appreciation"
+      alt: "Vinay Maurya, Co-Founder of Banaras Wale Bhaiya and Photo Wale Bhaiya, holding his U.P. Creators Impact Summit 2026 Certificate of Appreciation"
 
-act_announcement:
-  roman: "ACT VI"
-  eyebrow: "The Grand Announcement"
-  heading: "04 January 2027."
-  subheading: "BANARAS WALE BHAIYA RETURNS TO THE LIGHT."
-  body: "While the public experience awaits midnight IST on 04 January 2027, private correspondence and selected 2027 booking inquiries remain open directly with our Varanasi studio."
-  note: "Official Channels Only · Public Site Temporarily Held During Production Transition"
-  email_cta: "Write to Studio Concierge"
-  ig_cta: "Follow @banaraswalebhaiya_"
-  studio_cta: "Visit @photowalebhaiya_01"
+countdown:
+  eyebrow: "Launch Horizon · 04 January 2027 · 00:00:00 IST"
+  heading: "Unveiling the New Digital House"
+  target_iso: "2027-01-04T00:00:00+05:30"
+  complete_heading: "The New Digital House Has Arrived."
+  complete_body: "04 January 2027 (00:00:00 IST) has arrived. Our full showcase is ready for release."
+  labels:
+    days: "Days"
+    hours: "Hours"
+    minutes: "Minutes"
+    seconds: "Seconds"
+
+concierge:
+  roman: "V"
+  eyebrow: "Private Studio Desk"
+  heading: "Reserve 2027 Dates & Private Consultations"
+  lead: "While our complete portfolio experience undergoes final curation ahead of launch, our studio desk remains personally available for wedding, pre-wedding, couple, and editorial enquiries."
+  topics:
+    - label: "Wedding & Pre-Wedding"
+      message: "Namaste Vishal ji, I visited banaraswalebhaiya.com and would like to enquire about Wedding / Pre-Wedding photography & cinematography availability for [Dates / Venue]."
+    - label: "Couple & Editorial"
+      message: "Namaste Vishal ji, I visited banaraswalebhaiya.com and would like to schedule a Couple / Editorial photography session in Varanasi around [Preferred Dates]."
+    - label: "Cinematic Films"
+      message: "Namaste Vishal ji, I visited banaraswalebhaiya.com and would like to discuss a Cinematic Film commission for [Occasion / Dates]."
+    - label: "Celebration Shoot"
+      message: "Namaste Vishal ji, I visited banaraswalebhaiya.com and would like to enquire about Celebration photography coverage on [Date / Location]."
+  whatsapp_cta: "Continue on WhatsApp"
+  call_cta: "Call Studio Desk"
+  email_cta: "Write via Email"
 
 footer:
   line: "BANARAS WALE BHAIYA — A House of PHOTO WALE BHAIYA"
-  place: "Sigra, Varanasi · Uttar Pradesh, India"
-  status: "Launching 04 January 2027 (00:00:00 IST)"
+  note: "Photography & Cinematography Studio · Founded by Vishal Kumar · Varanasi, Uttar Pradesh, India"

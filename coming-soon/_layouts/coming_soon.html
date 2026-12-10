@@ -7,14 +7,16 @@
   <title>{{ page.title | default: cfg.seo.title }}</title>
   <meta name="description" content="{{ page.description | default: cfg.seo.description }}">
   <meta name="robots" content="{{ site.seo_robots | default: 'noindex, nofollow' }}">
-  <meta name="theme-color" content="#070606">
+  <meta name="theme-color" content="#060505">
   <meta name="color-scheme" content="dark">
+  <meta name="format-detection" content="telephone=yes">
+  <link rel="canonical" href="{{ site.url }}/">
 
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="{{ cfg.brand.name }}">
   <meta property="og:title" content="{{ page.title | default: cfg.seo.title }}">
   <meta property="og:description" content="{{ page.description | default: cfg.seo.description }}">
-  <meta property="og:url" content="{{ site.url }}">
+  <meta property="og:url" content="{{ site.url }}/">
   <meta property="og:image" content="{{ site.url }}{{ cfg.seo.og_image }}">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="{{ page.title | default: cfg.seo.title }}">
@@ -22,36 +24,74 @@
   <meta name="twitter:image" content="{{ site.url }}{{ cfg.seo.og_image }}">
 
   <link rel="icon" type="image/svg+xml" href="{{ '/assets/images/favicon.svg' | relative_url }}">
-  <link rel="icon" type="image/png" href="{{ '/assets/images/favicon.png' | relative_url }}">
+  <link rel="alternate icon" type="image/png" href="{{ '/assets/images/favicon.png' | relative_url }}">
   <link rel="apple-touch-icon" href="{{ '/assets/images/favicon.png' | relative_url }}">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "PhotographyStudio",
+    "name": {{ cfg.brand.name | jsonify }},
+    "alternateName": {{ cfg.brand.parent_house | jsonify }},
+    "url": {{ cfg.brand.url | jsonify }},
+    "description": {{ cfg.seo.description | jsonify }},
+    "founder": {
+      "@type": "Person",
+      "name": {{ cfg.brand.founder | jsonify }}
+    },
+    "telephone": {{ cfg.brand.phone_display | jsonify }},
+    "email": {{ cfg.brand.email | jsonify }},
+    "address": {
+      "@type": "PostalAddress",
+      "streetAddress": "House No. 100, Vaishnav Nagar Colony, Bhagwanpur, Lanka",
+      "addressLocality": "Varanasi",
+      "addressRegion": "Uttar Pradesh",
+      "postalCode": "221005",
+      "addressCountry": "IN"
+    },
+    "sameAs": [
+      {{ cfg.brand.instagram_url | jsonify }},
+      {{ cfg.brand.studio_url | jsonify }}
+    ]
+  }
+  </script>
 
   <script>
     (function () {
       try {
         var root = document.documentElement;
+        var navEntries = window.performance && window.performance.getEntriesByType
+          ? window.performance.getEntriesByType("navigation")
+          : [];
+        var navType = navEntries && navEntries[0] ? navEntries[0].type : "";
+        var seen = false;
+        try {
+          seen = window.sessionStorage && sessionStorage.getItem("bwb_cs_intro_seen") === "1";
+        } catch (err) {}
         var reduced = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-        if (!reduced) {
+
+        if (!reduced && (!seen || navType === "reload")) {
           root.classList.add("has-cs-preloader");
           window.setTimeout(function () {
             if (!root.classList.contains("cs-js-ready")) {
               root.classList.remove("has-cs-preloader");
               root.classList.add("is-cs-preloader-done", "is-cs-preloader-gone", "is-cs-hero-ready");
             }
-          }, 4200);
+          }, 3900);
         } else {
           root.classList.add("is-cs-preloader-done", "is-cs-preloader-gone", "is-cs-hero-ready");
         }
-      } catch (e) {}
+      } catch (e) {
+        document.documentElement.classList.add("is-cs-preloader-done", "is-cs-preloader-gone", "is-cs-hero-ready");
+      }
     })();
   </script>
 
-  <link rel="stylesheet" href="{{ '/assets/css/coming-soon.css' | relative_url }}">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..600;1,6..96,400..500&family=Manrope:wght@300;400;500;600&family=Noto+Serif+Devanagari:wght@400;500&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
-  <noscript>
-    <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..600;1,6..96,400..500&family=Manrope:wght@300;400;500;600&family=Noto+Serif+Devanagari:wght@400;500&display=swap" rel="stylesheet">
-  </noscript>
+  <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..600;1,6..96,400..500&family=Manrope:wght@300;400;500;600&family=Noto+Serif+Devanagari:wght@400;500&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="{{ '/assets/css/coming-soon.css' | relative_url }}">
 </head>
 <body class="cs-body">
   {{ content }}
