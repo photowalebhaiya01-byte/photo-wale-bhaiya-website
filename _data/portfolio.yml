@@ -1,0 +1,260 @@
+# ==============================================================================
+# PHOTO WALE BHAIYA — Multi-Facet Portfolio Discovery & Provenance Catalog
+# Strictly distinguishes Real Documentary & Studio Photos from Visual Studies.
+# ==============================================================================
+
+eyebrow: "Visual Archive · Varanasi & India"
+headline: "Curated Plates, Real Studio Proof & Visual Craft Studies"
+lead: >-
+  Filter by photography discipline, source provenance, aspect orientation, or keyword.
+  Click any plate to inspect it full-screen with zoom loupe, keyboard arrows, or touch swipe.
+  Full unwatermarked private wedding galleries are shared directly during WhatsApp consultations.
+
+categories:
+  - id: "all"
+    label: "All Plates"
+  - id: "weddings"
+    label: "Weddings & Rituals"
+  - id: "varanasi"
+    label: "Varanasi & Travel"
+  - id: "cinema"
+    label: "Cinema & Optics"
+  - id: "studio-people"
+    label: "Studio & Leadership"
+
+provenance_filters:
+  - id: "all"
+    label: "All Sources"
+  - id: "documentary"
+    label: "Real Studio & Leadership Only"
+  - id: "study"
+    label: "Editorial & Cultural Plates"
+
+items:
+  - id: "plate-mandap"
+    order: 1
+    category: "weddings"
+    category_label: "Weddings & Pujas"
+    provenance: "study"
+    provenance_label: "Editorial Craft Study"
+    orientation: "portrait"
+    folder: "brand"
+    slug: "mandap-jasmine-brass"
+    width: 896
+    height: 1200
+    ratio_class: "ratio-4-5"
+    featured_home: true
+    title: "Sacred Mandap · Jasmine, Brass & Silk"
+    caption: "Carved stone mandap corner draped in Banarasi ivory silk, fresh mogra-marigold garlands, engraved brass kalash, and flickering earthen diyas."
+    location: "Varanasi Heritage Mandap Study"
+    book_slug: "wedding-photography-cinematography"
+    keywords: "wedding mandap jasmine mogra marigold kalash puja griha pravesh silk heritage ritual"
+
+  - id: "plate-ghats-dawn"
+    order: 2
+    category: "varanasi"
+    category_label: "Varanasi & Pre-Wedding"
+    provenance: "study"
+    provenance_label: "Varanasi Light Study"
+    orientation: "landscape"
+    folder: "brand"
+    slug: "varanasi-ghats-dawn"
+    width: 1376
+    height: 768
+    ratio_class: "ratio-3-2"
+    featured_home: true
+    title: "Subah-e-Banaras · First Boat Off Dawn"
+    caption: "Morning river mist gliding past southern sandstone ghats and an unhurried wooden rowboat at first sunrise light."
+    location: "Assi & Southern Ghats"
+    book_slug: "tourist-travel-photography"
+    keywords: "varanasi kashi banaras boat assi ghat sunrise dawn tourist travel prewedding couple"
+
+  - id: "plate-studio-desk"
+    order: 3
+    category: "studio-people"
+    category_label: "Actual Studio & Gear"
+    provenance: "documentary"
+    provenance_label: "Real Studio Documentation"
+    orientation: "landscape"
+    folder: "studio"
+    slug: "studio-workstation-wide"
+    width: 1600
+    height: 1013
+    ratio_class: "ratio-3-2"
+    featured_home: true
+    title: "Lanka Studio Workbench, Sony α7 & DJI Ronin"
+    caption: "Genuine photograph of our Varanasi headquarters: Sony α7 mirrorless body, Nikon rig mounted on DJI Ronin gimbal, editing monitor, and 2026 Creator Summit + Starlight Night Certificates."
+    location: "Bhagwanpur, Lanka Studio"
+    book_slug: "custom-photoshoot"
+    keywords: "real studio workbench camera sony nikon dji ronin gimbal certificate starlight summit lanka bhagwanpur"
+
+  - id: "plate-banarasi-silk"
+    order: 4
+    category: "weddings"
+    category_label: "Bridal & Textile Detail"
+    provenance: "study"
+    provenance_label: "Editorial Craft Study"
+    orientation: "portrait"
+    folder: "brand"
+    slug: "banarasi-silk-diya"
+    width: 896
+    height: 1200
+    ratio_class: "ratio-4-5"
+    featured_home: true
+    title: "Crimson Banarasi Zari & Flame"
+    caption: "Handloom Banarasi crimson zari silk beside a hammered brass diya and saffron petals under candlelit balance."
+    location: "Varanasi Bridal Prep Study"
+    book_slug: "wedding-photography-cinematography"
+    keywords: "bridal banarasi silk saree textile jewellery diya wedding preparation haldi pheras"
+
+  - id: "plate-courtyard"
+    order: 5
+    category: "varanasi"
+    category_label: "Couples & Havelis"
+    provenance: "study"
+    provenance_label: "Architectural Light Study"
+    orientation: "portrait"
+    folder: "brand"
+    slug: "varanasi-courtyard-arch"
+    width: 896
+    height: 1200
+    ratio_class: "ratio-4-5"
+    featured_home: true
+    title: "Haveli Arches & Morning Sunbeams"
+    caption: "Warm morning rays filtering through carved sandstone arches onto scattered rose petals for quiet couple and portrait sessions."
+    location: "Heritage Haveli Courtyard"
+    book_slug: "personal-couple-photoshoot"
+    keywords: "haveli sandstone arch sunlight rose petals couple portrait prewedding maternity morning"
+
+  - id: "plate-twilight-diyas"
+    order: 6
+    category: "varanasi"
+    category_label: "Twilight & Aarti"
+    provenance: "study"
+    provenance_label: "Varanasi Light Study"
+    orientation: "landscape"
+    folder: "brand"
+    slug: "ganga-twilight-diyas"
+    width: 1376
+    height: 768
+    ratio_class: "ratio-3-2"
+    featured_home: true
+    title: "Sandhya Blue Hour Along the Steps"
+    caption: "Earthen diyas shimmering along Kashi stone ghat stairs during evening devotional blue hour."
+    location: "Dashashwamedh Precinct"
+    book_slug: "events-special-occasions"
+    keywords: "aarti diya twilight dusk ganga blue hour festival ghat dev deepawali travel events"
+
+  - id: "plate-vishal-founder"
+    order: 7
+    category: "studio-people"
+    category_label: "Founder Portrait"
+    provenance: "documentary"
+    provenance_label: "Real Founder Documentation"
+    orientation: "portrait"
+    folder: "brand"
+    slug: "vishal-kumar-founder"
+    width: 406
+    height: 545
+    ratio_class: "ratio-4-5"
+    featured_home: false
+    title: "Vishal Kumar · Founder & Creative Director"
+    caption: "Authentic portrait of Founder Vishal Kumar with his Certificate of Appreciation from the Uttar Pradesh Creators Impact Summit 2026."
+    location: "U.P. Creators Impact Summit 2026"
+    book_slug: "custom-photoshoot"
+    keywords: "vishal kumar founder real portrait certificate summit varanasi team leadership"
+
+  - id: "plate-vinay-cofounder"
+    order: 8
+    category: "studio-people"
+    category_label: "Co-Founder Portrait"
+    provenance: "documentary"
+    provenance_label: "Real Leadership Documentation"
+    orientation: "portrait"
+    folder: "brand"
+    slug: "vinay-maurya-cofounder"
+    width: 783
+    height: 952
+    ratio_class: "ratio-4-5"
+    featured_home: false
+    title: "Vinay Maurya · Co-Founder & Operations"
+    caption: "Authentic portrait of Co-Founder Vinay Maurya holding his Certificate of Appreciation at Shri Vishwanath Group of Institutions (06 Sep 2026)."
+    location: "U.P. Creators Impact Summit 2026"
+    book_slug: "events-special-occasions"
+    keywords: "vinay maurya cofounder co-founder real portrait certificate summit leadership operations"
+
+  - id: "plate-cinema-lens"
+    order: 9
+    category: "cinema"
+    category_label: "Cinematography & Reels"
+    provenance: "study"
+    provenance_label: "Motion & Optics Study"
+    orientation: "landscape"
+    folder: "brand"
+    slug: "cinema-lens-study"
+    width: 1376
+    height: 923
+    ratio_class: "ratio-3-2"
+    featured_home: false
+    title: "Cinema Rig & Motion Craft"
+    caption: "Full-frame cinema lens optics framed alongside carved Banaras jali shadows — representing our wedding films and car/bike delivery reels."
+    location: "Motion & Delivery Study"
+    book_slug: "car-bike-delivery-shoot"
+    keywords: "cinema lens video filming reels car bike delivery event film wedding cinematography"
+
+  - id: "plate-camera-craft"
+    order: 10
+    category: "cinema"
+    category_label: "Editorial Optics"
+    provenance: "study"
+    provenance_label: "Optics Study"
+    orientation: "portrait"
+    folder: "brand"
+    slug: "camera-craft-study"
+    width: 896
+    height: 1200
+    ratio_class: "ratio-4-5"
+    featured_home: false
+    title: "Rangefinder Tactility on Brocade Silk"
+    caption: "Manual glass, textured cotton paper, and gold zari weave studied in quiet window light."
+    location: "Varanasi Optics Study"
+    book_slug: "personal-couple-photoshoot"
+    keywords: "camera optics portrait maternity newborn fashion quiet minimal editorial"
+
+  - id: "plate-linen-album"
+    order: 11
+    category: "weddings"
+    category_label: "Archival Albums"
+    provenance: "study"
+    provenance_label: "Print Craft Study"
+    orientation: "landscape"
+    folder: "brand"
+    slug: "heirloom-linen-album"
+    width: 1376
+    height: 768
+    ratio_class: "ratio-3-2"
+    featured_home: false
+    title: "The Keepsake Linen Monograph"
+    caption: "Embossed ivory linen heirloom monograph beside its obsidian keepsake presentation box."
+    location: "Archival Print Edition"
+    book_slug: "wedding-photography-cinematography"
+    keywords: "album book linen print heirloom keepsake wedding birthday anniversary packaging"
+
+  - id: "plate-emblem"
+    order: 12
+    category: "varanasi"
+    category_label: "House Visual Identity"
+    provenance: "study"
+    provenance_label: "Official Brand Crest"
+    orientation: "portrait"
+    folder: "brand"
+    slug: "pwb-client-emblem"
+    width: 832
+    height: 1024
+    ratio_class: "ratio-4-5"
+    featured_home: false
+    title: "Banaras Wale Bhaiya · Illustrated House Crest"
+    caption: "Official illustrated emblem uniting the 35K+ Kashi cultural archive (@banaraswalebhaiya_) and studio (@photowalebhaiya_01)."
+    location: "Kashi House Crest"
+    book_slug: "tourist-travel-photography"
+    keywords: "emblem crest logo banaraswalebhaiya photowalebhaiya kashi identity illustration"

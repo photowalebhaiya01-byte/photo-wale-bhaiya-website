@@ -1,0 +1,55 @@
+# ==============================================================================
+# PHOTO WALE BHAIYA — Physical Studio, Equipment & Verified Credentials
+# Real Lanka studio desk photography paired with verified hardware & honors.
+# ==============================================================================
+
+eyebrow: "Vaishnav Nagar Colony · Bhagwanpur, Lanka, Varanasi"
+headline: "Inside Our Varanasi Editing Desk, Camera Rigs & Honors"
+lead: >-
+  Every ritual frame, ghat reel, and multi-day wedding story flows through our dedicated
+  workspace in Bhagwanpur, Lanka — equipped with dual-system full-frame cameras,
+  motorized stabilization, calibrated post-production, and personal accountability.
+
+primary_image:
+  folder: "studio"
+  slug: "studio-workstation-wide"
+  width: 1600
+  height: 1013
+  category: "Real Studio Workstation · Lanka, Varanasi"
+  title: "Camera Rigs, Post-Production Desk & Institutional Honors"
+  caption: "Genuine photograph of our Varanasi editing desk showcasing Sony α7 mirrorless, Nikon body mounted on a DJI Ronin gimbal, calibrated editing monitor displaying Banaras Wale Bhaiya & Photo Wale Bhaiya, Uttar Pradesh Creators Impact Summit 2026 Certificate, and Starlight Creator Night 2026 Certificate."
+  alt: "Genuine photograph of PHOTO WALE BHAIYA studio workstation in Varanasi featuring Sony Alpha mirrorless camera, Nikon camera on DJI Ronin gimbal, desktop monitor, U.P. Creators Impact Summit 2026 Certificate, and Starlight Creator Night Certificate"
+
+hardware_tabs:
+  - id: "cameras"
+    label: "Dual-System Stills"
+    title: "Sony α7 & Nikon Full-Frame Stills Architecture"
+    summary: "Dual full-frame bodies with fast prime optics preserve authentic Indian skin tones during dim candlelit mandaps, dawn Kashi river haze, and warm indoor Griha Pravesh havan."
+    specs:
+      - "Sony α7 Full-Frame Mirrorless System"
+      - "Nikon Full-Frame Dual-Card Redundancy"
+      - "Zero harsh flash disruption around sacred rituals"
+  - id: "motion"
+    label: "Stabilized Cinema"
+    title: "DJI Ronin Motorized Gimbal & Vertical Reel Flow"
+    summary: "Balanced DJI Ronin single-hand cinema rigs enable liquid camera movement through narrow Banaras lanes, baraat processions, stage performances, and showroom car/bike handovers."
+    specs:
+      - "DJI Ronin Stabilizer + Nikon Cinema Setup"
+      - "Natural Ambient Sound & Voice Preservation"
+      - "Clean 4K Highlight Edits & Smooth Delivery Reels"
+  - id: "post"
+    label: "In-House Editing"
+    title: "Bhagwanpur Post-Production & Album Sequencing"
+    summary: "All culling, colour grading, skin-tone calibration, and linen album layouts are crafted in-house on our Lanka workstation — never outsourced blindly to anonymous third parties."
+    specs:
+      - "Direct Supervision by Vishal Kumar & Vinay Maurya"
+      - "Archival Raw Backup Before Card Clearance"
+      - "Unwatermarked Private Client Cloud Links"
+  - id: "honors"
+    label: "2026 Recognition"
+    title: "Verified Community & Creator Honors"
+    summary: "Officially awarded Certificates of Appreciation at the Uttar Pradesh Creators Impact Summit 2026 (06 Sep 2026) and Starlight Creator Night 2026 (21 Aug 2026) in Banaras."
+    specs:
+      - "U.P. Creators Impact Summit 2026 Certificate"
+      - "Starlight Creator Night 2026 Certificate (The Vibe, Banaras)"
+      - "35,000+ Cultural Community via @banaraswalebhaiya_"

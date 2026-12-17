@@ -1,67 +1,41 @@
 ---
 layout: page
-title: "Curated Stories & Editorial Essays"
-description: "Explore PHOTO WALE BHAIYA's editorial photography story blueprints and studio transparency notes across Varanasi and Uttar Pradesh."
-eyebrow: "Portfolio · Multi-Chapter Essays"
-hero_title: "Stories Told in Full Breath"
-lead: >-
-  Rather than isolated viral clips, every commission is conceived as a cohesive visual narrative —
-  honoring quiet morning calm, sacred family emotion, and timeless print craft.
-header_theme: "dark"
+title: "Stories & Multi-Chapter Editorial Essays — PHOTO WALE BHAIYA"
+eyebrow: "Editorial Monographs · Varanasi"
+hero_title: "Stories Composed in Full Breath"
+lead: "Explore our structured multi-chapter narrative essays. Full private couple and family commissions are shared via private consultation links on request."
+masthead_meta: "Honest Proof Policy · Private Client Links via WhatsApp"
 permalink: /stories/
+header_theme: dark
 ---
-<section class="band band--ivory" aria-label="Curated Stories Archive">
+<section class="band band--ivory">
   <div class="container">
-    <div class="filter-bar" role="group" aria-label="Filter story types">
-      <button type="button" class="filter-bar__btn is-active" data-filter="all" aria-pressed="true">All Story Blueprints</button>
-      <button type="button" class="filter-bar__btn" data-filter="weddings" aria-pressed="false">Wedding Essays</button>
-      <button type="button" class="filter-bar__btn" data-filter="portraits" aria-pressed="false">Intimate &amp; Cinema</button>
-    </div>
-
-    {% assign sorted_stories = site.stories | sort: "order" %}
-    <div class="story-spread">
+    <div class="grid-3">
+      {% assign sorted_stories = site.stories | sort: "order" %}
       {% for story in sorted_stories %}
-      <article class="story-spread-card{% if forloop.first %} story-spread-card--wide{% endif %} reveal" data-story-category="{{ story.category }}">
-        {% if forloop.first %}
-          {% assign card_ratio = "ratio-3-2" %}
-        {% else %}
-          {% assign card_ratio = "ratio-4-5" %}
-        {% endif %}
-        <a href="{{ story.url | relative_url }}" aria-label="Open {{ story.title | escape }}">
-          {% if story.cover_custom_src and story.cover_custom_src != "" %}
-            {% include picture.html custom_src=story.cover_custom_src alt=story.cover_alt width=1200 height=1500 ratio_class=card_ratio %}
-          {% else %}
-            {% include picture.html slug=story.cover_slug alt=story.cover_alt width=896 height=1200 ratio_class=card_ratio %}
-          {% endif %}
-        </a>
-
-        <div class="story-spread-card__meta">
-          <span class="eyebrow eyebrow--muted eyebrow--tight">{{ story.location_tag }} · {{ story.frame_target }}</span>
-          <span class="eyebrow eyebrow--dark eyebrow--tight">{{ story.category_label }}</span>
+      <article class="service-card reveal-up">
+        <div class="service-card__media">
+          <a href="{{ story.url | relative_url }}">
+            <picture>
+              <source type="image/avif" srcset="{{ '/assets/images/brand/' | append: story.cover_slug | append: '.avif' | relative_url }}">
+              <source type="image/webp" srcset="{{ '/assets/images/brand/' | append: story.cover_slug | append: '.webp' | relative_url }}">
+              <img src="{{ '/assets/images/brand/' | append: story.cover_slug | append: '.jpg' | relative_url }}" alt="{{ story.cover_alt | escape }}" loading="lazy" decoding="async">
+            </picture>
+          </a>
+          <span class="service-card__num">{{ story.frame_target }}</span>
         </div>
-
-        <h2 class="story-spread-card__title">
-          <a href="{{ story.url | relative_url }}">{{ story.title }}</a>
-        </h2>
-        <p class="story-spread-card__desc">{{ story.subtitle }}</p>
-        <a class="text-link" href="{{ story.url | relative_url }}">Open Essay Monograph &rarr;</a>
+        <div class="service-card__body">
+          <span class="service-card__eyebrow">{{ story.category_label }} · {{ story.location_tag }}</span>
+          <h2 class="service-card__title">
+            <a href="{{ story.url | relative_url }}">{{ story.title }}</a>
+          </h2>
+          <p class="service-card__summary">{{ story.subtitle }}</p>
+          <div class="service-card__actions">
+            <a class="btn btn--outline btn--sm" href="{{ story.url | relative_url }}">Read Essay &rarr;</a>
+          </div>
+        </div>
       </article>
       {% endfor %}
-    </div>
-
-    <div class="editorial-note-strip reveal">
-      <div>
-        <span class="eyebrow eyebrow--muted">Epistemic &amp; Client Privacy Pledge</span>
-        <h3>Real Client Galleries Shared Privately Upon Request</h3>
-        <p>
-          PHOTO WALE BHAIYA never publishes unrelated stock couples, fabricated stories, or unpermitted private family moments as real commissions.
-          Request direct private access to full authentic galleries over WhatsApp (+91 6202031810) across weddings, maternity, travel, puja &amp; vehicle deliveries.
-        </p>
-      </div>
-      <div class="cta-row">
-        <a class="btn btn--obsidian" href="{{ '/inquire/' | relative_url }}">Request Private Samples</a>
-        <a class="btn btn--ghost-dark" href="{{ '/services/' | relative_url }}">View All 8 Disciplines</a>
-      </div>
     </div>
   </div>
 </section>

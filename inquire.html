@@ -1,76 +1,67 @@
 ---
 layout: page
-title: "Contact, Studio Map & Date Availability"
-description: "Book PHOTO WALE BHAIYA in Varanasi — House No. 100, Vaishnav Nagar Colony, Bhagwanpur, Lanka (221005). Call/WhatsApp +91 6202031810 or email Photowalebhaiya01@gmail.com."
-eyebrow: "Contact, Location & Bookings · Varanasi"
-hero_title: "Begin With Your Dates & Vision"
-lead: >-
-  Reach founder Vishal Kumar directly across all eight studio disciplines.
-  Call or WhatsApp +91 6202031810, email Photowalebhaiya01@gmail.com, or navigate to our Lanka studio pin below.
-header_theme: "dark"
+title: "Contact, Map & FAQs — PHOTO WALE BHAIYA Studio Varanasi"
+eyebrow: "Contact & Studio Desk · Lanka, Varanasi"
+hero_title: "Visit, Call, WhatsApp or Reserve Online"
+lead: "Speak directly with Founder Vishal Kumar & Co-Founder Vinay Maurya (+91 6202031810, Photowalebhaiya01@gmail.com) or launch our 6-step online booking experience."
+masthead_meta: "House No. 100 · Vaishnav Nagar Colony, Bhagwanpur, Lanka"
 permalink: /inquire/
+header_theme: dark
 ---
-{% include inquiry-concierge.html uid="page" show_map=true %}
-
-<section class="band band--ivory" aria-labelledby="coverage-regions-heading">
+<section class="band band--ivory">
   <div class="container">
-    <div class="architectural-triptych">
-      <article class="triptych-col reveal">
-        <span class="triptych-col__numeral">I</span>
-        <h2 id="coverage-regions-heading">Studio Headquarters &amp; Visits</h2>
-        <p>
-          Located at <strong>{{ site.brand.address.full }}</strong>.
-          Because our photographers are often on dawn shoots or venue assignments,
-          please confirm an appointment via <a href="tel:{{ site.brand.phone_tel }}">{{ site.brand.phone_display }}</a> prior to visiting.
+    {% include inquiry-concierge.html %}
+  </div>
+</section>
+
+<section class="band band--linen" aria-labelledby="map-heading">
+  <div class="container">
+    <div class="grid-2" style="align-items: center;">
+      <div>
+        <span class="eyebrow">Verified Studio Location</span>
+        <h2 id="map-heading" class="section-heading">Bhagwanpur, Lanka Headquarters</h2>
+        <p class="section-lead" style="margin-bottom: 1.25rem;">
+          {{ site.brand.address.full }}. Serving Assi Ghat, BHU, Sigra, Cantonment, Dashashwamedh, Ramnagar, Sarnath, and pan-India travel.
         </p>
-      </article>
-      <article class="triptych-col reveal">
-        <span class="triptych-col__numeral">II</span>
-        <h3>Varanasi &amp; Uttar Pradesh</h3>
-        <p>
-          Serving Assi Ghat, Dashashwamedh, Lanka, BHU, Sigra, Cantonment, Sarnath,
-          Ramnagar dealerships, plus regional travel across Prayagraj, Ayodhya,
-          Lucknow, Mirzapur, and pan-India destination commissions.
+        <p style="font-size: var(--text-sm); color: var(--ink-secondary); margin-bottom: 1.5rem;">
+          Because our crew shoots frequently on location at sunrise and during weddings, please schedule an appointment at <a href="tel:{{ site.brand.phone_tel }}" style="text-decoration: underline;">{{ site.brand.phone_display }}</a> before visiting.
         </p>
-      </article>
-      <article class="triptych-col reveal">
-        <span class="triptych-col__numeral">III</span>
-        <h3>All 8 Disciplines Covered</h3>
-        <p>
-          Whether booking Tourist &amp; Ghat shoots, Birthdays, Corporate/Cultural Events,
-          Maternity/Baby sessions, Car &amp; Bike Showroom Deliveries, Multi-Day Weddings,
-          or Griha Pravesh Pujas — share date &amp; area for prompt clarity.
-        </p>
-      </article>
+        <div class="btn-group">
+          <a class="btn btn--obsidian" href="{{ site.brand.address.maps_url }}" target="_blank" rel="noopener noreferrer">Open in Google Maps &rarr;</a>
+          <a class="btn btn--outline" href="{{ '/studio/' | relative_url }}">Inspect Studio Workspace</a>
+        </div>
+      </div>
+
+      <div class="concierge-card" style="padding: 0; overflow: hidden;">
+        <iframe
+          title="PHOTO WALE BHAIYA — Bhagwanpur, Lanka, Varanasi Map"
+          src="{{ site.brand.address.maps_embed_url }}"
+          width="100%"
+          height="360"
+          style="border: 0; display: block;"
+          loading="lazy"
+          referrerpolicy="no-referrer-when-downgrade"></iframe>
+      </div>
     </div>
   </div>
 </section>
 
-<section class="band band--sandstone" aria-labelledby="inquire-faq-heading">
+<section class="band band--ivory" aria-labelledby="faq-heading">
   <div class="container container--narrow">
-    <div class="section-header reveal">
-      <div class="section-header__main">
-        <p class="eyebrow eyebrow--muted">Studio Logistics &amp; Booking FAQs</p>
-        <h2 id="inquire-faq-heading">Common Planning Questions</h2>
-      </div>
+    <div style="margin-bottom: 2rem;">
+      <span class="eyebrow">Studio Planning FAQs</span>
+      <h2 id="faq-heading" class="section-heading">Clear Answers Before You Book</h2>
     </div>
 
-    <div class="faq-list">
+    <div style="border-top: 1px solid var(--border-stone);">
       {% for faq in site.data.inquire.faqs_general %}
-      <div class="faq-item reveal">
-        <button
-          type="button"
-          class="faq-item__trigger"
-          aria-expanded="{% if forloop.first %}true{% else %}false{% endif %}"
-          aria-controls="faq-inq-panel-{{ forloop.index }}"
-          data-faq-trigger>
+      <details style="border-bottom: 1px solid var(--border-stone); padding-block: 1.15rem;" {% if forloop.first %}open{% endif %}>
+        <summary style="font-family: var(--font-display); font-size: 1.35rem; font-weight: 500; cursor: pointer; display: flex; justify-content: space-between; align-items: center; gap: 1rem;">
           <span>{{ faq.q }}</span>
-          <span class="faq-item__icon" aria-hidden="true">+</span>
-        </button>
-        <div class="faq-item__panel" id="faq-inq-panel-{{ forloop.index }}"{% unless forloop.first %} hidden{% endunless %}>
-          <p>{{ faq.a }}</p>
-        </div>
-      </div>
+          <span aria-hidden="true" style="color: var(--terracotta);">+</span>
+        </summary>
+        <p style="margin-top: 0.75rem; font-size: var(--text-sm); color: var(--ink-secondary); line-height: 1.65;">{{ faq.a }}</p>
+      </details>
       {% endfor %}
     </div>
   </div>

@@ -1,56 +1,98 @@
-// ==============================================================================
-// DESIGN TOKENS — Deep Cinematic Obsidian, Burnished Bronze & Collector Ivory
-// ==============================================================================
+// =============================================================================
+// PHOTO WALE BHAIYA — Warm Gallery Stone, Patina Terracotta & Nocturnal Espresso
+// Designed for effortless visual contrast across daylight studio rigs & night rituals
+// =============================================================================
 
 :root {
-  // Core Surfaces
-  --color-obsidian: #0B0A09;
-  --color-charcoal: #141210;
-  --color-basalt: #1D1A17;
-  --color-ivory: #F4EFE6;
-  --color-sandstone: #E7DFD2;
-  --color-white: #FCF9F4;
+  // Architectural Stone Surfaces (Gallery Daylight)
+  --surface-ivory: #F6F2EA;
+  --surface-linen: #ECE5D8;
+  --surface-limestone: #E2D9C8;
+  --surface-paper: #FCFBF7;
 
-  // Brand Accents & Accessible Inks
-  --color-gold: #C6A46D;
-  --color-gold-soft: #E0C79E;
-  --color-gold-deep: #785B2E; // WCAG AA >= 5.5:1 on Ivory & Sandstone
-  --color-bronze: #9D7F51;
-  --color-sindoor: #7A2E2A;
-  --color-taupe-light: #AFA497; // WCAG AA >= 6.4:1 on Obsidian/Charcoal
-  --color-taupe-dark: #574D43;  // WCAG AA >= 5.8:1 on Ivory/Sandstone
+  // Nocturnal Espresso Surfaces (Hero, Screening Theater, Lightbox, Footer)
+  --obsidian: #14110F;
+  --obsidian-deep: #0C0A09;
+  --obsidian-elevated: #1E1916;
+  --obsidian-slate: #29221D;
 
-  // Hairlines
-  --line-gold: rgba(198, 164, 109, 0.28);
-  --line-gold-strong: rgba(198, 164, 109, 0.62);
-  --line-dark: rgba(11, 10, 9, 0.14);
-  --line-light: rgba(244, 239, 230, 0.13);
+  // Accessible Ink Hierarchy
+  --ink-primary: #171310;
+  --ink-secondary: #484038;
+  --ink-muted: #6C6055;
+  --ink-light: #F6F2EA;
+  --ink-light-secondary: #D4CAC0;
+  --ink-light-muted: #9E9286;
 
-  // Elevation
-  --shadow-editorial: 0 28px 70px rgba(0, 0, 0, 0.45);
-  --shadow-float: 0 22px 54px rgba(0, 0, 0, 0.56);
+  // Signature Editorial Accents (Not black-and-gold cliché!)
+  --terracotta: #8E432B;
+  --terracotta-hover: #70331F;
+  --brass: #B89356;
+  --brass-bright: #DFC28E;
+  --brass-deep: #856737;
 
-  // Typography — High-Fashion Display Serif + Swiss-Modern Sans
-  --font-serif: "Bodoni Moda", Georgia, "Palatino Linotype", "Book Antiqua", serif;
-  --font-sans: "Manrope", "Inter", "Segoe UI", system-ui, -apple-system, sans-serif;
-  --font-deva: "Noto Serif Devanagari", serif;
+  // Booking Status Semantic Palette
+  --status-ok: #21573F;
+  --status-ok-bg: #E9F3EE;
+  --status-warn: #8B5717;
+  --status-warn-bg: #FAF1E3;
+  --status-err: #8B2924;
+  --status-err-bg: #FBECEA;
 
-  // Layout & Fluid Spacing
-  --container-max: 1380px;
-  --container-narrow: 780px;
-  --gutter: clamp(1.25rem, 3.5vw, 3.25rem);
-  --section-pad: clamp(4.75rem, 9vw, 8.5rem);
-  --header-height: 78px;
+  // Architectural Hairlines
+  --border-stone: rgba(23, 19, 16, 0.12);
+  --border-stone-strong: rgba(23, 19, 16, 0.28);
+  --border-dark: rgba(246, 242, 234, 0.14);
+  --border-dark-strong: rgba(246, 242, 234, 0.32);
+  --border-brass: rgba(184, 147, 86, 0.44);
+
+  // Typography
+  --font-display: "Cormorant Garamond", Georgia, "Times New Roman", serif;
+  --font-sans: "Manrope", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-devanagari: "Noto Serif Devanagari", "Kohinoor Devanagari", serif;
+
+  // Fluid Scale
+  --text-hero: clamp(2.65rem, 5.2vw, 5.15rem);
+  --text-h1: clamp(2.2rem, 4vw, 3.85rem);
+  --text-h2: clamp(1.75rem, 2.9vw, 2.95rem);
+  --text-h3: clamp(1.25rem, 1.75vw, 1.65rem);
+  --text-lead: clamp(1.02rem, 1.25vw, 1.2rem);
+  --text-body: 0.98rem;
+  --text-sm: 0.875rem;
+  --text-xs: 0.78rem;
+  --text-micro: 0.70rem;
+
+  // Layout Grid & Spacing
+  --container-max: 1360px;
+  --container-narrow: 900px;
+  --gutter: clamp(1.15rem, 3.5vw, 3.25rem);
+  --section-pad: clamp(3.5rem, 6.8vw, 6.4rem);
+  --section-pad-sm: clamp(2.4rem, 4.4vw, 4.15rem);
+  --header-h: 76px;
 
   @media (max-width: 640px) {
-    --header-height: 66px;
+    --header-h: 66px;
   }
 
-  // Motion Curves
-  --ease-editorial: cubic-bezier(0.19, 1, 0.22, 1);
-  --ease-curtain: cubic-bezier(0.77, 0, 0.175, 1);
-  --dur-fast: 260ms;
-  --dur-medium: 520ms;
-  --dur-slow: 850ms;
-  --dur-curtain: 950ms;
+  // Sharp Architectural Shape Language
+  --radius-none: 0px;
+  --radius-xs: 2px;
+  --radius-pill: 999px;
+
+  // Motion & Elevation
+  --ease-editorial: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --shadow-subtle: 0 12px 32px rgba(20, 17, 15, 0.06);
+  --shadow-elevated: 0 24px 64px rgba(12, 10, 9, 0.22);
+
+  // Layer Stack
+  --z-base: 1;
+  --z-sticky: 20;
+  --z-header: 100;
+  --z-megamenu: 95;
+  --z-dock: 92;
+  --z-drawer: 180;
+  --z-cursor: 240;
+  --z-modal: 260;
+  --z-preloader: 360;
 }

@@ -3,15 +3,24 @@ layout: default
 ---
 <article class="editorial-page">
   {% if page.show_page_header != false %}
-  <header class="page-hero band {% if page.header_theme == 'dark' %}band--obsidian{% else %}band--sandstone{% endif %}">
-    <div class="container container--narrow">
-      {% if page.eyebrow %}
-      <p class="eyebrow {% if page.header_theme == 'dark' %}eyebrow--gold{% else %}eyebrow--muted{% endif %}">{{ page.eyebrow }}</p>
-      {% endif %}
-      <h1 class="page-hero__title">{{ page.hero_title | default: page.title }}</h1>
-      {% if page.lead %}
-      <p class="page-hero__lead">{{ page.lead }}</p>
-      {% endif %}
+  <header class="page-masthead {% if page.header_theme == 'dark' %}page-masthead--dark{% endif %}">
+    <div class="container">
+      <div class="page-masthead__grid">
+        <div>
+          {% if page.eyebrow %}
+          <span class="eyebrow {% if page.header_theme == 'dark' %}eyebrow--brass{% endif %}">{{ page.eyebrow }}</span>
+          {% endif %}
+          <h1 class="page-masthead__title" data-split-words>{{ page.hero_title | default: page.title }}</h1>
+          {% if page.lead %}
+          <p class="page-masthead__lead">{{ page.lead }}</p>
+          {% endif %}
+        </div>
+        {% if page.masthead_meta %}
+        <div class="page-masthead__meta">
+          <span>{{ page.masthead_meta }}</span>
+        </div>
+        {% endif %}
+      </div>
     </div>
   </header>
   {% endif %}

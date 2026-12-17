@@ -10,3 +10,8 @@ vendor/
 *.gem
 .DS_Store
 Thumbs.db
+backend/*.db
+backend/*.db-journal
+backend/*.db-wal
+backend/*.db-shm
+.wrangler/

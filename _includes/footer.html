@@ -1,42 +1,44 @@
 <footer class="site-footer">
   <div class="container">
-    <div class="site-footer__top">
-      <div class="site-footer__brand">
-        <a class="brand-lockup brand-lockup--footer" href="{{ '/' | relative_url }}">
-          <span class="brand-lockup__emblem brand-lockup__emblem--footer">{% include monogram-svg.html size=54 %}</span>
-          <span class="brand-lockup__text">
-            <span class="brand-lockup__name">{{ site.brand.name }}</span>
-            <span class="brand-lockup__city">{{ site.brand.city }}, {{ site.brand.region }}, {{ site.brand.country }}</span>
+    <div class="footer-grid">
+      <div>
+        <a class="brand-mark" href="{{ '/' | relative_url }}">
+          <span class="brand-mark__emblem">{% include monogram-svg.html size=22 %}</span>
+          <span class="brand-mark__wording">
+            <span class="brand-mark__name">{{ site.brand.name }}</span>
+            <span class="brand-mark__sub">Founder {{ site.brand.founder }} · Co-Founder {{ site.brand.cofounder }}</span>
           </span>
         </a>
-        <p class="site-footer__tagline">{{ site.tagline }}</p>
-        <p class="site-footer__note">
-          Established photography &amp; cinematography studio led by Founder <strong>{{ site.brand.founder }}</strong> &amp; Co-Founder <strong>Vinay Maurya</strong> in Varanasi —
-          uniting Kashi cultural storytelling, heirloom wedding films, intimate milestones, showroom delivery reels, and auspicious ritual documentation.
+        <p class="footer-brand__desc">
+          Varanasi's architectural photography &amp; cinema studio rooted in Bhagwanpur, Lanka—preserving weddings, ghat journeys, celebrations, delivery reels, and sacred pujas across India.
         </p>
-        <div class="site-footer__socials-inline">
-          <a href="{{ site.brand.social.instagram_studio_url }}" target="_blank" rel="noopener noreferrer">{{ site.brand.social.instagram_studio_handle }}</a>
-          <span aria-hidden="true">·</span>
-          <a href="{{ site.brand.social.instagram_culture_url }}" target="_blank" rel="noopener noreferrer">{{ site.brand.social.instagram_culture_handle }} <span class="subtle-tag">(35K+ Community)</span></a>
-        </div>
+        <ul class="footer-contact-list">
+          <li><a href="tel:{{ site.brand.phone_tel }}">Phone: {{ site.brand.phone_display }}</a></li>
+          <li><a href="mailto:{{ site.brand.email }}">Email: {{ site.brand.email }}</a></li>
+          <li>
+            <a href="{{ site.brand.address.maps_url }}" target="_blank" rel="noopener noreferrer">
+              {{ site.brand.address.full }}
+            </a>
+          </li>
+        </ul>
       </div>
 
-      <div class="site-footer__col">
-        <h2 class="site-footer__heading">{{ site.data.navigation.footer.studio.heading }}</h2>
-        <ul class="site-footer__list">
+      <div>
+        <h3 class="footer-col__heading">{{ site.data.navigation.footer.studio.heading }}</h3>
+        <ul class="footer-links">
           {% for link in site.data.navigation.footer.studio.links %}
           <li><a href="{{ link.url | relative_url }}">{{ link.label }}</a></li>
           {% endfor %}
         </ul>
       </div>
 
-      <div class="site-footer__col">
-        <h2 class="site-footer__heading">{{ site.data.navigation.footer.services.heading }}</h2>
-        <ul class="site-footer__list site-footer__list--numbered">
+      <div>
+        <h3 class="footer-col__heading">{{ site.data.navigation.footer.services.heading }}</h3>
+        <ul class="footer-links">
           {% for link in site.data.navigation.footer.services.links %}
           <li>
             <a href="{{ link.url | relative_url }}">
-              <span class="foot-num">{{ link.number }}</span>
+              <span class="footer-links__num">{{ link.number }}</span>
               <span>{{ link.label }}</span>
             </a>
           </li>
@@ -44,36 +46,39 @@
         </ul>
       </div>
 
-      <div class="site-footer__col">
-        <h2 class="site-footer__heading">Studio &amp; Direct Concierge</h2>
-        <ul class="site-footer__list site-footer__list--contact">
+      <div>
+        <h3 class="footer-col__heading">{{ site.data.navigation.footer.areas.heading }}</h3>
+        <ul class="footer-links">
+          {% for area in site.data.navigation.footer.areas.items %}
+          <li>{{ area }}</li>
+          {% endfor %}
+        </ul>
+        <h3 class="footer-col__heading" style="margin-top: 1.5rem;">Official Channels</h3>
+        <ul class="footer-links">
           <li>
-            <span class="meta-label">WhatsApp &amp; Telephone</span>
-            <a href="tel:{{ site.brand.phone_tel }}" data-track="click_phone_call">{{ site.brand.phone_display }}</a>
+            <a href="{{ site.brand.social.instagram_studio_url }}" target="_blank" rel="noopener noreferrer">
+              Studio · {{ site.brand.social.instagram_studio_handle }}
+            </a>
           </li>
           <li>
-            <span class="meta-label">Official Email</span>
-            <a href="mailto:{{ site.brand.email }}">{{ site.brand.email }}</a>
+            <a href="{{ site.brand.social.instagram_culture_url }}" target="_blank" rel="noopener noreferrer">
+              Kashi · {{ site.brand.social.instagram_culture_handle }}
+            </a>
           </li>
-          <li>
-            <span class="meta-label">Studio Address · Pin</span>
-            <address class="site-footer__address">{{ site.brand.address.full }}</address>
-            <a class="site-footer__map-link" href="{{ site.brand.address.maps_url }}" target="_blank" rel="noopener noreferrer">View on Google Maps &rarr;</a>
-          </li>
+          <li><a href="{{ '/admin/' | relative_url }}">Studio Staff Portal</a></li>
         </ul>
       </div>
     </div>
 
-    <div class="site-footer__areas">
-      <span class="eyebrow">{{ site.data.navigation.footer.areas.heading }}</span>
-      <p>{{ site.data.navigation.footer.areas.items | join: "  ·  " }}</p>
+    <div class="footer-bottom">
+      <span>&copy; {{ "now" | date: "%Y" }} {{ site.brand.name }}. All rights reserved. Varanasi, Uttar Pradesh.</span>
+      <div class="btn-group">
+        <a href="{{ '/book/' | relative_url }}">Book a Photoshoot</a>
+        <span aria-hidden="true">&middot;</span>
+        <a href="{{ '/inquire/' | relative_url }}">Contact &amp; Map</a>
+        <span aria-hidden="true">&middot;</span>
+        <a href="{{ site.brand.address.maps_url }}" target="_blank" rel="noopener noreferrer">Google Maps</a>
+      </div>
     </div>
-
-    <div class="site-footer__bottom">
-      <p>&copy; {{ "now" | date: "%Y" }} {{ site.brand.name }} · {{ site.brand.city }}. Founder {{ site.brand.founder }} &amp; Co-Founder Vinay Maurya.</p>
-      <p class="site-footer__identity-note">Vaishnav Nagar Colony, Bhagwanpur, Lanka, Varanasi – {{ site.brand.postal_code }}</p>
-    </div>
-
-    <div class="site-footer__monument" aria-hidden="true">{{ site.brand.name }}</div>
   </div>
 </footer>

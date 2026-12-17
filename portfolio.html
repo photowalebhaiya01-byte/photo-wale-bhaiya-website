@@ -1,0 +1,127 @@
+---
+layout: page
+title: "Visual Archive & Portfolio Discovery — PHOTO WALE BHAIYA"
+eyebrow: "Multi-Facet Visual Archive · Varanasi & India"
+hero_title: "Frames Across Kashi, Ceremonies, Cinema & Studio Proof"
+lead: "Filter across disciplines, source provenance (real documentary photos vs. editorial light studies), orientation, sort order, and layout view modes. Click any plate for 1.55x Pro Zoom & inspection."
+masthead_meta: "12 Curated Plates · Pro Lightbox · Honest Provenance"
+permalink: /portfolio/
+header_theme: dark
+---
+{% assign pf = site.data.portfolio %}
+
+<section class="band band--ivory" data-portfolio-app>
+  <div class="container">
+    <!-- Multi-Facet Toolbar -->
+    <div class="portfolio-toolbar" role="region" aria-label="Portfolio Filter and Display Controls">
+      <div class="portfolio-toolbar__top">
+        <div class="filter-bar" role="tablist" aria-label="Discipline Categories">
+          {% for cat in pf.categories %}
+          <button
+            type="button"
+            class="filter-chip {% if cat.id == 'all' %}is-active{% endif %}"
+            data-pf-category="{{ cat.id }}"
+            aria-pressed="{% if cat.id == 'all' %}true{% else %}false{% endif %}">
+            {{ cat.label }}
+          </button>
+          {% endfor %}
+        </div>
+
+        <div class="filter-bar" role="group" aria-label="Provenance Filter">
+          {% for pf_src in pf.provenance_filters %}
+          <button
+            type="button"
+            class="filter-chip {% if pf_src.id == 'all' %}is-active{% endif %}"
+            data-pf-provenance="{{ pf_src.id }}"
+            aria-pressed="{% if pf_src.id == 'all' %}true{% else %}false{% endif %}">
+            {{ pf_src.label }}
+          </button>
+          {% endfor %}
+        </div>
+      </div>
+
+      <div class="portfolio-toolbar__row">
+        <div class="portfolio-toolbar__controls" style="flex: 1 1 380px;">
+          <label class="sr-only" for="pf-search">Search plates by subject, location, or discipline</label>
+          <input id="pf-search" type="search" class="form-input" style="max-width: 280px;" placeholder="Search (e.g. Ghat, Studio, Zari, Sony)..." data-pf-search>
+
+          <label class="sr-only" for="pf-orientation">Filter orientation</label>
+          <select id="pf-orientation" class="form-select" style="width: auto;" data-pf-orientation>
+            <option value="all">All Orientations</option>
+            <option value="portrait">Portrait Only (4:5)</option>
+            <option value="landscape">Landscape Only (3:2)</option>
+          </select>
+
+          <label class="sr-only" for="pf-sort">Sort order</label>
+          <select id="pf-sort" class="form-select" style="width: auto;" data-pf-sort>
+            <option value="curated">Sort: Curated Order</option>
+            <option value="documentary">Sort: Real Studio First</option>
+            <option value="portrait">Sort: Portrait First</option>
+            <option value="title">Sort: Title A–Z</option>
+          </select>
+        </div>
+
+        <div class="filter-bar" role="group" aria-label="View Layout Mode">
+          <button type="button" class="filter-chip is-active" data-pf-view="mosaic" aria-pressed="true">Mosaic</button>
+          <button type="button" class="filter-chip" data-pf-view="sheet" aria-pressed="false">Contact Sheet</button>
+          <button type="button" class="filter-chip" data-pf-view="index" aria-pressed="false">Archive Index</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="active-filters-strip">
+      <strong data-pf-count>Showing {{ pf.items | size }} of {{ pf.items | size }} plates</strong>
+      <button type="button" class="btn btn--outline btn--sm" data-pf-reset>Reset All Filters</button>
+    </div>
+
+    <!-- Dynamic Multi-View Container -->
+    <div class="portfolio-view-mosaic" data-portfolio-grid>
+      {% for item in pf.items %}
+      {% assign kw_blob = item.title | append: " " | append: item.category_label | append: " " | append: item.provenance_label | append: " " | append: item.location | append: " " | append: item.keywords | downcase %}
+      <article
+        class="pf-card"
+        data-portfolio-card
+        data-order="{{ item.order }}"
+        data-category="{{ item.category }}"
+        data-provenance="{{ item.provenance }}"
+        data-orientation="{{ item.orientation }}"
+        data-title="{{ item.title | escape }}"
+        data-featured="{{ item.featured_home }}"
+        data-keywords="{{ kw_blob | escape }}">
+        {% include picture.html
+          slug=item.slug
+          folder=item.folder
+          alt=item.caption
+          width=item.width
+          height=item.height
+          ratio_class=item.ratio_class
+          badge=item.provenance_label
+          title=item.title
+          caption=item.caption
+          location=item.location
+          provenance=item.provenance_label
+          book_slug=item.book_slug
+          lightbox=true
+          lightbox_group="portfolio-archive" %}
+        <div class="pf-card__meta">
+          <h2 class="pf-card__title">{{ item.title }}</h2>
+          <span class="pf-card__tag">{{ item.location }}</span>
+        </div>
+      </article>
+      {% endfor %}
+    </div>
+
+    <!-- Empty Result Recovery State -->
+    <div class="concierge-card" style="margin-top: 2rem; text-align: center;" data-pf-empty hidden>
+      <span class="eyebrow">No Plates Match Active Filters</span>
+      <h3 style="font-size: 1.55rem; margin-bottom: 0.5rem;">Try Clearing Search Terms or Orientation Filters</h3>
+      <p style="font-size: var(--text-sm); color: var(--ink-secondary); margin-bottom: 1.25rem;">
+        Full unwatermarked private client wedding and event galleries are available on consultation even when not publicly listed.
+      </p>
+      <div class="btn-group" style="justify-content: center;">
+        <button type="button" class="btn btn--obsidian" data-pf-reset>Reset All Filters</button>
+        <a class="btn btn--outline" href="{{ '/book/' | relative_url }}">Request Private Samples</a>
+      </div>
+    </div>
+  </div>
+</section>

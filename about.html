@@ -1,74 +1,58 @@
 ---
 layout: page
-title: "Studio Leadership — Vishal Kumar & Vinay Maurya | PHOTO WALE BHAIYA"
-description: "Meet Founder Vishal Kumar and Co-Founder Vinay Maurya of PHOTO WALE BHAIYA in Bhagwanpur, Lanka, Varanasi — combining @banaraswalebhaiya_'s Kashi storytelling roots with unified studio stewardship."
-eyebrow: "Founders & Studio Leadership · Varanasi, India"
-hero_title: "Warmth Like Family. Poise Like A Heritage House."
-lead: >-
-  Led jointly by Founder Vishal Kumar and Co-Founder Vinay Maurya from Bhagwanpur, Lanka, Varanasi,
-  PHOTO WALE BHAIYA brings unhurried visual direction and dependable production discipline across all eight photography and cinema disciplines.
-header_theme: "dark"
+title: "About Us & Founders — PHOTO WALE BHAIYA, Varanasi"
+eyebrow: "Founders & Studio Ethos · Varanasi"
+hero_title: "Warmth Like Family. Poise Like A Heritage Studio."
+lead: "Led jointly by Founder Vishal Kumar and Co-Founder Vinay Maurya from Bhagwanpur, Lanka, Varanasi—pairing unhurried artistic eye with reliable on-location logistics."
+masthead_meta: "Founded by Vishal Kumar · Co-Founded by Vinay Maurya"
 permalink: /about/
+header_theme: dark
 ---
-<!-- BAND 01: FOUNDER VISHAL KUMAR & CO-FOUNDER VINAY MAURYA -->
-{% include leadership-duo.html tone="ivory" lightbox_group="about-leadership" show_cta=false %}
-
-<!-- BAND 02: THE MEANING BEHIND PHOTO WALE BHAIYA & TWO INSTAGRAM WORLDS -->
-<section class="band band--sandstone" aria-labelledby="meaning-heading">
+<section class="band band--ivory" aria-labelledby="meaning-heading">
   <div class="container">
-    <div class="split-asymmetric">
-      <div class="reveal">
+    <div class="intro-split">
+      <div>
         {% include picture.html
           slug="pwb-client-emblem"
-          alt="PHOTO WALE BHAIYA & BANARAS WALE BHAIYA original studio artwork emblem featuring travel photographer at sunrise Varanasi ghats"
+          folder="brand"
+          alt="PHOTO WALE BHAIYA & BANARAS WALE BHAIYA official artwork emblem"
           width=832
           height=1024
           ratio_class="ratio-4-5"
+          badge="Official Cultural Emblem"
+          title="Banaras Wale Bhaiya House Crest"
+          caption="Illustrated crest uniting @banaraswalebhaiya_ and @photowalebhaiya_01."
           lightbox=true
-          lightbox_group="about-identity"
-          caption="Original Studio Brand Artwork uniting @banaraswalebhaiya_ and @photowalebhaiya_01." %}
+          lightbox_group="about-emblem" %}
       </div>
 
-      <div class="reveal">
-        <span class="devanagari-accent" lang="hi">काशी से कहानी</span>
-        <p class="eyebrow eyebrow--muted">Meaning Behind The House</p>
-        <h2 id="meaning-heading" data-split-words>Why “Photo Wale Bhaiya” Earns Instant Household Trust</h2>
-        <hr class="hairline-rule">
-        <p>
-          In Indian families, addressing someone as <em>“Bhaiya”</em> reflects immediate closeness, trust, and accountability.
-          Whether stepping inside ancestral rooms for Griha Pravesh havan, waiting silently by sunrise Ganga boats,
-          coordinating a dealership handover reel, or protecting every wedding ritual — our team behaves like family stewards
-          holding your memories with care.
+      <div>
+        <span class="eyebrow">Meaning Behind The House</span>
+        <h2 id="meaning-heading" class="section-heading" data-split-words>Why “Photo Wale Bhaiya” Earns Household Trust</h2>
+        <p class="section-lead" style="margin-bottom: 1.25rem;">
+          Across Indian families, calling someone <em>“Bhaiya”</em> reflects immediate closeness and reliability. Inside sacred mandaps, Griha Pravesh havan rooms, maternity homes, and showroom handovers, our crew works silently like trusted family stewards.
         </p>
 
-        <div class="worlds-switcher" data-worlds-switcher style="margin-top: 1.75rem;">
-          <div class="worlds-switcher__tabs" role="tablist" aria-label="Studio Visual Channels">
-            <button type="button" class="worlds-switcher__btn is-active" role="tab" aria-selected="true" data-world-tab="0">
-              {{ site.brand.social.instagram_studio_handle }} · Studio Portfolio
+        <div class="spec-tabs" data-spec-tabs>
+          <div class="spec-tabs__buttons" role="tablist" aria-label="Studio Visual Channels">
+            <button type="button" class="filter-chip is-active" role="tab" aria-selected="true" data-spec-btn="studio-ig">
+              {{ site.brand.social.instagram_studio_handle }} · Studio
             </button>
-            <button type="button" class="worlds-switcher__btn" role="tab" aria-selected="false" data-world-tab="1">
+            <button type="button" class="filter-chip" role="tab" aria-selected="false" data-spec-btn="kashi-ig">
               {{ site.brand.social.instagram_culture_handle }} · 35K+ Kashi Archive
             </button>
           </div>
 
-          <div class="worlds-switcher__panel" data-world-panel="0">
-            <p>
-              Our dedicated client studio channel uniting multi-day weddings, portraits, maternity calm,
-              event cinema, vehicle delivery shoots, and devotional inaugurations — curated free from watermark clutter.
-            </p>
-            <a class="text-link" href="{{ site.brand.social.instagram_studio_url }}" target="_blank" rel="noopener noreferrer">
-              Visit {{ site.brand.social.instagram_studio_handle }} &rarr;
-            </a>
+          <div class="spec-tabs__panel" role="tabpanel" data-spec-panel="studio-ig">
+            <h3>Commissioned Studio Channel</h3>
+            <p>Dedicated client portfolio spanning multi-day weddings, portraits, maternity calm, cinema reels, and sacred inaugural ceremonies.</p>
+            <a class="btn btn--outline btn--sm" href="{{ site.brand.social.instagram_studio_url }}" target="_blank" rel="noopener noreferrer">Open {{ site.brand.social.instagram_studio_handle }} &rarr;</a>
           </div>
 
-          <div class="worlds-switcher__panel" data-world-panel="1" hidden>
-            <p>
-              Our daily visual chronicle of Varanasi's river ghats, morning boatmen, sandstone alleyways,
-              and seasonal festivals — followed by more than 35,000 community members across 829 published stories.
-            </p>
-            <a class="text-link" href="{{ site.brand.social.instagram_culture_url }}" target="_blank" rel="noopener noreferrer">
-              Visit {{ site.brand.social.instagram_culture_handle }} &rarr;
-            </a>
+          <div class="spec-tabs__panel" role="tabpanel" data-spec-panel="kashi-ig" hidden>
+            <h3>35,000+ Cultural Community Across Kashi</h3>
+            <p>829 visual stories documenting Varanasi boatmen, dawn sandstone light, ghats, and living heritage festivals.</p>
+            <a class="btn btn--outline btn--sm" href="{{ site.brand.social.instagram_culture_url }}" target="_blank" rel="noopener noreferrer">Explore {{ site.brand.social.instagram_culture_handle }} &rarr;</a>
           </div>
         </div>
       </div>
@@ -76,74 +60,25 @@ permalink: /about/
   </div>
 </section>
 
-<!-- BAND 03: HOW CLIENTS EXPERIENCE WORKING WITH VISHAL & VINAY -->
-<section class="band band--obsidian" aria-labelledby="ethos-pillars-heading">
+<section class="band band--dark" id="team" aria-labelledby="founders-heading">
   <div class="container">
-    <div class="section-header reveal">
-      <div class="section-header__main">
-        <p class="eyebrow eyebrow--gold">Studio Discipline</p>
-        <h2 id="ethos-pillars-heading" data-split-words>Three Standards Guiding Every Commission</h2>
+    <div class="section-header">
+      <div>
+        <span class="eyebrow eyebrow--brass">Leadership &amp; Institutional Recognition</span>
+        <h2 id="founders-heading" class="section-heading" data-split-words>Vishal Kumar &amp; Vinay Maurya</h2>
+        <p class="section-lead">{{ site.data.leadership.intro }}</p>
       </div>
-      <a class="btn btn--gold-outline" href="{{ '/services/' | relative_url }}">Browse All 8 Services</a>
+      <div class="section-header__action">
+        <a class="btn btn--brass" href="{{ '/studio/' | relative_url }}">Visit Lanka Studio Page</a>
+      </div>
     </div>
 
-    <div class="architectural-triptych" data-stagger-group>
-      <article class="triptych-col reveal" data-stagger-item>
-        <span class="triptych-col__numeral">01</span>
-        <h3>Joint Founder Stewardship</h3>
-        <p>
-          Clients engage directly with Founder Vishal Kumar and Co-Founder Vinay Maurya — ensuring seamless creative intent
-          meets reliable on-location timing and transparent planning.
-        </p>
-      </article>
-      <article class="triptych-col reveal" data-stagger-item>
-        <span class="triptych-col__numeral">02</span>
-        <h3>Zero Intrusive Spectacle</h3>
-        <p>
-          Whether beside sacred puja mantras or a newborn bedside, our cameras honor natural movement and quiet ambient light
-          instead of harsh artificial staging.
-        </p>
-      </article>
-      <article class="triptych-col reveal" data-stagger-item>
-        <span class="triptych-col__numeral">03</span>
-        <h3>Rooted Studio Provenance</h3>
-        <p>
-          Operating from <strong>{{ site.brand.address.full }}</strong> with punctual citywide dispatch across Varanasi
-          and pan-India travel commissions.
-        </p>
-      </article>
-    </div>
+    {% include leadership-duo.html %}
   </div>
 </section>
 
-<!-- BAND 04: ARCHIVAL PRINTS & KEEP-SAKE BOXES -->
-<section class="band band--ivory" aria-labelledby="heirloom-craft-heading">
+<section class="band band--linen">
   <div class="container">
-    <div class="split-asymmetric split-asymmetric--reverse">
-      <div class="reveal">
-        <p class="eyebrow eyebrow--muted">Heirloom Preservation</p>
-        <h2 id="heirloom-craft-heading" data-split-words>Crafted To Outlive Digital Feeds</h2>
-        <hr class="hairline-rule">
-        <p>
-          Every final digital gallery is delivered clean and unwatermarked so your photography belongs solely to your family.
-          Archival linen volumes and dark presentation boxes can be arranged personally through Vishal and Vinay upon booking.
-        </p>
-        <div class="cta-row">
-          <a class="btn btn--obsidian" href="{{ '/inquire/' | relative_url }}">Contact, Map &amp; Dates</a>
-          <a class="btn btn--ghost-dark" href="{{ '/varanasi/' | relative_url }}">Varanasi Monograph</a>
-        </div>
-      </div>
-      <div class="reveal">
-        {% include picture.html
-          slug="heirloom-linen-album"
-          alt="Embossed ivory linen wedding album reading PHOTO WALE BHAIYA Varanasi beside a dark keepsake box"
-          width=1376
-          height=768
-          ratio_class="ratio-3-2"
-          lightbox=true
-          lightbox_group="about-gallery"
-          caption="Bespoke ivory linen and basalt archival box design study." %}
-      </div>
-    </div>
+    {% include inquiry-concierge.html %}
   </div>
 </section>

@@ -1,10 +1,16 @@
-<div class="lightbox" id="pwb-lightbox" role="dialog" aria-modal="true" aria-label="Full-screen frame viewer" hidden data-lightbox>
+<div class="lightbox" id="pwb-lightbox" role="dialog" aria-modal="true" aria-label="Pro image inspection viewer" hidden data-lightbox>
   <div class="lightbox__backdrop" data-lightbox-close></div>
   <div class="lightbox__chrome">
-    <span class="lightbox__counter" data-lightbox-counter>1 / 1</span>
-    <button type="button" class="lightbox__close" aria-label="Close lightbox" data-lightbox-close>
-      Close <span aria-hidden="true">&times;</span>
-    </button>
+    <div>
+      <span class="lightbox__counter" data-lightbox-counter>1 / 1</span>
+      <span style="margin-left: 1rem; font-size: var(--text-xs); color: var(--brass-bright);" data-lightbox-meta></span>
+    </div>
+    <div class="lightbox__tools">
+      <button type="button" class="lightbox__btn" data-lightbox-zoom>Zoom 1.55x</button>
+      <button type="button" class="lightbox__close" aria-label="Close viewer" data-lightbox-close>
+        Close <span aria-hidden="true">&times;</span>
+      </button>
+    </div>
   </div>
 
   <div class="lightbox__stage">
@@ -13,10 +19,16 @@
     </button>
     <figure class="lightbox__figure">
       <img class="lightbox__img" src="" alt="" data-lightbox-img>
-      <figcaption class="lightbox__caption" data-lightbox-caption></figcaption>
     </figure>
     <button type="button" class="lightbox__nav lightbox__nav--next" aria-label="Next image" data-lightbox-next>
       <span aria-hidden="true">&rarr;</span>
     </button>
+  </div>
+
+  <div class="lightbox__meta-bar">
+    <p class="lightbox__caption" data-lightbox-caption></p>
+    <a class="btn btn--brass btn--sm" href="/book/" data-lightbox-book-link>
+      Book Similar Session &rarr;
+    </a>
   </div>
 </div>

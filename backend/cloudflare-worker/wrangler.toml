@@ -1,0 +1,21 @@
+name = "pwb-booking-api"
+main = "worker.js"
+compatibility_date = "2026-12-01"
+
+[vars]
+ALLOWED_ORIGIN = "https://banaraswalebhaiya.com"
+STUDIO_WHATSAPP = "916202031810"
+STUDIO_NOTIFY_EMAIL = "Photowalebhaiya01@gmail.com"
+
+# Configure D1 binding & secrets before deploying:
+# 1. npx wrangler d1 create pwb-bookings
+# 2. npx wrangler d1 execute pwb-bookings --remote --file=schema.sql
+# 3. Uncomment [[d1_databases]] with your database_id:
+# [[d1_databases]]
+# binding = "DB"
+# database_name = "pwb-bookings"
+# database_id = "REPLACE_WITH_D1_DATABASE_ID"
+#
+# 4. npx wrangler secret put ADMIN_PASSWORD
+#    npx wrangler secret put SESSION_SECRET
+#    npx wrangler secret put RESEND_API_KEY

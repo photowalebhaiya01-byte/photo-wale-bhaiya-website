@@ -1,0 +1,331 @@
+---
+layout: page
+title: "Book a Photoshoot — PHOTO WALE BHAIYA Studio Varanasi"
+eyebrow: "6-Step Photoshoot Reservation Desk"
+hero_title: "Commission Your Session or Celebration"
+lead: "Choose your discipline, tailor preferences, request a preferred date & time, and receive an instant reference code tracked directly by Vishal Kumar & Vinay Maurya."
+masthead_meta: "Preferred Date Request · Subject to Studio Confirmation"
+permalink: /book/
+header_theme: light
+load_booking_js: true
+hide_floating_dock: true
+---
+<section class="band band--ivory" data-booking-app>
+  <div class="container">
+    <div class="booking-shell">
+      <div>
+        <ol class="booking-stepper" aria-label="Booking progress">
+          <li class="booking-stepper__step is-active" data-step-indicator="1">
+            <span class="booking-stepper__num">01</span><span>Service</span>
+          </li>
+          <li class="booking-stepper__step" data-step-indicator="2">
+            <span class="booking-stepper__num">02</span><span>Preferences</span>
+          </li>
+          <li class="booking-stepper__step" data-step-indicator="3">
+            <span class="booking-stepper__num">03</span><span>Date &amp; Time</span>
+          </li>
+          <li class="booking-stepper__step" data-step-indicator="4">
+            <span class="booking-stepper__num">04</span><span>Your Info</span>
+          </li>
+          <li class="booking-stepper__step" data-step-indicator="5">
+            <span class="booking-stepper__num">05</span><span>Review</span>
+          </li>
+          <li class="booking-stepper__step" data-step-indicator="6">
+            <span class="booking-stepper__num">06</span><span>Confirm</span>
+          </li>
+        </ol>
+
+        <form id="pwb-booking-form" class="booking-panel" novalidate>
+          <div style="position: absolute; left: -9999px; opacity: 0; pointer-events: none;" aria-hidden="true">
+            <label for="company_website">Company Website</label>
+            <input type="text" id="company_website" name="company_website" tabindex="-1" autocomplete="off">
+          </div>
+
+          <div id="pwb-form-global-alert" class="form-alert form-alert--error" hidden role="alert"></div>
+
+          <!-- STEP 1 -->
+          <div class="booking-step-pane" data-step-pane="1">
+            <span class="eyebrow">Step 01 of 06</span>
+            <h2 class="section-heading" style="margin-bottom: 0.5rem;">Choose Photography Discipline</h2>
+            <p style="font-size: var(--text-sm); color: var(--ink-secondary); margin-bottom: 1.5rem;">
+              Select the service closest to your photoshoot or event. Specific requirements can be tailored next.
+            </p>
+
+            <div class="service-pick-grid" role="radiogroup" aria-label="Photography Service Discipline">
+              {% for cat in site.data.services.categories %}
+              <button
+                type="button"
+                class="service-pick-card"
+                data-service-choice
+                data-slug="{{ cat.slug }}"
+                data-title="{{ cat.title | escape }}">
+                <span class="service-pick-card__tag">{{ cat.number }} · {{ cat.hindi_subtitle }}</span>
+                <span class="service-pick-card__title">{{ cat.title }}</span>
+                <span class="service-pick-card__meta">{{ cat.short_hook }}</span>
+              </button>
+              {% endfor %}
+
+              <button
+                type="button"
+                class="service-pick-card"
+                data-service-choice
+                data-slug="custom-photoshoot"
+                data-title="Custom / Fashion / Product / Editorial Shoot">
+                <span class="service-pick-card__tag">09 · Custom Commission</span>
+                <span class="service-pick-card__title">Custom / Studio / Fashion / Brand Shoot</span>
+                <span class="service-pick-card__meta">Bespoke editorial portraits, lookbooks, or custom multi-discipline briefs.</span>
+              </button>
+            </div>
+            <p id="err-service" class="form-error" style="margin-top: 0.75rem;" hidden>Please select a photography service discipline to continue.</p>
+
+            <div class="booking-actions-bar">
+              <span></span>
+              <button type="button" class="btn btn--primary" data-step-next="2">Continue to Preferences &rarr;</button>
+            </div>
+          </div>
+
+          <!-- STEP 2 -->
+          <div class="booking-step-pane" data-step-pane="2" hidden>
+            <span class="eyebrow">Step 02 of 06</span>
+            <h2 class="section-heading" style="margin-bottom: 0.5rem;">Tailor Photoshoot Preferences</h2>
+            <p style="font-size: var(--text-sm); color: var(--ink-secondary); margin-bottom: 1.5rem;">
+              Configuring options for <strong id="pref-service-label">your shoot</strong>.
+            </p>
+
+            <div class="form-grid">
+              <div class="form-field form-field--full">
+                <label class="form-label" for="pref-subservice">Specific Shoot Focus / Sub-Category (Optional)</label>
+                <input type="text" id="pref-subservice" class="form-input" placeholder="e.g., Sunrise Boat Session, Bridal & Baraat, New Car Showroom Delivery">
+              </div>
+
+              <div class="form-field">
+                <label class="form-label" for="pref-coverage">Deliverable Style</label>
+                <select id="pref-coverage" class="form-select">
+                  <option value="Photography + Cinema / Reels">Photography + Cinema / Reels</option>
+                  <option value="Photography Only">Editorial Photography Only</option>
+                  <option value="Cinema & Vertical Reels Only">Cinema &amp; Vertical Reels Only</option>
+                </select>
+              </div>
+
+              <div class="form-field">
+                <label class="form-label" for="pref-setting">Preferred Environment</label>
+                <select id="pref-setting" class="form-select">
+                  <option value="On-Location / Venue / Outdoor">On-Location / Venue / Ghats</option>
+                  <option value="Indoor Studio / Residence">Indoor / Studio / Residence</option>
+                  <option value="Both Indoor & Outdoor">Combination of Studio &amp; Outdoor</option>
+                </select>
+              </div>
+
+              <div class="form-field">
+                <label class="form-label" for="pref-participants">Estimated People / Guests</label>
+                <select id="pref-participants" class="form-select">
+                  <option value="Solo (1 person)">Solo (1 person)</option>
+                  <option value="Couple (2 people)">Couple (2 people)</option>
+                  <option value="Small Family / Group (3-15)">Small Family / Group (3–15)</option>
+                  <option value="Intimate Gathering (15-75)">Intimate Gathering (15–75)</option>
+                  <option value="Full Celebration / Wedding (75+)">Full Celebration / Wedding (75+)</option>
+                </select>
+              </div>
+
+              <div class="form-field" id="conditional-wedding-days" hidden>
+                <label class="form-label" for="pref-wedding-days">Ceremony Span / Functions</label>
+                <input type="text" id="pref-wedding-days" class="form-input" placeholder="e.g., 2 Days (Haldi, Sangeet, Wedding + Vidaai)">
+              </div>
+
+              <div class="form-field" id="conditional-vehicle-model" hidden>
+                <label class="form-label" for="pref-vehicle-model">Dealership &amp; Vehicle Model</label>
+                <input type="text" id="pref-vehicle-model" class="form-input" placeholder="e.g., Hyundai Creta · Sigra / DLW Showroom">
+              </div>
+
+              <div class="form-field" id="conditional-varanasi-route" hidden>
+                <label class="form-label" for="pref-varanasi-route">Preferred Kashi Zone / Ghat</label>
+                <input type="text" id="pref-varanasi-route" class="form-input" placeholder="e.g., Assi Ghat Boat + Dashashwamedh / Ramnagar">
+              </div>
+
+              <div class="form-field form-field--full">
+                <label class="form-label" for="pref-style-note">Lighting / Visual Tone Note (Optional)</label>
+                <input type="text" id="pref-style-note" class="form-input" placeholder="Candid documentary, heritage warm tones, traditional ritual priority...">
+              </div>
+            </div>
+
+            <div class="booking-actions-bar">
+              <button type="button" class="btn btn--outline" data-step-prev="1">&larr; Back</button>
+              <button type="button" class="btn btn--primary" data-step-next="3">Continue to Date &amp; Time &rarr;</button>
+            </div>
+          </div>
+
+          <!-- STEP 3 -->
+          <div class="booking-step-pane" data-step-pane="3" hidden>
+            <span class="eyebrow">Step 03 of 06</span>
+            <h2 class="section-heading" style="margin-bottom: 0.5rem;">Preferred Date &amp; Lighting Window</h2>
+            <p class="form-alert" style="margin-bottom: 1.5rem;">
+              Note: This submits a <strong>preferred date &amp; time request</strong> (not an automated reservation). Final confirmation is made directly by our Varanasi studio team.
+            </p>
+
+            <div class="form-grid">
+              <div class="form-field">
+                <label class="form-label" for="booking-date">Preferred Shoot Date *</label>
+                <input type="date" id="booking-date" name="preferred_date" class="form-input" required>
+                <span class="form-hint">Past dates are disabled (IST calendar).</span>
+                <span id="err-date" class="form-error" hidden>Please choose today or a future date.</span>
+              </div>
+
+              <div class="form-field">
+                <label class="form-label" for="booking-time">Preferred Lighting / Session Window *</label>
+                <select id="booking-time" name="preferred_time" class="form-select" required>
+                  <option value="">Select preferred time window...</option>
+                  <option value="Dawn / Sunrise Boat (05:30 AM – 08:30 AM)">Dawn / Sunrise (05:30 AM – 08:30 AM)</option>
+                  <option value="Morning Natural Light (08:30 AM – 11:30 AM)">Morning Natural Light (08:30 AM – 11:30 AM)</option>
+                  <option value="Midday Indoor / Puja Muhurat (11:30 AM – 03:30 PM)">Midday Studio / Muhurat (11:30 AM – 03:30 PM)</option>
+                  <option value="Golden Hour &amp; Sunset (03:30 PM – 06:30 PM)">Golden Hour &amp; Sunset (03:30 PM – 06:30 PM)</option>
+                  <option value="Evening Reception / Aarti (06:30 PM Onwards)">Evening Reception / Aarti (06:30 PM Onwards)</option>
+                  <option value="Full Day / Multi-Session Schedule">Full Day / Multi-Session Schedule</option>
+                </select>
+                <span id="err-time" class="form-error" hidden>Please pick your preferred time window.</span>
+              </div>
+
+              <div class="form-field form-field--full">
+                <label style="display: inline-flex; align-items: center; gap: 0.6rem; font-size: var(--text-sm); cursor: pointer;">
+                  <input type="checkbox" id="booking-flexible" style="width: 18px; height: 18px;">
+                  <span>My dates are flexible (+/- 2 days) if sunrise or auspicious muhurat timing is busy.</span>
+                </label>
+              </div>
+            </div>
+
+            <div class="booking-actions-bar">
+              <button type="button" class="btn btn--outline" data-step-prev="2">&larr; Back</button>
+              <button type="button" class="btn btn--primary" data-step-next="4">Continue to Your Info &rarr;</button>
+            </div>
+          </div>
+
+          <!-- STEP 4 -->
+          <div class="booking-step-pane" data-step-pane="4" hidden>
+            <span class="eyebrow">Step 04 of 06</span>
+            <h2 class="section-heading" style="margin-bottom: 0.5rem;">Client &amp; Venue Information</h2>
+            <p style="font-size: var(--text-sm); color: var(--ink-secondary); margin-bottom: 1.5rem;">
+              Used strictly by Vishal Kumar &amp; Vinay Maurya to verify crew availability and reply.
+            </p>
+
+            <div class="form-grid">
+              <div class="form-field">
+                <label class="form-label" for="cust-name">Full Name *</label>
+                <input type="text" id="cust-name" class="form-input" autocomplete="name" placeholder="Your full name" required>
+                <span id="err-name" class="form-error" hidden>Please enter your full name.</span>
+              </div>
+
+              <div class="form-field">
+                <label class="form-label" for="cust-phone">Phone Number *</label>
+                <input type="tel" id="cust-phone" class="form-input" autocomplete="tel" placeholder="+91 98XXXXXXXX" required>
+                <span id="err-phone" class="form-error" hidden>Please provide at least 10 digits.</span>
+              </div>
+
+              <div class="form-field">
+                <label class="form-label" for="cust-wa">WhatsApp Number (if different)</label>
+                <input type="tel" id="cust-wa" class="form-input" placeholder="Leave blank if same as Phone">
+              </div>
+
+              <div class="form-field">
+                <label class="form-label" for="cust-email">Email Address *</label>
+                <input type="email" id="cust-email" class="form-input" autocomplete="email" placeholder="you@example.com" required>
+                <span id="err-email" class="form-error" hidden>Please enter a valid email address.</span>
+              </div>
+
+              <div class="form-field">
+                <label class="form-label" for="cust-city">City / Venue Location *</label>
+                <input type="text" id="cust-city" class="form-input" placeholder="e.g., Lanka Varanasi / Taj Ganges / Lucknow" required>
+                <span id="err-city" class="form-error" hidden>Please enter city or venue location.</span>
+              </div>
+
+              <div class="form-field">
+                <label class="form-label" for="cust-contact-pref">Preferred Contact Method</label>
+                <select id="cust-contact-pref" class="form-select">
+                  <option value="WhatsApp">WhatsApp Message</option>
+                  <option value="Phone Call">Phone Call</option>
+                  <option value="Email">Email Reply</option>
+                </select>
+              </div>
+
+              <div class="form-field form-field--full">
+                <label class="form-label" for="cust-message">Additional Notes or Questions (Optional)</label>
+                <textarea id="cust-message" class="form-textarea" placeholder="Share venue schedule, family rituals, or special camera requests."></textarea>
+              </div>
+            </div>
+
+            <div class="booking-actions-bar">
+              <button type="button" class="btn btn--outline" data-step-prev="3">&larr; Back</button>
+              <button type="button" class="btn btn--primary" data-step-next="5">Review Complete Request &rarr;</button>
+            </div>
+          </div>
+
+          <!-- STEP 5 -->
+          <div class="booking-step-pane" data-step-pane="5" hidden>
+            <span class="eyebrow">Step 05 of 06</span>
+            <h2 class="section-heading" style="margin-bottom: 0.5rem;">Review &amp; Submit Booking Request</h2>
+            <p style="font-size: var(--text-sm); color: var(--ink-secondary);">
+              Inspect every detail below before sending your request to our studio desk.
+            </p>
+
+            <dl class="review-grid" id="pwb-review-ledger"></dl>
+
+            <div id="pwb-submit-error" class="form-alert form-alert--error" hidden role="alert"></div>
+
+            <div class="booking-actions-bar">
+              <button type="button" class="btn btn--outline" data-step-prev="4">&larr; Edit Info</button>
+              <button type="submit" id="pwb-submit-btn" class="btn btn--primary">Submit Booking Request &rarr;</button>
+            </div>
+          </div>
+
+          <!-- STEP 6 -->
+          <div class="booking-step-pane" data-step-pane="6" hidden>
+            <div id="pwb-outcome-box"></div>
+          </div>
+        </form>
+
+        <!-- Track Existing Reference -->
+        <div class="concierge-card" style="margin-top: 2rem;">
+          <span class="eyebrow">Already Submitted?</span>
+          <h3 style="font-size: 1.35rem; margin-bottom: 0.45rem;">Check Existing Booking Request Status</h3>
+          <p style="font-size: var(--text-xs); color: var(--ink-secondary); margin-bottom: 1rem;">
+            Enter your Reference Number (e.g., <code>PWB-2026-A7E0</code>) and confirmation lookup token.
+          </p>
+          <form id="pwb-status-lookup" class="form-grid" style="align-items: end;">
+            <div class="form-field">
+              <label class="form-label" for="lookup-ref">Reference Number</label>
+              <input type="text" id="lookup-ref" class="form-input" placeholder="PWB-2026-XXXX" required>
+            </div>
+            <div class="form-field">
+              <label class="form-label" for="lookup-token">Lookup Token</label>
+              <input type="text" id="lookup-token" class="form-input" placeholder="Token from receipt" required>
+            </div>
+            <div class="form-field form-field--full">
+              <button type="submit" class="btn btn--outline btn--sm">Check Status</button>
+            </div>
+          </form>
+          <div id="pwb-lookup-result" style="margin-top: 1rem;" hidden></div>
+        </div>
+      </div>
+
+      <aside class="booking-summary-box" aria-label="Live Reservation Summary">
+        <span class="eyebrow eyebrow--brass">Studio Dispatch Summary</span>
+        <h3 style="font-size: 1.55rem; color: var(--ink-light); margin-bottom: 0.25rem;">Your Brief</h3>
+        <p style="font-size: var(--text-xs); color: var(--ink-light-muted);">Bhagwanpur, Lanka · Varanasi</p>
+
+        <ul class="summary-rows">
+          <li><span>Service</span><span id="sum-service">Not selected yet</span></li>
+          <li><span>Format</span><span id="sum-coverage">Photography + Cinema</span></li>
+          <li><span>Setting</span><span id="sum-setting">On-Location / Venue</span></li>
+          <li><span>Date</span><span id="sum-date">Pending Step 03</span></li>
+          <li><span>Window</span><span id="sum-time">Pending Step 03</span></li>
+          <li><span>Client</span><span id="sum-name">Pending Step 04</span></li>
+        </ul>
+
+        <p style="font-size: var(--text-xs); color: var(--ink-light-secondary); margin-bottom: 1rem;">
+          Need immediate availability for an urgent sunrise or showroom handover?
+        </p>
+        <a class="btn btn--light-outline btn--sm" style="width: 100%;" href="tel:{{ site.brand.phone_tel }}">
+          Call {{ site.brand.phone_display }}
+        </a>
+      </aside>
+    </div>
+  </div>
+</section>

@@ -1,14 +1,12 @@
-// ==============================================================================
-// LAYOUT GRID & TONAL BAND RHYTHM
-// ==============================================================================
+// =============================================================================
+// Grid Containers, Thematic Gallery Bands & Mastheads
+// =============================================================================
 
 .container {
   width: 100%;
   max-width: var(--container-max);
-  margin-left: auto;
-  margin-right: auto;
-  padding-left: var(--gutter);
-  padding-right: var(--gutter);
+  margin-inline: auto;
+  padding-inline: var(--gutter);
 }
 
 .container--narrow {
@@ -17,113 +15,202 @@
 
 .band {
   position: relative;
-  padding-top: var(--section-pad);
-  padding-bottom: var(--section-pad);
+  padding-block: var(--section-pad);
 }
 
-.band--obsidian {
-  background-color: var(--color-obsidian);
-  color: var(--color-ivory);
-}
-
-.band--basalt {
-  background-color: var(--color-basalt);
-  color: var(--color-ivory);
+.band--compact {
+  padding-block: var(--section-pad-sm);
 }
 
 .band--ivory {
-  background-color: var(--color-ivory);
-  color: var(--color-obsidian);
+  background-color: var(--surface-ivory);
+  color: var(--ink-primary);
 }
 
-.band--sandstone {
-  background-color: var(--color-sandstone);
-  color: var(--color-obsidian);
+.band--linen {
+  background-color: var(--surface-linen);
+  color: var(--ink-primary);
+}
+
+.band--limestone {
+  background-color: var(--surface-limestone);
+  color: var(--ink-primary);
+}
+
+.band--dark {
+  background-color: var(--obsidian);
+  color: var(--ink-light);
+}
+
+.band--deep {
+  background-color: var(--obsidian-deep);
+  color: var(--ink-light);
+}
+
+// Eyebrow & Typography Accents
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.65rem;
+  font-family: var(--font-sans);
+  font-size: var(--text-micro);
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--terracotta);
+  margin-bottom: 0.85rem;
+
+  &::before {
+    content: "";
+    width: 24px;
+    height: 1px;
+    background: currentColor;
+    opacity: 0.72;
+  }
+}
+
+.eyebrow--brass {
+  color: var(--brass-bright);
+}
+
+.eyebrow--muted {
+  color: var(--ink-muted);
+}
+
+.section-heading {
+  font-family: var(--font-display);
+  font-size: var(--text-h2);
+  font-weight: 500;
+  line-height: 1.07;
+  margin-bottom: 0.95rem;
+  color: inherit;
+
+  em {
+    font-style: italic;
+    font-weight: 400;
+  }
+}
+
+.section-lead {
+  font-size: var(--text-lead);
+  line-height: 1.62;
+  color: var(--ink-secondary);
+  max-width: 60ch;
+}
+
+.band--dark .section-lead,
+.band--deep .section-lead {
+  color: var(--ink-light-secondary);
 }
 
 .section-header {
+  display: grid;
+  gap: 1.25rem;
+  align-items: end;
+  margin-bottom: clamp(2rem, 4vw, 3.25rem);
+
+  @media (min-width: 900px) {
+    grid-template-columns: 1.25fr 0.75fr;
+    gap: 2.5rem;
+  }
+}
+
+.section-header__action {
   display: flex;
   flex-wrap: wrap;
-  justify-content: space-between;
-  align-items: flex-end;
-  gap: 1.5rem 2.5rem;
-  margin-bottom: clamp(2.5rem, 5vw, 3.75rem);
-  padding-bottom: 1.5rem;
-  border-bottom: 1px solid var(--line-dark);
+  gap: 0.85rem;
 
-  .band--obsidian &,
-  .band--basalt & {
-    border-bottom-color: var(--line-light);
+  @media (min-width: 900px) {
+    justify-content: flex-end;
   }
 }
 
-.section-header__main {
-  max-width: 62ch;
-}
+// Page Hero Masthead
+.page-masthead {
+  padding-top: calc(var(--header-h) + clamp(2.6rem, 5vw, 4.5rem));
+  padding-bottom: clamp(2.75rem, 5vw, 4.25rem);
+  border-bottom: 1px solid var(--border-stone);
+  background-color: var(--surface-linen);
+  color: var(--ink-primary);
 
-.section-header__lead {
-  margin-top: 0.85rem;
-  color: var(--color-taupe-dark);
+  &.page-masthead--dark {
+    background-color: var(--obsidian);
+    color: var(--ink-light);
+    border-bottom-color: var(--border-dark);
 
-  .band--obsidian &,
-  .band--basalt & {
-    color: var(--color-taupe-light);
+    .page-masthead__lead {
+      color: var(--ink-light-secondary);
+    }
+
+    .page-masthead__meta {
+      border-top-color: var(--border-dark);
+      color: var(--ink-light-muted);
+    }
   }
 }
 
-.section-header--centered {
-  justify-content: center;
-  text-align: center;
+.page-masthead__grid {
+  display: grid;
+  gap: 1.75rem;
+  align-items: end;
 
-  .section-header__main {
-    margin-left: auto;
-    margin-right: auto;
+  @media (min-width: 900px) {
+    grid-template-columns: 1.35fr 0.65fr;
+    gap: 3rem;
   }
 }
 
+.page-masthead__title {
+  font-size: var(--text-h1);
+  line-height: 1.04;
+  margin-bottom: 1rem;
+}
+
+.page-masthead__lead {
+  font-size: var(--text-lead);
+  color: var(--ink-secondary);
+  max-width: 58ch;
+  line-height: 1.62;
+}
+
+.page-masthead__meta {
+  border-top: 1px solid var(--border-stone);
+  padding-top: 1rem;
+  font-size: var(--text-xs);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--ink-muted);
+  display: grid;
+  gap: 0.45rem;
+}
+
+// Hairline Architectural Grids
 .grid-2 {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: clamp(1.75rem, 3.2vw, 2.75rem);
+  gap: clamp(1.5rem, 3vw, 2.75rem);
 
-  @media (max-width: 767px) {
-    grid-template-columns: minmax(0, 1fr);
+  > * {
+    min-width: 0;
+  }
+
+  @media (min-width: 820px) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
 
 .grid-3 {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: clamp(1.5rem, 2.8vw, 2.25rem);
+  gap: clamp(1.25rem, 2.5vw, 2rem);
 
-  @media (max-width: 960px) {
+  > * {
+    min-width: 0;
+  }
+
+  @media (min-width: 680px) {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
-  @media (max-width: 640px) {
-    grid-template-columns: minmax(0, 1fr);
+  @media (min-width: 1040px) {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
   }
-}
-
-.split-asymmetric {
-  display: grid;
-  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
-  gap: clamp(2rem, 5vw, 4.5rem);
-  align-items: center;
-
-  &--reverse {
-    grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
-  }
-
-  @media (max-width: 900px) {
-    grid-template-columns: minmax(0, 1fr);
-  }
-}
-
-.cta-row {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 1rem;
-  margin-top: 2rem;
 }

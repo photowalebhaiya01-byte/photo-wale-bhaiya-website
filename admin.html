@@ -1,0 +1,82 @@
+---
+layout: page
+title: "Studio Inquiry Console — PHOTO WALE BHAIYA Staff Portal"
+eyebrow: "Protected Studio Operations"
+hero_title: "Booking & Inquiry Management Console"
+lead: "Authorized internal dashboard for Vishal Kumar & Vinay Maurya to review photoshoot inquiries, update booking statuses, and maintain session notes."
+masthead_meta: "Restricted Studio Access · Server Token Auth"
+permalink: /admin/
+header_theme: dark
+load_admin_js: true
+hide_floating_dock: true
+sitemap: false
+---
+<section class="band band--ivory" data-admin-app>
+  <div class="container">
+    <div id="pwb-admin-login-box" class="concierge-card" style="max-width: 460px; margin-inline: auto;">
+      <span class="eyebrow">Studio Authentication</span>
+      <h2 style="font-size: 1.75rem; margin-bottom: 0.65rem;">Sign In to Studio Desk</h2>
+      <p style="font-size: var(--text-sm); color: var(--ink-secondary); margin-bottom: 1.25rem;">
+        Enter the studio administrative password configured via <code>PWB_ADMIN_PASSWORD</code> on the booking server.
+      </p>
+      <div id="pwb-admin-login-error" class="form-alert form-alert--error" hidden role="alert"></div>
+      <form id="pwb-admin-login-form" style="display: grid; gap: 1rem;">
+        <div class="form-field">
+          <label class="form-label" for="admin-api-override">Backend API Base URL (Optional Override)</label>
+          <input type="url" id="admin-api-override" class="form-input" placeholder="Auto-detected (e.g. http://127.0.0.1:8787)">
+        </div>
+        <div class="form-field">
+          <label class="form-label" for="admin-password">Admin Password</label>
+          <input type="password" id="admin-password" class="form-input" autocomplete="current-password" required>
+        </div>
+        <button type="submit" class="btn btn--obsidian">Unlock Inquiry Dashboard</button>
+      </form>
+    </div>
+
+    <div id="pwb-admin-dashboard" hidden>
+      <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 1rem; margin-bottom: 1.5rem;">
+        <div>
+          <span class="eyebrow">Live Inquiry Queue</span>
+          <h2 class="section-heading" style="margin-bottom: 0;">Photoshoot Inquiries</h2>
+        </div>
+        <div class="btn-group">
+          <button type="button" id="admin-refresh-btn" class="btn btn--outline btn--sm">Refresh Queue</button>
+          <button type="button" id="admin-logout-btn" class="btn btn--obsidian btn--sm">Sign Out</button>
+        </div>
+      </div>
+
+      <div class="admin-stats-bar" id="admin-stats-bar"></div>
+
+      <div class="filter-bar" style="justify-content: space-between; margin-bottom: 1.5rem;">
+        <div class="btn-group" id="admin-status-filters">
+          <button type="button" class="filter-chip is-active" data-status-filter="">All</button>
+          <button type="button" class="filter-chip" data-status-filter="New">New</button>
+          <button type="button" class="filter-chip" data-status-filter="Contacted">Contacted</button>
+          <button type="button" class="filter-chip" data-status-filter="Awaiting Confirmation">Awaiting Confirmation</button>
+          <button type="button" class="filter-chip" data-status-filter="Confirmed">Confirmed</button>
+          <button type="button" class="filter-chip" data-status-filter="Completed">Completed</button>
+          <button type="button" class="filter-chip" data-status-filter="Cancelled">Cancelled</button>
+        </div>
+        <input type="search" id="admin-search-input" class="form-input" style="max-width: 260px;" placeholder="Search name, phone, ref ID...">
+      </div>
+
+      <div id="admin-action-alert" class="form-alert" hidden></div>
+
+      <div class="admin-table-wrap">
+        <table class="admin-table">
+          <thead>
+            <tr>
+              <th>Ref ID &amp; Submitted</th>
+              <th>Client Contact</th>
+              <th>Service &amp; Preferences</th>
+              <th>Requested Date</th>
+              <th>Status &amp; Studio Notes</th>
+              <th>Action</th>
+            </tr>
+          </thead>
+          <tbody id="admin-table-body"></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</section>

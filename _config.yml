@@ -73,6 +73,7 @@ brand:
 
 # Optional External Integrations (Add IDs/endpoints when provisioned)
 integrations:
+  booking_api_url: "" # Optional Cloudflare Worker / VPS booking backend URL (auto-detects http://127.0.0.1:8787 locally)
   formspree_endpoint: "" # e.g., "https://formspree.io/f/your-form-id"
   ga4_measurement_id: "" # e.g., "G-XXXXXXXXXX"
 
@@ -128,6 +129,7 @@ plugins:
 
 exclude:
   - .github
+  - backend
   - _config_dev.yml
   - _config_coming_soon.yml
   - _site_coming_soon
@@ -136,6 +138,7 @@ exclude:
   - Gemfile.lock
   - README.md
   - CONTENT-GUIDE.md
+  - SETUP-BOOKING-BACKEND.md
   - PHOTO_WALE_BHAIYA_Brand_Digital_Growth_Strategy.pptx
   - PHOTO_WALE_BHAIYA_Executive_Brand_Book.pdf
   - node_modules

@@ -1,333 +1,156 @@
-// ==============================================================================
-// SEVEN-STAR ARCHITECTURAL STUDIO PRELOADER — SPLIT CURTAINS & CREST REVEAL
-// Zero spinners, zero progress bars, zero numeric telemetry clutter.
-// ==============================================================================
+// =============================================================================
+// Optical Aperture Preloader — Fast Split Shutter Curtains & Crest Choreography
+// Guarantees Hero interactivity in <= 1.2s, instant Skip & Reduced-Motion bypass
+// =============================================================================
 
 .preloader {
-  display: none;
+  position: fixed;
+  inset: 0;
+  z-index: var(--z-preloader);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1.5rem;
+  color: var(--ink-light);
+  pointer-events: auto;
 }
 
-html.has-preloader {
-  overflow: hidden;
-
-  .preloader {
-    position: fixed;
-    inset: 0;
-    z-index: 5000;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    padding: clamp(1.5rem, 5vw, 3.5rem);
-    color: var(--color-ivory);
-    pointer-events: auto;
-  }
+.preloader.is-done,
+.preloader[hidden] {
+  display: none !important;
+  pointer-events: none !important;
 }
 
-.preloader__door {
+.preloader__curtain {
   position: absolute;
   top: 0;
   bottom: 0;
-  width: 50.25%;
-  z-index: 2;
-  background-color: #080706;
+  width: 50.5%;
+  background: var(--obsidian-deep);
+  transition: transform 0.7s var(--ease-editorial);
   will-change: transform;
-  transition: transform 920ms cubic-bezier(0.76, 0, 0.24, 1);
 
   &--left {
     left: 0;
-    border-right: 1px solid rgba(198, 164, 109, 0.16);
+    border-right: 1px solid rgba(223, 194, 142, 0.16);
   }
 
   &--right {
     right: 0;
-    border-left: 1px solid rgba(198, 164, 109, 0.16);
+    border-left: 1px solid rgba(223, 194, 142, 0.16);
   }
 }
 
-.preloader__still {
-  position: absolute;
-  inset: 0;
-  z-index: 2;
-  pointer-events: none;
-  overflow: hidden;
-  transition: opacity 720ms var(--ease-editorial);
-
-  img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    opacity: 0.17;
-    transform: scale(1.07);
-    filter: sepia(18%) contrast(1.06) brightness(0.76);
-    animation: pwbMistDrift 6s ease-out forwards;
-  }
+.preloader.is-leaving .preloader__curtain--left {
+  transform: translateX(-100%);
 }
 
-.preloader__vignette {
-  position: absolute;
-  inset: 0;
-  background:
-    radial-gradient(ellipse 68% 62% at 50% 48%, rgba(8, 7, 6, 0.24) 0%, #080706 78%),
-    linear-gradient(180deg, rgba(8, 7, 6, 0.72) 0%, rgba(8, 7, 6, 0.35) 50%, rgba(8, 7, 6, 0.88) 100%);
+.preloader.is-leaving .preloader__curtain--right {
+  transform: translateX(100%);
+}
+
+.preloader.is-leaving .preloader__stage {
+  opacity: 0;
+  transform: scale(0.96);
 }
 
 .preloader__stage {
   position: relative;
-  z-index: 4;
+  z-index: 3;
   display: flex;
   flex-direction: column;
   align-items: center;
   text-align: center;
-  max-width: min(760px, 92vw);
-  transition: opacity 560ms var(--ease-editorial), transform 760ms var(--ease-editorial);
-  will-change: opacity, transform;
+  gap: 0.9rem;
+  transition: opacity 0.36s ease, transform 0.45s var(--ease-editorial);
 }
 
-.preloader__crest {
-  margin-bottom: clamp(1.35rem, 3.2vh, 2.25rem);
-  will-change: transform, opacity;
+.preloader__iris {
+  width: 74px;
+  height: 74px;
+  border: 1px solid var(--border-brass);
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  color: var(--brass-bright);
+  position: relative;
 
-  &-svg {
-    width: clamp(86px, 12vw, 114px);
-    height: auto;
-    display: block;
+  &::before {
+    content: "";
+    position: absolute;
+    inset: -7px;
+    border: 1px dashed rgba(223, 194, 142, 0.35);
+    border-radius: 50%;
+    animation: pwbIrisSpin 14s linear infinite;
   }
 }
 
-.crest-ring--outer {
-  stroke-dasharray: 340;
-  stroke-dashoffset: 340;
-  animation: pwbCrestDraw 1100ms var(--ease-editorial) 100ms forwards;
+.preloader__kicker {
+  font-size: var(--text-micro);
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: var(--brass-bright);
 }
 
-.crest-ring--inner {
-  stroke-dasharray: 290;
-  stroke-dashoffset: -290;
-  animation: pwbCrestDraw 1050ms var(--ease-editorial) 240ms forwards;
-}
-
-.crest-tick {
-  opacity: 0;
-  animation: pwbFadeSoft 700ms ease 480ms forwards;
-}
-
-.crest-mono,
-.crest-city {
-  opacity: 0;
-  animation: pwbFadeSoft 720ms var(--ease-editorial) 360ms forwards;
-}
-
-.preloader__kashi {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.7rem;
-  margin: 0 0 0.85rem;
-  font-family: var(--font-sans);
-  font-size: clamp(0.6rem, 0.95vw, 0.6875rem);
+.preloader__title {
+  font-family: var(--font-display);
+  font-size: clamp(1.85rem, 4.2vw, 2.75rem);
   font-weight: 500;
-  letter-spacing: 0.32em;
+  letter-spacing: 0.08em;
+  color: var(--ink-light);
+}
+
+.preloader__city {
+  font-size: var(--text-xs);
+  letter-spacing: 0.14em;
   text-transform: uppercase;
-  color: var(--color-gold);
-  animation: pwbRiseClean 680ms var(--ease-editorial) 220ms both;
-
-  span[lang="hi"] {
-    font-family: var(--font-deva);
-    letter-spacing: 0.08em;
-    font-size: 0.82rem;
-  }
+  color: var(--ink-light-muted);
 }
 
-.preloader__brand {
-  margin: 0;
-  font-family: var(--font-serif);
-  font-size: clamp(1.45rem, 4.2vw, 3.35rem);
-  font-weight: 400;
-  line-height: 1.08;
-  letter-spacing: clamp(0.14em, 0.38vw, 0.26em);
-  text-transform: uppercase;
-  color: var(--color-ivory);
-  animation: pwbBrandSettle 980ms var(--ease-editorial) 280ms both;
-
-  @media (max-width: 480px) {
-    font-size: clamp(1.22rem, 6.2vw, 1.65rem);
-    letter-spacing: 0.12em;
-  }
-}
-
-.preloader__char-mask {
-  display: inline-block;
-  overflow: hidden;
-  vertical-align: bottom;
-}
-
-.preloader__char {
-  display: inline-block;
-  will-change: transform, opacity;
-}
-
-.preloader__rule {
-  width: 52px;
+.preloader__meter {
+  width: min(210px, 60vw);
   height: 1px;
-  margin: clamp(1.1rem, 2.4vh, 1.6rem) auto;
-  background: linear-gradient(90deg, transparent, var(--color-gold), transparent);
-  transform-origin: center;
-  animation: pwbRuleOpen 800ms var(--ease-editorial) 460ms both;
+  background: rgba(246, 242, 234, 0.16);
+  position: relative;
+  overflow: hidden;
+  margin-top: 0.25rem;
 }
 
-.preloader__descriptor {
-  margin: 0 0 0.45rem;
-  font-family: var(--font-serif);
-  font-style: italic;
-  font-size: clamp(1.05rem, 1.8vw, 1.42rem);
-  color: var(--color-gold-soft);
-  letter-spacing: 0.02em;
-  animation: pwbRiseClean 640ms var(--ease-editorial) 520ms both;
-}
-
-.preloader__stewards {
-  margin: 0;
-  font-family: var(--font-sans);
-  font-size: clamp(0.625rem, 1vw, 0.72rem);
-  font-weight: 500;
-  letter-spacing: 0.26em;
-  text-transform: uppercase;
-  color: var(--color-taupe-light);
-  animation: pwbRiseClean 640ms var(--ease-editorial) 620ms both;
+.preloader__bar {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, var(--brass-deep), var(--brass-bright));
+  transform-origin: left center;
+  animation: pwbSweep 0.9s var(--ease-editorial) forwards;
 }
 
 .preloader__skip {
-  position: absolute;
-  right: var(--gutter);
-  bottom: clamp(1.5rem, 4vh, 2.5rem);
-  z-index: 5;
-  display: inline-flex;
-  align-items: center;
-  gap: 0.45rem;
-  min-height: 44px;
-  padding: 0.5rem 1rem;
+  margin-top: 0.4rem;
   background: transparent;
-  border: 1px solid rgba(198, 164, 109, 0.28);
-  color: rgba(244, 239, 230, 0.72);
-  font-family: var(--font-sans);
-  font-size: 0.65rem;
-  letter-spacing: 0.22em;
+  border: 0;
+  color: var(--ink-light-muted);
+  font-size: var(--text-micro);
+  letter-spacing: 0.18em;
   text-transform: uppercase;
-  cursor: pointer;
-  opacity: 0;
-  animation: pwbFadeSoft 500ms ease 550ms forwards;
-  transition: color 240ms ease, border-color 240ms ease;
+  padding: 0.45rem 0.8rem;
 
-  &:hover,
-  &:focus-visible {
-    color: var(--color-ivory);
-    border-color: var(--color-gold);
+  &:hover {
+    color: var(--ink-light);
   }
 }
 
-// Stage Done: Typography lifts cleanly, then twin curtains part horizontally
-html.has-preloader.is-preloader-done {
-  overflow: visible;
-
-  .preloader {
-    pointer-events: none;
-  }
-
-  .preloader__stage,
-  .preloader__skip {
-    opacity: 0;
-    transform: translateY(-18px);
-  }
-
-  .preloader__still {
-    opacity: 0;
-  }
-
-  .preloader__door--left {
-    transform: translateX(-102%);
-  }
-
-  .preloader__door--right {
-    transform: translateX(102%);
-  }
+@keyframes pwbIrisSpin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
 }
 
-html.has-preloader.is-preloader-gone .preloader {
-  display: none;
-}
-
-// Smooth Inter-Page Obsidian Curtain Veil
-.page-veil {
-  position: fixed;
-  inset: 0;
-  z-index: 4500;
-  background-color: #080706;
-  opacity: 0;
-  pointer-events: none;
-  transition: opacity 240ms var(--ease-editorial);
-
-  &.is-leaving {
-    opacity: 1;
-    pointer-events: auto;
-  }
-}
-
-@keyframes pwbCrestDraw {
-  to {
-    stroke-dashoffset: 0;
-  }
-}
-
-@keyframes pwbFadeSoft {
-  from { opacity: 0; }
-  to { opacity: 1; }
-}
-
-@keyframes pwbRiseClean {
-  from {
-    opacity: 0;
-    transform: translateY(14px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
-
-@keyframes pwbBrandSettle {
-  from {
-    opacity: 0;
-    transform: translateY(14px);
-    letter-spacing: 0.34em;
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-    letter-spacing: clamp(0.14em, 0.38vw, 0.26em);
-  }
-}
-
-@keyframes pwbRuleOpen {
-  from {
-    transform: scaleX(0);
-    opacity: 0;
-  }
-  to {
-    transform: scaleX(1);
-    opacity: 1;
-  }
-}
-
-@keyframes pwbMistDrift {
-  from {
-    transform: scale(1.07);
-  }
-  to {
-    transform: scale(1.01);
-  }
+@keyframes pwbSweep {
+  from { transform: scaleX(0.05); }
+  to { transform: scaleX(1); }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  html.has-preloader .preloader {
+  .preloader {
     display: none !important;
   }
 }

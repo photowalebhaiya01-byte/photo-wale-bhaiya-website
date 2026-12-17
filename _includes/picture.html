@@ -1,3 +1,4 @@
+{% assign img_folder = include.folder | default: "brand" %}
 {% assign img_slug = include.slug %}
 {% assign img_custom = include.custom_src %}
 {% assign img_alt = include.alt | default: "PHOTO WALE BHAIYA — Varanasi Editorial Visual" %}
@@ -8,7 +9,13 @@
 {% assign is_hero = include.priority | default: false %}
 {% assign ratio_class = include.ratio_class | default: "" %}
 
-{% if img_slug == "varanasi-ghats-dawn" or img_slug == "heirloom-linen-album" or img_slug == "ganga-twilight-diyas" %}
+{% if img_slug == "studio-workstation-wide" %}
+  {% assign img_folder = "studio" %}
+  {% assign small_w = 688 %}
+  {% assign full_w = 1600 %}
+  {% assign img_w = 1600 %}
+  {% assign img_h = 1013 %}
+{% elsif img_slug == "varanasi-ghats-dawn" or img_slug == "heirloom-linen-album" or img_slug == "ganga-twilight-diyas" %}
   {% assign small_w = 688 %}
   {% assign full_w = 1376 %}
   {% assign img_w = 1376 %}
@@ -46,7 +53,7 @@
   {% assign full_w = 896 %}
 {% endif %}
 
-<figure class="editorial-frame {{ ratio_class }} {{ img_class }} reveal-media">
+<figure class="editorial-frame {{ ratio_class }} {{ img_class }}" {% unless is_hero %}data-aperture-reveal{% endunless %}>
   <div class="editorial-frame__media">
     {% if include.lightbox_src or include.lightbox %}
     {% if include.lightbox_src and include.lightbox_src != "" %}
@@ -54,7 +61,7 @@
     {% elsif img_custom and img_custom != "" %}
       {% assign lb_path = img_custom %}
     {% else %}
-      {% assign lb_path = '/assets/images/brand/' | append: img_slug | append: '.jpg' %}
+      {% assign lb_path = '/assets/images/' | append: img_folder | append: '/' | append: img_slug | append: '.jpg' %}
     {% endif %}
     <button
       type="button"
@@ -63,7 +70,11 @@
       data-cursor="view"
       data-lightbox-group="{{ include.lightbox_group | default: 'gallery' }}"
       data-lightbox-src="{{ lb_path | relative_url }}"
+      data-lightbox-title="{{ include.title | default: img_alt | escape }}"
       data-lightbox-caption="{{ include.caption | default: img_alt | escape }}"
+      data-lightbox-location="{{ include.location | default: 'Varanasi, India' | escape }}"
+      data-lightbox-provenance="{{ include.provenance | default: 'Studio Plate' | escape }}"
+      data-lightbox-book="{{ include.book_slug | default: 'custom-photoshoot' | escape }}"
       aria-label="Enlarge frame: {{ img_alt | escape }}">
     {% endif %}
 
@@ -80,15 +91,15 @@
     <picture>
       <source
         type="image/avif"
-        srcset="{{ '/assets/images/brand/' | append: img_slug | append: '-' | append: small_w | append: '.avif' | relative_url }} {{ small_w }}w, {{ '/assets/images/brand/' | append: img_slug | append: '.avif' | relative_url }} {{ full_w }}w"
+        srcset="{{ '/assets/images/' | append: img_folder | append: '/' | append: img_slug | append: '-' | append: small_w | append: '.avif' | relative_url }} {{ small_w }}w, {{ '/assets/images/' | append: img_folder | append: '/' | append: img_slug | append: '.avif' | relative_url }} {{ full_w }}w"
         sizes="{{ img_sizes }}">
       <source
         type="image/webp"
-        srcset="{{ '/assets/images/brand/' | append: img_slug | append: '-' | append: small_w | append: '.webp' | relative_url }} {{ small_w }}w, {{ '/assets/images/brand/' | append: img_slug | append: '.webp' | relative_url }} {{ full_w }}w"
+        srcset="{{ '/assets/images/' | append: img_folder | append: '/' | append: img_slug | append: '-' | append: small_w | append: '.webp' | relative_url }} {{ small_w }}w, {{ '/assets/images/' | append: img_folder | append: '/' | append: img_slug | append: '.webp' | relative_url }} {{ full_w }}w"
         sizes="{{ img_sizes }}">
       <img
-        src="{{ '/assets/images/brand/' | append: img_slug | append: '.jpg' | relative_url }}"
-        srcset="{{ '/assets/images/brand/' | append: img_slug | append: '-' | append: small_w | append: '.jpg' | relative_url }} {{ small_w }}w, {{ '/assets/images/brand/' | append: img_slug | append: '.jpg' | relative_url }} {{ full_w }}w"
+        src="{{ '/assets/images/' | append: img_folder | append: '/' | append: img_slug | append: '.jpg' | relative_url }}"
+        srcset="{{ '/assets/images/' | append: img_folder | append: '/' | append: img_slug | append: '-' | append: small_w | append: '.jpg' | relative_url }} {{ small_w }}w, {{ '/assets/images/' | append: img_folder | append: '/' | append: img_slug | append: '.jpg' | relative_url }} {{ full_w }}w"
         sizes="{{ img_sizes }}"
         alt="{{ img_alt | escape }}"
         width="{{ img_w }}"
@@ -105,7 +116,7 @@
       <span class="reticle-corner reticle-corner--tr"></span>
       <span class="reticle-corner reticle-corner--bl"></span>
       <span class="reticle-corner reticle-corner--br"></span>
-      <span class="reticle-label">View Frame</span>
+      <span class="reticle-label">Inspect Frame</span>
     </span>
     </button>
     {% endif %}

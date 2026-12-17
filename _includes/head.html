@@ -1,20 +1,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#0B0A09">
+<meta name="theme-color" content="#14110F">
 <meta name="format-detection" content="telephone=yes">
-
 <script>
-  (function () {
-    try {
-      var navEntries = window.performance && performance.getEntriesByType ? performance.getEntriesByType("navigation") : [];
-      var navType = navEntries && navEntries[0] ? navEntries[0].type : "";
-      var seen = window.sessionStorage && sessionStorage.getItem("pwb_intro_seen") === "1";
-      var reduced = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-      if (!reduced && (!seen || navType === "reload")) {
-        document.documentElement.classList.add("has-preloader");
-      }
-    } catch (e) {}
-  })();
+  document.documentElement.classList.add("js");
+  document.documentElement.classList.remove("no-js");
 </script>
 
 {% seo %}
@@ -25,7 +15,7 @@
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..600;1,6..96,400..500&family=Manrope:wght@300;400;500;600&family=Noto+Serif+Devanagari:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Manrope:wght@400;500;600;700&family=Noto+Serif+Devanagari:wght@400;500;600&display=swap" rel="stylesheet">
 
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <script defer src="https://cdn.jsdelivr.net/npm/gsap@3.12.7/dist/gsap.min.js"></script>

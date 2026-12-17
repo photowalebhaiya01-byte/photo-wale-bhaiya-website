@@ -1,62 +1,56 @@
 ---
 layout: default
-title: "Varanasi Cultural Identity — Kashi Ghats, Light & Heritage Photography | PHOTO WALE BHAIYA"
+title: "Varanasi Cultural Identity — Kashi Ghats, Light & Heritage Photography"
 description: "Discover how PHOTO WALE BHAIYA and @banaraswalebhaiya_ document sunrise riverboats, heritage ghats, courtyards, and sacred rituals across Varanasi."
-header_theme: "dark"
+header_theme: dark
 permalink: /varanasi/
 ---
 {% assign v = site.data.varanasi %}
 
-<!-- BAND 01: VARANASI HERO -->
-<section class="hero varanasi-hero" data-hero>
+<section class="hero" aria-labelledby="varanasi-hero-heading">
   <div class="hero__media" data-hero-media>
     <picture>
       <source type="image/avif" srcset="{{ '/assets/images/brand/varanasi-ghats-dawn-688.avif' | relative_url }} 688w, {{ '/assets/images/brand/varanasi-ghats-dawn.avif' | relative_url }} 1376w" sizes="100vw">
       <source type="image/webp" srcset="{{ '/assets/images/brand/varanasi-ghats-dawn-688.webp' | relative_url }} 688w, {{ '/assets/images/brand/varanasi-ghats-dawn.webp' | relative_url }} 1376w" sizes="100vw">
-      <img src="{{ '/assets/images/brand/varanasi-ghats-dawn.jpg' | relative_url }}" alt="Morning mist drifting over ancient sandstone ghats and wooden rowboats on the Ganga in Varanasi" width="1376" height="768" loading="eager" decoding="async" fetchpriority="high" data-hero-img>
+      <img src="{{ '/assets/images/brand/varanasi-ghats-dawn.jpg' | relative_url }}" alt="Morning mist drifting over ancient sandstone ghats and wooden rowboats in Varanasi" width="1376" height="768" decoding="sync" fetchpriority="high">
     </picture>
-    <div class="hero__scrim"></div>
   </div>
 
-  <div class="hero__content container">
-    <p class="hero__signature">
-      <span class="hero__sig-line" aria-hidden="true"></span>
-      <span>{{ v.hero.eyebrow }}</span>
-      <span class="hero__sig-line" aria-hidden="true"></span>
-    </p>
-    <h1 class="hero__title" data-split-words>{{ v.hero.headline }}</h1>
-    <p class="hero__statement reveal">{{ v.hero.lead }}</p>
-    <div class="hero__actions reveal">
-      <a class="btn btn--gold-solid" data-magnetic href="{{ '/services/tourist-travel-photography/' | relative_url }}">Ghat &amp; Travel Shoots</a>
-      <a class="btn btn--gold-outline" href="{{ '/inquire/' | relative_url }}">Plan Kashi Session</a>
+  <div class="container hero__content">
+    <div class="hero__grid">
+      <div>
+        <span class="eyebrow eyebrow--brass">{{ v.hero.eyebrow }}</span>
+        <h1 id="varanasi-hero-heading" class="hero__headline" data-split-words>{{ v.hero.headline }}</h1>
+        <p class="hero__sub">{{ v.hero.lead }}</p>
+        <div class="btn-group">
+          <a class="btn btn--brass" href="{{ '/book/?service=tourist-travel-photography' | relative_url }}" data-magnetic>Book Kashi Ghat Session</a>
+          <a class="btn btn--light-outline" href="{{ '/services/tourist-travel-photography/' | relative_url }}">Ghat &amp; Travel Coverage</a>
+        </div>
+      </div>
     </div>
   </div>
 </section>
 
-<!-- BAND 02: DUAL INSTAGRAM PRESENCE & CULTURAL AUTHENTICITY -->
-<section class="section band band--ivory varanasi-channels">
+<section class="band band--ivory">
   <div class="container">
-    <div class="varanasi-channels__grid">
-      <div class="varanasi-channels__artwork reveal-media">
-        {% include picture.html slug="pwb-client-emblem" alt="BANARAS WALE BHAIYA cultural & travel storyteller visual artwork featuring photographer at sunlit ghats" ratio_class="ratio-4-5" sizes="(max-width: 900px) 100vw, 44vw" lightbox=true lightbox_group="varanasi-identity" caption="BANARAS WALE BHAIYA — Cultural Journal & Studio Identity" %}
+    <div class="intro-split">
+      <div>
+        {% include picture.html slug="pwb-client-emblem" alt="BANARAS WALE BHAIYA cultural & travel storyteller artwork" ratio_class="ratio-4-5" badge="Official Emblem" title="Banaras Wale Bhaiya Crest" caption="BANARAS WALE BHAIYA — Cultural Journal & Studio Identity" lightbox=true lightbox_group="varanasi-identity" %}
       </div>
+      <div>
+        <span class="eyebrow">Dual Visual Ecosystem</span>
+        <h2 class="section-heading" data-split-words>{{ v.dual_presence.heading }}</h2>
+        <p class="section-lead" style="margin-bottom: 1.5rem;">{{ v.dual_presence.description }}</p>
 
-      <div class="varanasi-channels__copy reveal">
-        <span class="eyebrow eyebrow--dark">Dual Visual Ecosystem</span>
-        <h2 class="t-h2">{{ v.dual_presence.heading }}</h2>
-        <p class="t-lead">{{ v.dual_presence.description }}</p>
-
-        <div class="varanasi-dual-cards">
+        <div class="grid-2" style="gap: 1rem;">
           {% for ch in v.dual_presence.channels %}
-          <article class="dual-card">
-            <div class="dual-card__head">
-              <span class="dual-card__handle">{{ ch.handle }}</span>
-              <span class="dual-card__role">{{ ch.role }}</span>
-            </div>
+          <article class="concierge-card" style="padding: 1.15rem;">
+            <span class="eyebrow">{{ ch.role }}</span>
+            <h3 style="font-size: 1.3rem; margin-bottom: 0.35rem;">{{ ch.handle }}</h3>
             {% if ch.metrics %}
-            <p class="dual-card__metrics">{{ ch.metrics }}</p>
+            <p style="font-size: var(--text-xs); font-weight: 600; color: var(--terracotta); margin-bottom: 0.4rem;">{{ ch.metrics }}</p>
             {% endif %}
-            <p class="dual-card__focus">{{ ch.focus }}</p>
+            <p style="font-size: var(--text-xs); color: var(--ink-secondary); margin: 0;">{{ ch.focus }}</p>
           </article>
           {% endfor %}
         </div>
@@ -65,79 +59,31 @@ permalink: /varanasi/
   </div>
 </section>
 
-<!-- BAND 03: THE THREE LIGHT CYCLES OF KASHI -->
-<section class="band band--obsidian varanasi-light" aria-labelledby="kashi-light-heading">
+<section class="band band--dark" aria-labelledby="kashi-light-heading">
   <div class="container">
-    <div class="varanasi-light__head">
+    <div class="section-header">
       <div>
-        <span class="eyebrow">Timing Around River &amp; Stone</span>
-        <h2 id="kashi-light-heading" class="t-h2">How We Choreograph Light Across The Day</h2>
+        <span class="eyebrow eyebrow--brass">Timing Around River &amp; Stone</span>
+        <h2 id="kashi-light-heading" class="section-heading" data-split-words>Three Light Cycles Across Banaras</h2>
       </div>
-      <p class="t-lead">Varanasi rewards patience. Every shoot time — boat morning, shaded sandstone courtyard, or twilight diyas — serves a distinct visual mood.</p>
+      <p class="section-lead">Varanasi rewards patience. Boat mornings, shaded sandstone courtyards, and twilight riverfront diyas each serve distinct tonal moods.</p>
     </div>
 
-    <div class="light-cycles-grid" data-stagger-group>
+    <div class="grid-3">
       {% for cycle in v.light_cycles %}
-      <article class="light-cycle-card" data-stagger-item>
-        <div class="light-cycle-card__top">
-          <span class="light-cycle-card__num">{{ cycle.number }}</span>
-          <span class="light-cycle-card__time">{{ cycle.time }}</span>
-        </div>
-        <h3 class="light-cycle-card__title">{{ cycle.phase }}</h3>
-        <p class="light-cycle-card__palette">{{ cycle.palette }}</p>
-        <p class="light-cycle-card__desc">{{ cycle.description }}</p>
+      <article style="border-top: 1px solid var(--border-brass); padding-top: 1.25rem;">
+        <span class="eyebrow eyebrow--brass">{{ cycle.number }} · {{ cycle.time }}</span>
+        <h3 style="font-size: 1.45rem; color: var(--ink-light); margin-bottom: 0.4rem;">{{ cycle.phase }}</h3>
+        <p style="font-size: var(--text-xs); color: var(--brass-bright); margin-bottom: 0.55rem;">{{ cycle.palette }}</p>
+        <p style="font-size: var(--text-sm); color: var(--ink-light-secondary);">{{ cycle.description }}</p>
       </article>
       {% endfor %}
-    </div>
-
-    <div class="varanasi-diptych reveal">
-      <div class="varanasi-diptych__plate">
-        {% include picture.html slug="ganga-twilight-diyas" alt="Earthen diyas glowing along blue-hour sandstone steps beside river Ganga garlands" ratio_class="ratio-3-2" sizes="(max-width: 900px) 100vw, 50vw" lightbox=true lightbox_group="varanasi-light" caption="Twilight Sandhya Aarti Palette · Southern & Central Ghats" %}
-      </div>
-      <div class="varanasi-diptych__plate">
-        {% include picture.html slug="varanasi-courtyard-arch" alt="Carved courtyard arches scattered with rose petals in warm afternoon Varanasi sunbeams" ratio_class="ratio-4-5" sizes="(max-width: 900px) 100vw, 50vw" lightbox=true lightbox_group="varanasi-light" caption="Courtyard Bounce · Heritage Havelis & Palace Mandaps" %}
-      </div>
     </div>
   </div>
 </section>
 
-<!-- BAND 04: SIGNATURE PRECINCTS & SEASONALITY -->
-<section class="band band--sandstone varanasi-precincts" aria-labelledby="precincts-heading">
+<section class="band band--linen">
   <div class="container">
-    <span class="eyebrow eyebrow--dark">Geography &amp; Seasons</span>
-    <h2 id="precincts-heading" class="t-h2">Precincts, Heritage Venues &amp; Seasonal Windows</h2>
-
-    <div class="precincts-grid" data-stagger-group>
-      {% for p in v.precincts %}
-      <article class="precinct-card" data-stagger-item>
-        <h3 class="precinct-card__name">{{ p.name }}</h3>
-        <p class="precinct-card__best"><strong>Ideal For:</strong> {{ p.best_for }}</p>
-        <p class="precinct-card__note">{{ p.note }}</p>
-      </article>
-      {% endfor %}
-    </div>
-
-    <div class="season-strip">
-      {% for s in v.seasons %}
-      <div class="season-item">
-        <span class="meta-label">{{ s.window }}</span>
-        <h3 class="season-item__title">{{ s.title }}</h3>
-        <p class="season-item__notes">{{ s.notes }}</p>
-      </div>
-      {% endfor %}
-    </div>
-
-    <div class="varanasi-pathways">
-      <h3 class="t-h3">Explore Commissions Centered in Varanasi</h3>
-      <div class="varanasi-pathway-links">
-        <a class="btn btn--obsidian" href="{{ '/services/tourist-travel-photography/' | relative_url }}">01 · Tourist &amp; Ghat Photography</a>
-        <a class="btn btn--ghost-dark" href="{{ '/services/wedding-photography-cinematography/' | relative_url }}">06 · Kashi Heritage Weddings</a>
-        <a class="btn btn--ghost-dark" href="{{ '/services/personal-couple-photoshoot/' | relative_url }}">07 · Personal &amp; Couple Sessions</a>
-        <a class="btn btn--ghost-dark" href="{{ '/services/puja-inauguration-shoot/' | relative_url }}">08 · Griha Pravesh &amp; Puja Coverage</a>
-      </div>
-    </div>
+    {% include inquiry-concierge.html preselect_slug="tourist-travel-photography" %}
   </div>
 </section>
-
-<!-- BAND 05: STUDIO LOCATION MAP & BOOKING -->
-{% include inquiry-concierge.html uid="varanasi" show_map=true %}

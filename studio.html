@@ -1,0 +1,96 @@
+---
+layout: page
+title: "Our Studio & Hardware Architecture — PHOTO WALE BHAIYA, Lanka, Varanasi"
+eyebrow: "Inside The Studio · Bhagwanpur, Lanka"
+hero_title: "Real Tools, Calibrated Desk & Personal Accountability"
+lead: "Step inside our Varanasi post-production and preparation studio in Vaishnav Nagar Colony, Bhagwanpur, Lanka—equipped with dual-system full-frame cameras, DJI Ronin stabilizers, and in-house finishing."
+masthead_meta: "House No. 100 · Vaishnav Nagar Colony · Lanka 221005"
+permalink: /studio/
+header_theme: dark
+---
+{% assign st = site.data.studio %}
+
+<section class="band band--ivory">
+  <div class="container">
+    <div class="intro-split">
+      <div data-parallax-box>
+        {% include picture.html
+          slug=st.primary_image.slug
+          folder=st.primary_image.folder
+          alt=st.primary_image.alt
+          width=st.primary_image.width
+          height=st.primary_image.height
+          ratio_class="ratio-3-2"
+          badge=st.primary_image.category
+          title=st.primary_image.title
+          caption=st.primary_image.caption
+          provenance="Real Studio Documentation"
+          location="Bhagwanpur, Lanka Studio"
+          lightbox=true
+          lightbox_group="studio-page" %}
+      </div>
+
+      <div>
+        <span class="eyebrow">{{ st.eyebrow }}</span>
+        <h2 class="section-heading" data-split-words>{{ st.headline }}</h2>
+        <p class="section-lead" style="margin-bottom: 1.5rem;">{{ st.lead }}</p>
+
+        <div class="spec-tabs" data-spec-tabs>
+          <div class="spec-tabs__buttons" role="tablist" aria-label="Studio Systems">
+            {% for hw in st.hardware_tabs %}
+            <button
+              type="button"
+              class="filter-chip {% if forloop.first %}is-active{% endif %}"
+              role="tab"
+              aria-selected="{% if forloop.first %}true{% else %}false{% endif %}"
+              data-spec-btn="{{ hw.id }}">
+              {{ hw.label }}
+            </button>
+            {% endfor %}
+          </div>
+
+          {% for hw in st.hardware_tabs %}
+          <div class="spec-tabs__panel" role="tabpanel" data-spec-panel="{{ hw.id }}" {% unless forloop.first %}hidden{% endunless %}>
+            <h3>{{ hw.title }}</h3>
+            <p>{{ hw.summary }}</p>
+            <ul>
+              {% for sp in hw.specs %}
+              <li>{{ sp }}</li>
+              {% endfor %}
+            </ul>
+          </div>
+          {% endfor %}
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band band--linen">
+  <div class="container">
+    <div class="grid-2" style="align-items: center;">
+      <div>
+        <span class="eyebrow">Visit By Appointment</span>
+        <h2 class="section-heading">Meet Vishal Kumar &amp; Vinay Maurya in Lanka</h2>
+        <p class="section-lead" style="margin-bottom: 1.25rem;">
+          {{ site.brand.address.full }}. Because our crew regularly shoots sunrise boat mornings, weddings, and showroom handovers, kindly confirm your slot beforehand.
+        </p>
+        <div class="btn-group">
+          <a class="btn btn--primary" href="{{ '/book/' | relative_url }}">Schedule Studio Consultation</a>
+          <a class="btn btn--outline" href="{{ site.brand.address.maps_url }}" target="_blank" rel="noopener noreferrer">Open Google Maps &rarr;</a>
+        </div>
+      </div>
+
+      <div class="concierge-card" style="padding: 0; overflow: hidden;">
+        <iframe
+          title="PHOTO WALE BHAIYA Studio Location Pin"
+          src="{{ site.brand.address.maps_embed_url }}"
+          width="100%"
+          height="340"
+          style="border: 0; display: block;"
+          loading="lazy"
+          referrerpolicy="no-referrer-when-downgrade"></iframe>
+      </div>
+    </div>
+  </div>
+</section>
