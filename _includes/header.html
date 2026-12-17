@@ -1,3 +1,4 @@
+{% assign lead_cat = site.data.services.categories.first %}
 <header class="site-header {% if page.header_theme == 'dark' %}site-header--hero-overlay{% endif %}" data-site-header>
   <div class="site-header__inner">
     <a class="brand-mark" href="{{ '/' | relative_url }}" aria-label="{{ site.brand.name }} — Return to homepage">
@@ -68,22 +69,39 @@
     <div class="megamenu__intro">
       <span class="eyebrow eyebrow--brass">Eight Studio Disciplines</span>
       <h3>Commission Photography &amp; Cinema in Varanasi</h3>
-      <p>From sunrise ghat walks and multi-day weddings to showroom delivery reels and studio portraits.</p>
+      <p>From Subah-e-Banaras ghat walks and multi-day weddings to showroom delivery reels and studio portraits.</p>
       <div class="btn-group">
         <a class="btn btn--brass btn--sm" href="{{ '/book/' | relative_url }}">Start 6-Step Booking</a>
         <a class="btn btn--light-outline btn--sm" href="{{ '/services/' | relative_url }}">Compare All 8</a>
       </div>
     </div>
+
     <ul class="megamenu__list">
       {% for cat in site.data.services.categories %}
       <li class="megamenu__item">
-        <a href="{{ '/services/' | append: cat.slug | append: '/' | relative_url }}">
+        <a
+          href="{{ '/services/' | append: cat.slug | append: '/' | relative_url }}"
+          data-mega-preview-src="{{ '/assets/images/brand/' | append: cat.primary_image | append: '.jpg' | relative_url }}"
+          data-mega-preview-alt="{{ cat.image_alt | escape }}"
+          data-mega-preview-caption="{{ cat.number }} · {{ cat.title }} — {{ cat.short_hook | escape }}">
           <span class="megamenu__num">{{ cat.number }}</span>
           <span class="megamenu__title">{{ cat.title }}</span>
         </a>
       </li>
       {% endfor %}
     </ul>
+
+    <div class="megamenu__preview" aria-live="polite">
+      <div class="megamenu__preview-frame">
+        <img
+          src="{{ '/assets/images/brand/' | append: lead_cat.primary_image | append: '.jpg' | relative_url }}"
+          alt="{{ lead_cat.image_alt | escape }}"
+          data-mega-preview-img>
+      </div>
+      <p class="megamenu__preview-caption" data-mega-preview-text>
+        {{ lead_cat.number }} · {{ lead_cat.title }} — {{ lead_cat.short_hook }}
+      </p>
+    </div>
   </div>
 </div>
 
@@ -111,14 +129,14 @@
     </li>
     {% endfor %}
     <li>
-      <a href="{{ '/stories/' | relative_url }}">
-        <span>Story Monographs</span>
+      <a href="{{ '/wedding-photography/' | relative_url }}">
+        <span>Weddings</span>
         <span aria-hidden="true">&rarr;</span>
       </a>
     </li>
     <li>
       <a href="{{ '/wedding-films/' | relative_url }}">
-        <span>Cinema &amp; Reels</span>
+        <span>Cinema &amp; Films</span>
         <span aria-hidden="true">&rarr;</span>
       </a>
     </li>

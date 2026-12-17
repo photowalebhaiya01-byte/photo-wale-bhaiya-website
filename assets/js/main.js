@@ -1,6 +1,6 @@
 // =============================================================================
-// PHOTO WALE BHAIYA — GSAP + ScrollTrigger Motion & Interactive Experience Engine
-// Progressive enhancement: crisp native fallback if GSAP CDN is unavailable
+// PHOTO WALE BHAIYA — Editorial Motion & Interactive Atelier Engine
+// Zero artificial blocking preloader; crisp progressive fallback without GSAP CDN
 // =============================================================================
 (function () {
   "use strict";
@@ -12,45 +12,36 @@
   }
 
   // ---------------------------------------------------------------------------
-  // 1. OPTICAL APERTURE PRELOADER (Fast, Failsafe & Instant Skip)
+  // 1. HERO DAWN & DUSK LIGHT STUDY SWITCHER
   // ---------------------------------------------------------------------------
-  (function initPreloader() {
-    var preloader = document.getElementById("pwb-preloader");
-    if (!preloader) return;
+  (function initHeroSwitchers() {
+    document.querySelectorAll("[data-hero-switcher]").forEach(function (hero) {
+      var btns = hero.querySelectorAll("[data-hero-study-btn]");
+      var slides = hero.querySelectorAll("[data-hero-slide]");
+      var locEl = hero.querySelector("[data-hero-location]");
+      var capEl = hero.querySelector("[data-hero-caption]");
+      if (!btns.length || !slides.length) return;
 
-    var closePreloader = function (immediate) {
-      if (preloader.classList.contains("is-done")) return;
-      try { sessionStorage.setItem("pwb_intro_seen", "1"); } catch (e) {}
-      if (immediate || reducedMotion) {
-        preloader.classList.add("is-done");
-        preloader.hidden = true;
-        docEl.classList.add("is-hero-ready");
-        return;
-      }
-      preloader.classList.add("is-leaving");
-      window.setTimeout(function () {
-        docEl.classList.add("is-hero-ready");
-      }, 150);
-      window.setTimeout(function () {
-        preloader.classList.add("is-done");
-        preloader.hidden = true;
-      }, 720);
-    };
-
-    var skipBtn = preloader.querySelector("[data-preloader-skip]");
-    if (skipBtn) {
-      skipBtn.addEventListener("click", function () { closePreloader(true); });
-    }
-
-    var seen = false;
-    try { seen = sessionStorage.getItem("pwb_intro_seen") === "1"; } catch (e) {}
-    if (seen || reducedMotion) {
-      closePreloader(true);
-      return;
-    }
-
-    window.setTimeout(function () { closePreloader(false); }, 980);
-    window.setTimeout(function () { closePreloader(true); }, 1850);
+      btns.forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          var target = btn.getAttribute("data-hero-study-btn");
+          btns.forEach(function (b) {
+            var active = b === btn;
+            b.classList.toggle("is-active", active);
+            b.setAttribute("aria-pressed", String(active));
+          });
+          slides.forEach(function (slide) {
+            slide.classList.toggle("is-active", slide.getAttribute("data-hero-slide") === target);
+          });
+          if (locEl && btn.getAttribute("data-study-location")) {
+            locEl.textContent = btn.getAttribute("data-study-location");
+          }
+          if (capEl && btn.getAttribute("data-study-caption")) {
+            capEl.textContent = btn.getAttribute("data-study-caption");
+          }
+        });
+      });
+    });
   })();
 
   // ---------------------------------------------------------------------------
@@ -75,7 +66,7 @@
       if (progressBar) progressBar.style.transform = "scaleX(" + ratio.toFixed(4) + ")";
 
       if (heroMedia && !reducedMotion && y < window.innerHeight * 1.25) {
-        heroMedia.style.transform = "translate3d(0, " + (y * 0.14).toFixed(1) + "px, 0) scale(1.04)";
+        heroMedia.style.transform = "translate3d(0, " + (y * 0.14).toFixed(1) + "px, 0) scale(1.03)";
       }
 
       if (topBtn) {
@@ -106,7 +97,7 @@
   })();
 
   // ---------------------------------------------------------------------------
-  // 3. GSAP + SCROLLTRIGGER CHOREOGRAPHY (WITH INTERSECTION OBSERVER FALLBACK)
+  // 3. GSAP + SCROLLTRIGGER CHOREOGRAPHY (NON-BLOCKING + INTERSECTION FALLBACK)
   // ---------------------------------------------------------------------------
   (function initMotion() {
     var reveals = document.querySelectorAll(".reveal-up");
@@ -117,13 +108,18 @@
       return;
     }
 
-    var gsapAvail = typeof window.gsap !== "undefined" && typeof window.ScrollTrigger !== "undefined";
-    if (gsapAvail) {
+    var gsapInitialized = false;
+    var setupGsapMotion = function () {
+      if (gsapInitialized) return;
+      var gsapAvail = typeof window.gsap !== "undefined" && typeof window.ScrollTrigger !== "undefined";
+      if (!gsapAvail) return;
+      gsapInitialized = true;
+
       var gsap = window.gsap;
       var ScrollTrigger = window.ScrollTrigger;
       gsap.registerPlugin(ScrollTrigger);
 
-      // Masked Editorial Words Headline Reveal
+      // Masked Editorial Words Headline Reveal (Section Headings)
       document.querySelectorAll("[data-split-words]").forEach(function (el) {
         var raw = el.textContent.replace(/\s+/g, " ").trim();
         if (!raw) return;
@@ -167,53 +163,53 @@
           {
             yPercent: 0,
             opacity: 1,
-            duration: 0.58,
-            stagger: 0.025,
+            duration: 0.56,
+            stagger: 0.024,
             ease: "power3.out",
-            scrollTrigger: { trigger: el, start: "top 96%", once: true }
+            scrollTrigger: { trigger: el, start: "top 95%", once: true }
           }
         );
       });
 
-      // Aperture Leaf Shutter Reveals on Photography Frames
+      // Aperture Shutter Reveals on Photography Frames
       apertures.forEach(function (fig) {
         var media = fig.querySelector(".editorial-frame__media");
         var img = fig.querySelector("img");
         if (!media) return;
         gsap.fromTo(
           media,
-          { clipPath: "inset(7% 3% 7% 3%)", opacity: 0.72 },
+          { clipPath: "inset(6% 2.5% 6% 2.5%)", opacity: 0.78 },
           {
             clipPath: "inset(0% 0% 0% 0%)",
             opacity: 1,
-            duration: 0.9,
+            duration: 0.85,
             ease: "power3.out",
-            scrollTrigger: { trigger: fig, start: "top 90%", once: true }
+            scrollTrigger: { trigger: fig, start: "top 92%", once: true }
           }
         );
         if (img) {
           gsap.fromTo(
             img,
-            { scale: 1.08 },
+            { scale: 1.07 },
             {
               scale: 1,
-              duration: 1.15,
+              duration: 1.1,
               ease: "power3.out",
-              scrollTrigger: { trigger: fig, start: "top 90%", once: true }
+              scrollTrigger: { trigger: fig, start: "top 92%", once: true }
             }
           );
         }
       });
 
-      // Scrubbed Image Box Parallax
+      // Scrubbed Subtle Image Parallax
       document.querySelectorAll("[data-parallax-box]").forEach(function (box) {
         var img = box.querySelector("img");
         if (!img) return;
         gsap.fromTo(
           img,
-          { yPercent: -5 },
+          { yPercent: -4 },
           {
-            yPercent: 5,
+            yPercent: 4,
             ease: "none",
             scrollTrigger: { trigger: box, start: "top bottom", end: "bottom top", scrub: 1 }
           }
@@ -227,15 +223,30 @@
           var yTo = gsap.quickTo(btn, "y", { duration: 0.35, ease: "power3.out" });
           btn.addEventListener("mousemove", function (e) {
             var r = btn.getBoundingClientRect();
-            xTo(((e.clientX - r.left) / r.width - 0.5) * 9);
-            yTo(((e.clientY - r.top) / r.height - 0.5) * 7);
+            xTo(((e.clientX - r.left) / r.width - 0.5) * 8);
+            yTo(((e.clientY - r.top) / r.height - 0.5) * 6);
           });
           btn.addEventListener("mouseleave", function () { xTo(0); yTo(0); });
         });
       }
-    }
+    };
 
-    // Native IntersectionObserver + Hard Visibility Failsafe (Never leave content hidden!)
+    setupGsapMotion();
+    window.addEventListener("DOMContentLoaded", setupGsapMotion);
+    window.addEventListener("load", setupGsapMotion);
+
+    // Native IntersectionObserver + Scroll-Jump Visibility Guarantee
+    var checkVisibleReveals = function () {
+      var h = window.innerHeight || 900;
+      reveals.forEach(function (el) {
+        if (el.classList.contains("is-visible")) return;
+        var rect = el.getBoundingClientRect();
+        if (rect.top <= h + 80) {
+          el.classList.add("is-visible");
+        }
+      });
+    };
+
     if ("IntersectionObserver" in window && reveals.length) {
       var obs = new IntersectionObserver(function (entries) {
         entries.forEach(function (entry) {
@@ -244,8 +255,10 @@
             obs.unobserve(entry.target);
           }
         });
-      }, { rootMargin: "0px 0px 40px 0px", threshold: 0.02 });
+      }, { rootMargin: "0px 0px 80px 0px", threshold: 0.01 });
       reveals.forEach(function (el) { obs.observe(el); });
+      window.addEventListener("scroll", checkVisibleReveals, { passive: true });
+      checkVisibleReveals();
     } else {
       reveals.forEach(function (el) { el.classList.add("is-visible"); });
     }
@@ -297,7 +310,7 @@
   })();
 
   // ---------------------------------------------------------------------------
-  // 5. NAVIGATION: MEGAMENU, MOBILE DRAWER & FLOATING CONCIERGE
+  // 5. NAVIGATION: LIVE-PREVIEW MEGAMENU, MOBILE DRAWER & WHATSAPP CONCIERGE
   // ---------------------------------------------------------------------------
   (function initNavigation() {
     var megaTrigger = document.querySelector("[data-megamenu-trigger]");
@@ -316,7 +329,7 @@
       };
 
       megaTrigger.addEventListener("click", function (e) {
-        if (window.innerWidth >= 1080 && megamenu.hidden) {
+        if (window.innerWidth >= 1120 && megamenu.hidden) {
           e.preventDefault();
           openMega();
         }
@@ -333,6 +346,24 @@
       });
       document.addEventListener("keydown", function (e) {
         if (e.key === "Escape" && !megamenu.hidden) { closeMega(); megaTrigger.focus(); }
+      });
+
+      var previewImg = megamenu.querySelector("[data-mega-preview-img]");
+      var previewCap = megamenu.querySelector("[data-mega-preview-text]");
+      var previewLinks = megamenu.querySelectorAll("[data-mega-preview-src]");
+      previewLinks.forEach(function (link) {
+        var swapPreview = function () {
+          previewLinks.forEach(function (l) { l.classList.toggle("is-hovered", l === link); });
+          if (previewImg) {
+            previewImg.src = link.getAttribute("data-mega-preview-src");
+            previewImg.alt = link.getAttribute("data-mega-preview-alt") || "";
+          }
+          if (previewCap) {
+            previewCap.textContent = link.getAttribute("data-mega-preview-caption") || "";
+          }
+        };
+        link.addEventListener("mouseenter", swapPreview);
+        link.addEventListener("focus", swapPreview);
       });
     }
 
@@ -372,21 +403,45 @@
   })();
 
   // ---------------------------------------------------------------------------
-  // 6. INTERACTIVE SHOWCASES: HARDWARE TABS, 8-DISCIPLINE STICKY STAGE, RITUAL TABS, FILMSTRIP
+  // 6. INTERACTIVE SHOWCASES: WORKBENCH PINS + TABS, 8-DISCIPLINE STAGE, RITUALS, FILMSTRIP
   // ---------------------------------------------------------------------------
   (function initShowcases() {
-    document.querySelectorAll("[data-spec-tabs]").forEach(function (wrap) {
+    var activateSpec = function (wrap, target) {
       var btns = wrap.querySelectorAll("[data-spec-btn]");
       var panels = wrap.querySelectorAll("[data-spec-panel]");
-      btns.forEach(function (btn) {
+      var pins = wrap.querySelectorAll("[data-workbench-pin]");
+
+      btns.forEach(function (b) {
+        var on = b.getAttribute("data-spec-btn") === target;
+        b.classList.toggle("is-active", on);
+        b.setAttribute("aria-selected", String(on));
+      });
+      panels.forEach(function (p) {
+        p.hidden = p.getAttribute("data-spec-panel") !== target;
+      });
+      pins.forEach(function (pin) {
+        pin.classList.toggle("is-active", pin.getAttribute("data-workbench-pin") === target);
+      });
+    };
+
+    document.querySelectorAll("[data-workbench]").forEach(function (wb) {
+      wb.querySelectorAll("[data-spec-btn]").forEach(function (btn) {
         btn.addEventListener("click", function () {
-          var target = btn.getAttribute("data-spec-btn");
-          btns.forEach(function (b) {
-            var on = b === btn;
-            b.classList.toggle("is-active", on);
-            b.setAttribute("aria-selected", String(on));
-          });
-          panels.forEach(function (p) { p.hidden = p.getAttribute("data-spec-panel") !== target; });
+          activateSpec(wb, btn.getAttribute("data-spec-btn"));
+        });
+      });
+      wb.querySelectorAll("[data-workbench-pin]").forEach(function (pin) {
+        pin.addEventListener("click", function () {
+          activateSpec(wb, pin.getAttribute("data-workbench-pin"));
+        });
+      });
+    });
+
+    document.querySelectorAll("[data-spec-tabs]").forEach(function (wrap) {
+      if (wrap.closest("[data-workbench]")) return;
+      wrap.querySelectorAll("[data-spec-btn]").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          activateSpec(wrap, btn.getAttribute("data-spec-btn"));
         });
       });
     });
@@ -436,9 +491,18 @@
     if (stripTrack) {
       var stripPrev = document.querySelector("[data-strip-prev]");
       var stripNext = document.querySelector("[data-strip-next]");
-      var stepPx = function () { return Math.min(480, stripTrack.clientWidth * 0.78); };
+      var stripProgress = document.querySelector("[data-strip-progress]");
+      var stepPx = function () { return Math.min(500, stripTrack.clientWidth * 0.78); };
+      var syncProgress = function () {
+        if (!stripProgress) return;
+        var maxScroll = Math.max(1, stripTrack.scrollWidth - stripTrack.clientWidth);
+        var pct = Math.min(1, Math.max(0, stripTrack.scrollLeft / maxScroll));
+        stripProgress.style.width = (22 + pct * 78).toFixed(1) + "%";
+      };
       if (stripPrev) stripPrev.addEventListener("click", function () { stripTrack.scrollBy({ left: -stepPx(), behavior: reducedMotion ? "auto" : "smooth" }); });
       if (stripNext) stripNext.addEventListener("click", function () { stripTrack.scrollBy({ left: stepPx(), behavior: reducedMotion ? "auto" : "smooth" }); });
+      stripTrack.addEventListener("scroll", syncProgress, { passive: true });
+      syncProgress();
     }
   })();
 
@@ -541,8 +605,16 @@
     resetBtns.forEach(function (btn) {
       btn.addEventListener("click", function () {
         state = { category: "all", provenance: "all", orientation: "all", sort: "curated", search: "", view: state.view };
-        catBtns.forEach(function (b) { b.classList.toggle("is-active", b.getAttribute("data-pf-category") === "all"); });
-        provBtns.forEach(function (b) { b.classList.toggle("is-active", b.getAttribute("data-pf-provenance") === "all"); });
+        catBtns.forEach(function (b) {
+          var isAll = b.getAttribute("data-pf-category") === "all";
+          b.classList.toggle("is-active", isAll);
+          b.setAttribute("aria-pressed", String(isAll));
+        });
+        provBtns.forEach(function (b) {
+          var isAll = b.getAttribute("data-pf-provenance") === "all";
+          b.classList.toggle("is-active", isAll);
+          b.setAttribute("aria-pressed", String(isAll));
+        });
         if (orientSelect) orientSelect.value = "all";
         if (sortSelect) sortSelect.value = "curated";
         if (searchInput) searchInput.value = "";
@@ -651,7 +723,7 @@
     var closeLb = function () {
       setZoom(false);
       lightbox.hidden = true;
-      lbImg.src = "";
+      lbImg.removeAttribute("src");
       document.body.classList.remove("is-locked");
       if (lastFocus && typeof lastFocus.focus === "function") lastFocus.focus();
     };
@@ -729,7 +801,7 @@
         v.playsInline = true;
         fmScreen.appendChild(v);
       } else {
-        fmScreen.innerHTML = "<div style=\"padding:2rem;text-align:center;color:#D4CAC0;\"><p style=\"font-family:var(--font-display);font-size:1.5rem;color:#F6F2EA;margin-bottom:0.65rem;\">Private Family Cinema Screening</p><p style=\"font-size:0.875rem;max-width:44ch;margin:0 auto;\">Unwatermarked 4K wedding highlights and showroom reels are shared privately over WhatsApp upon consultation request to respect family privacy.</p></div>";
+        fmScreen.innerHTML = "<div style=\"padding:2rem;text-align:center;color:#D7CEC3;\"><p style=\"font-family:var(--font-display);font-size:1.55rem;color:#F6F1E7;margin-bottom:0.65rem;\">Private Family Cinema Screening</p><p style=\"font-size:0.875rem;max-width:44ch;margin:0 auto;\">Unwatermarked 4K wedding highlights and showroom reels are shared privately over WhatsApp upon consultation request to respect family privacy.</p></div>";
       }
       filmModal.hidden = false;
       document.body.classList.add("is-locked");

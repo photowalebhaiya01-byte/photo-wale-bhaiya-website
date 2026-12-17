@@ -7,6 +7,7 @@
 {% assign img_sizes = include.sizes | default: "(max-width: 767px) 100vw, 50vw" %}
 {% assign img_class = include.class | default: "" %}
 {% assign is_hero = include.priority | default: false %}
+{% assign is_matted = include.mat | default: false %}
 {% assign ratio_class = include.ratio_class | default: "" %}
 
 {% if img_slug == "studio-workstation-wide" %}
@@ -53,7 +54,15 @@
   {% assign full_w = 896 %}
 {% endif %}
 
-<figure class="editorial-frame {{ ratio_class }} {{ img_class }}" {% unless is_hero %}data-aperture-reveal{% endunless %}>
+{% if ratio_class == "auto" or ratio_class == "" %}
+  {% if img_w > img_h %}
+    {% assign ratio_class = "ratio-3-2" %}
+  {% else %}
+    {% assign ratio_class = "ratio-4-5" %}
+  {% endif %}
+{% endif %}
+
+<figure class="editorial-frame {{ ratio_class }} {% if is_matted %}editorial-frame--matted{% endif %} {{ img_class }}" {% unless is_hero %}data-aperture-reveal{% endunless %}>
   <div class="editorial-frame__media">
     {% if include.lightbox_src or include.lightbox %}
     {% if include.lightbox_src and include.lightbox_src != "" %}
@@ -86,7 +95,7 @@
       height="{{ img_h }}"
       loading="{% if is_hero %}eager{% else %}lazy{% endif %}"
       decoding="async"
-      {% if is_hero %}fetchpriority="high"{% endif %}>
+      {% if include.hero_lcp %}fetchpriority="high"{% endif %}>
     {% else %}
     <picture>
       <source
@@ -106,7 +115,7 @@
         height="{{ img_h }}"
         loading="{% if is_hero %}eager{% else %}lazy{% endif %}"
         decoding="async"
-        {% if is_hero %}fetchpriority="high"{% endif %}>
+        {% if include.hero_lcp %}fetchpriority="high"{% endif %}>
     </picture>
     {% endif %}
 
@@ -125,7 +134,7 @@
     <span class="editorial-frame__badge">{{ include.badge }}</span>
     {% endif %}
   </div>
-  {% if include.caption %}
+  {% if include.caption and include.hide_caption != true %}
   <figcaption class="editorial-frame__caption">{{ include.caption }}</figcaption>
   {% endif %}
 </figure>

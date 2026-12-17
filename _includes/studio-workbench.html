@@ -1,0 +1,76 @@
+{% assign st = site.data.studio %}
+{% assign wb_group = include.lightbox_group | default: "studio-workbench" %}
+<div class="intro-split" data-workbench>
+  <div class="workbench-stage" data-parallax-box>
+    {% include picture.html
+      slug=st.primary_image.slug
+      folder=st.primary_image.folder
+      alt=st.primary_image.alt
+      width=st.primary_image.width
+      height=st.primary_image.height
+      ratio_class="ratio-3-2"
+      mat=true
+      badge="Real Studio · Lanka, Varanasi"
+      title=st.primary_image.title
+      caption=st.primary_image.caption
+      provenance="Real Studio Documentation"
+      location="Bhagwanpur, Lanka Studio"
+      lightbox=true
+      lightbox_group=wb_group %}
+
+    {% if st.hotspots %}
+    <div class="workbench-stage__pins" aria-label="Interactive Hardware &amp; Honors Callouts">
+      {% for pin in st.hotspots %}
+      <button
+        type="button"
+        class="workbench-pin {% if forloop.first %}is-active{% endif %}"
+        style="left: {{ pin.x }}; top: {{ pin.y }};"
+        data-workbench-pin="{{ pin.id }}"
+        aria-label="Inspect {{ pin.label }}">
+        {{ pin.num }}
+      </button>
+      {% endfor %}
+    </div>
+    {% endif %}
+  </div>
+
+  <div>
+    <span class="eyebrow">{{ include.eyebrow | default: st.eyebrow }}</span>
+    <h2 class="section-heading" data-split-words>{{ include.headline | default: st.headline }}</h2>
+    <p class="section-lead">{{ include.lead | default: st.lead }}</p>
+
+    <div class="spec-tabs" data-spec-tabs>
+      <div class="spec-tabs__buttons" role="tablist" aria-label="Studio Systems and Credentials">
+        {% for hw in st.hardware_tabs %}
+        <button
+          type="button"
+          class="filter-chip {% if forloop.first %}is-active{% endif %}"
+          role="tab"
+          aria-selected="{% if forloop.first %}true{% else %}false{% endif %}"
+          data-spec-btn="{{ hw.id }}">
+          {{ hw.label }}
+        </button>
+        {% endfor %}
+      </div>
+
+      {% for hw in st.hardware_tabs %}
+      <div class="spec-tabs__panel" role="tabpanel" data-spec-panel="{{ hw.id }}" {% unless forloop.first %}hidden{% endunless %}>
+        <h3>{{ hw.title }}</h3>
+        <p>{{ hw.summary }}</p>
+        <ul>
+          {% for sp in hw.specs %}
+          <li>{{ sp }}</li>
+          {% endfor %}
+        </ul>
+      </div>
+      {% endfor %}
+    </div>
+
+    {% if include.show_cta %}
+    <div class="btn-group" style="margin-top: 1.5rem;">
+      <a class="btn btn--obsidian" href="{{ '/studio/' | relative_url }}" data-magnetic>Explore Studio Page &rarr;</a>
+      <a class="btn btn--outline" href="{{ '/about/' | relative_url }}">Meet Founders</a>
+    </div>
+    {% endif %}
+  </div>
+</div>

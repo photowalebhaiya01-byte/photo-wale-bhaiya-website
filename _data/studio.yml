@@ -20,6 +20,28 @@ primary_image:
   caption: "Genuine photograph of our Varanasi editing desk showcasing Sony α7 mirrorless, Nikon body mounted on a DJI Ronin gimbal, calibrated editing monitor displaying Banaras Wale Bhaiya & Photo Wale Bhaiya, Uttar Pradesh Creators Impact Summit 2026 Certificate, and Starlight Creator Night 2026 Certificate."
   alt: "Genuine photograph of PHOTO WALE BHAIYA studio workstation in Varanasi featuring Sony Alpha mirrorless camera, Nikon camera on DJI Ronin gimbal, desktop monitor, U.P. Creators Impact Summit 2026 Certificate, and Starlight Creator Night Certificate"
 
+hotspots:
+  - id: "cameras"
+    num: "01"
+    label: "Sony α7 Stills Body"
+    x: "82%"
+    y: "79%"
+  - id: "motion"
+    num: "02"
+    label: "Nikon + DJI Ronin Gimbal"
+    x: "82%"
+    y: "21%"
+  - id: "post"
+    num: "03"
+    label: "Lanka Editing Workstation"
+    x: "26%"
+    y: "41%"
+  - id: "honors"
+    num: "04"
+    label: "2026 Certificates"
+    x: "62%"
+    y: "34%"
+
 hardware_tabs:
   - id: "cameras"
     label: "Dual-System Stills"

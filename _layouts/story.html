@@ -12,7 +12,7 @@ header_theme: dark
             {% if page.status == "concept_placeholder" %} · Blueprint Essay{% endif %}
           </p>
           <span class="eyebrow eyebrow--brass">{{ page.category_label | default: "Wedding Narrative" }} · {{ page.location_tag | default: "Varanasi" }}</span>
-          <h1 class="page-masthead__title" data-split-words>{{ page.title }}</h1>
+          <h1 class="page-masthead__title">{{ page.title }}</h1>
           {% if page.subtitle %}
           <p class="page-masthead__lead">{{ page.subtitle }}</p>
           {% endif %}
@@ -34,7 +34,16 @@ header_theme: dark
 
         <div data-parallax-box>
           {% if page.cover_slug and page.cover_slug != "" %}
-            {% include picture.html slug=page.cover_slug alt=page.cover_alt ratio_class="ratio-4-5" title=page.title caption=page.cover_caption lightbox=true lightbox_group="story-gallery" priority=true %}
+            {% assign story_cover_ratio = page.cover_ratio | default: "auto" %}
+            {% include picture.html
+              slug=page.cover_slug
+              alt=page.cover_alt
+              ratio_class=story_cover_ratio
+              title=page.title
+              caption=page.cover_caption
+              lightbox=true
+              lightbox_group="story-gallery"
+              priority=true %}
           {% endif %}
         </div>
       </div>
@@ -44,16 +53,16 @@ header_theme: dark
   <section class="band band--ivory">
     <div class="container">
       {% if content and content != "" %}
-      <div class="container--narrow" style="margin-inline: auto; margin-bottom: 3rem; font-size: var(--text-lead); color: var(--ink-secondary);">
+      <div class="container--narrow" style="margin-inline: auto; margin-bottom: 3.5rem; font-size: var(--text-lead); color: var(--ink-secondary); border-left: 2px solid var(--terracotta); padding-left: 1.35rem;">
         {{ content }}
       </div>
       {% endif %}
 
       {% if page.chapters %}
-      <div style="display: grid; gap: 3.5rem;">
+      <div style="display: grid; gap: 4rem;">
         {% for chapter in page.chapters %}
         <section class="reveal-up" aria-labelledby="chapter-{{ forloop.index }}">
-          <div style="margin-bottom: 1.5rem;">
+          <div style="margin-bottom: 1.65rem;">
             <span class="eyebrow">Chapter 0{{ forloop.index }}</span>
             <h2 id="chapter-{{ forloop.index }}" class="section-heading">{{ chapter.title }}</h2>
             {% if chapter.note %}
@@ -61,11 +70,22 @@ header_theme: dark
             {% endif %}
           </div>
 
-          <div class="grid-2">
+          <div class="{% if chapter.layout == 'single' %}container--narrow{% else %}grid-2{% endif %}" {% if chapter.layout == 'single' %}style="padding-inline: 0;"{% endif %}>
             {% for frame in chapter.frames %}
             <div>
               {% if frame.slug and frame.slug != "" %}
-                {% include picture.html slug=frame.slug alt=frame.alt width=frame.width height=frame.height ratio_class=frame.ratio_class badge=frame.badge title=chapter.title caption=frame.caption lightbox=true lightbox_group="story-gallery" %}
+                {% assign frame_ratio = frame.ratio_class | default: "auto" %}
+                {% include picture.html
+                  slug=frame.slug
+                  alt=frame.alt
+                  width=frame.width
+                  height=frame.height
+                  ratio_class=frame_ratio
+                  badge=frame.badge
+                  title=chapter.title
+                  caption=frame.caption
+                  lightbox=true
+                  lightbox_group="story-gallery" %}
               {% endif %}
             </div>
             {% endfor %}

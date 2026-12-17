@@ -1,8 +1,7 @@
 // =============================================================================
-// Multi-Facet Portfolio View Modes, 6-Step Booking Engine & Studio Admin Portal
+// Multi-Facet Portfolio View Modes, 35mm Contact Sheet, 6-Step Booking & Admin
 // =============================================================================
 
-// ADVANCED PORTFOLIO ARCHIVE CONTROLS (/portfolio/)
 .portfolio-toolbar {
   display: grid;
   gap: 1.15rem;
@@ -50,7 +49,8 @@
 
 .portfolio-view-mosaic {
   display: grid;
-  gap: 1.5rem;
+  gap: 1.65rem;
+  align-items: start;
 
   @media (min-width: 720px) {
     grid-template-columns: repeat(12, minmax(0, 1fr));
@@ -65,10 +65,29 @@
   }
 }
 
+// 35mm Film Contact Sheet Mode
 .portfolio-view-sheet {
   display: grid;
-  gap: 1.15rem;
-  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 1rem;
+  grid-template-columns: repeat(auto-fill, minmax(265px, 1fr));
+  background: var(--obsidian-deep);
+  padding: clamp(1rem, 2.5vw, 1.75rem);
+  border: 1px solid var(--border-brass);
+
+  .pf-card {
+    background: var(--obsidian-elevated);
+    padding: 0.7rem;
+    border: 1px solid var(--border-dark);
+    color: var(--ink-light);
+
+    &__meta {
+      border-bottom-color: var(--border-dark);
+    }
+
+    &__tag {
+      color: var(--brass-bright);
+    }
+  }
 
   .editorial-frame .editorial-frame__media {
     aspect-ratio: 3 / 2 !important;
@@ -80,7 +99,7 @@
 }
 
 [data-orientation="portrait"] .editorial-frame__media img {
-  object-position: center 14%;
+  object-position: center 16%;
 }
 
 .portfolio-view-index {
@@ -89,14 +108,14 @@
 
   .pf-card {
     display: grid;
-    grid-template-columns: 96px 1fr auto;
-    gap: 1.25rem;
+    grid-template-columns: 108px 1fr auto;
+    gap: 1.35rem;
     align-items: center;
-    padding-block: 1rem;
+    padding-block: 1.05rem;
     border-bottom: 1px solid var(--border-stone);
 
-    @media (max-width: 600px) {
-      grid-template-columns: 76px 1fr;
+    @media (max-width: 640px) {
+      grid-template-columns: 82px 1fr;
     }
 
     .editorial-frame__media {
@@ -124,22 +143,23 @@
     justify-content: space-between;
     align-items: baseline;
     gap: 0.75rem;
-    padding-top: 0.7rem;
+    padding-top: 0.75rem;
     border-bottom: 1px solid var(--border-stone);
-    padding-bottom: 0.6rem;
+    padding-bottom: 0.65rem;
   }
 
   &__title {
     font-family: var(--font-display);
-    font-size: 1.24rem;
+    font-size: 1.28rem;
     font-weight: 500;
   }
 
   &__tag {
-    font-size: 0.67rem;
+    font-size: 0.66rem;
     letter-spacing: 0.12em;
     text-transform: uppercase;
     color: var(--ink-muted);
+    flex-shrink: 0;
   }
 }
 
@@ -173,7 +193,7 @@
   }
 
   &__step {
-    padding: 0.55rem 0.5rem;
+    padding: 0.58rem 0.55rem;
     border: 1px solid var(--border-stone);
     background: var(--surface-ivory);
     color: var(--ink-muted);
@@ -184,6 +204,7 @@
     display: flex;
     flex-direction: column;
     gap: 0.15rem;
+    transition: background-color 0.25s ease, border-color 0.25s ease, color 0.25s ease;
 
     &.is-active {
       background: var(--obsidian);
@@ -200,14 +221,15 @@
 
   &__num {
     font-family: var(--font-display);
-    font-size: 0.95rem;
+    font-size: 0.96rem;
   }
 }
 
 .booking-panel {
   background: var(--surface-paper);
   border: 1px solid var(--border-stone);
-  padding: clamp(1.35rem, 3vw, 2.25rem);
+  padding: clamp(1.35rem, 3vw, 2.35rem);
+  box-shadow: var(--shadow-subtle);
 }
 
 .booking-step-pane[hidden] {
@@ -216,7 +238,7 @@
 
 .service-pick-grid {
   display: grid;
-  gap: 0.85rem;
+  gap: 0.9rem;
 
   @media (min-width: 640px) {
     grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -226,15 +248,16 @@
 .service-pick-card {
   display: flex;
   flex-direction: column;
-  gap: 0.3rem;
-  padding: 1rem;
+  gap: 0.32rem;
+  padding: 1.08rem;
   background: var(--surface-ivory);
   border: 1px solid var(--border-stone);
   text-align: left;
-  transition: border-color 0.2s ease, background-color 0.2s ease;
+  transition: border-color 0.22s ease, background-color 0.22s ease, transform 0.2s ease;
 
   &:hover {
     border-color: var(--terracotta);
+    transform: translateY(-1px);
   }
 
   &.is-selected {
@@ -258,7 +281,7 @@
 
   &__title {
     font-family: var(--font-display);
-    font-size: 1.28rem;
+    font-size: 1.32rem;
     font-weight: 600;
   }
 
@@ -299,7 +322,7 @@
 .form-select,
 .form-textarea {
   width: 100%;
-  padding: 0.76rem 0.9rem;
+  padding: 0.78rem 0.92rem;
   background: var(--surface-ivory);
   border: 1px solid var(--border-stone-strong);
   border-radius: var(--radius-xs);
@@ -315,7 +338,7 @@
 }
 
 .form-textarea {
-  min-height: 110px;
+  min-height: 112px;
   resize: vertical;
 }
 
@@ -335,7 +358,7 @@
 }
 
 .form-alert {
-  padding: 0.95rem 1.1rem;
+  padding: 0.95rem 1.15rem;
   border-left: 3px solid var(--terracotta);
   background: var(--surface-linen);
   font-size: var(--text-sm);
@@ -363,7 +386,7 @@
 .booking-summary-box {
   background: var(--obsidian);
   color: var(--ink-light);
-  padding: clamp(1.35rem, 2.5vw, 1.85rem);
+  padding: clamp(1.35rem, 2.5vw, 1.95rem);
   border: 1px solid var(--border-brass);
   position: sticky;
   top: calc(var(--header-h) + 1.5rem);
@@ -372,7 +395,7 @@
 .summary-rows {
   list-style: none;
   display: grid;
-  gap: 0.75rem;
+  gap: 0.78rem;
   margin-block: 1rem 1.25rem;
   border-top: 1px solid var(--border-dark);
   padding-top: 1rem;
@@ -382,7 +405,7 @@
     justify-content: space-between;
     gap: 1rem;
     font-size: var(--text-xs);
-    border-bottom: 1px solid rgba(246, 242, 234, 0.08);
+    border-bottom: 1px solid rgba(246, 241, 231, 0.08);
     padding-bottom: 0.55rem;
 
     span:first-child {
@@ -521,10 +544,10 @@
   text-transform: uppercase;
   border: 1px solid currentColor;
 
-  &--new { color: #8E4A31; background: #FBF1ED; }
+  &--new { color: #8A3A24; background: #FBF1ED; }
   &--contacted { color: #24517A; background: #EDF4FA; }
-  &--awaiting { color: #8B5A18; background: #FAF1E4; }
-  &--confirmed { color: #255D44; background: #EAF3EE; }
-  &--completed { color: #181411; background: #ECE5D8; }
-  &--cancelled { color: #8E2C27; background: #FBECEA; }
+  &--awaiting { color: #865214; background: #FAF1E4; }
+  &--confirmed { color: #1F573E; background: #EAF3EE; }
+  &--completed { color: #181411; background: #EDE5D6; }
+  &--cancelled { color: #8A2622; background: #FBECEA; }
 }

@@ -12,6 +12,7 @@ subtitle: >-
   Crafted for couples and families who prefer quiet intimacy over spectacle—combining
   early-morning river light, carved sandstone passages, and unhurried cinema frames.
 cover_slug: "varanasi-courtyard-arch"
+cover_ratio: "ratio-4-5"
 cover_alt: "Morning sunlight streaming through carved sandstone courtyard arches onto scattered rose petals"
 cover_badge: "Intimate Light Study"
 cover_caption: "Quiet morning courtyard rays and rose petals."
@@ -25,7 +26,7 @@ chapters:
         alt: "Boutique cinema camera with anamorphic lens and brass film reels beside handwritten paper"
         width: 1376
         height: 923
-        ratio_class: "ratio-4-5"
+        ratio_class: "ratio-3-2"
         badge: "Cinema Craft"
         caption: "Anamorphic prime lens and tactile film sensibility."
       - slug: "camera-craft-study"

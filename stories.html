@@ -1,8 +1,9 @@
 ---
 layout: page
 title: "Stories & Multi-Chapter Editorial Essays — PHOTO WALE BHAIYA"
+description: "Structured multi-chapter wedding and intimate portrait story blueprints from PHOTO WALE BHAIYA in Varanasi."
 eyebrow: "Editorial Monographs · Varanasi"
-hero_title: "Stories Composed in Full Breath"
+hero_title: "Stories Composed in <em>Full Breath</em>"
 lead: "Explore our structured multi-chapter narrative essays. Full private couple and family commissions are shared via private consultation links on request."
 masthead_meta: "Honest Proof Policy · Private Client Links via WhatsApp"
 permalink: /stories/
@@ -15,7 +16,7 @@ header_theme: dark
       {% for story in sorted_stories %}
       <article class="service-card reveal-up">
         <div class="service-card__media">
-          <a href="{{ story.url | relative_url }}">
+          <a href="{{ story.url | relative_url }}" aria-label="Read {{ story.title }}">
             <picture>
               <source type="image/avif" srcset="{{ '/assets/images/brand/' | append: story.cover_slug | append: '.avif' | relative_url }}">
               <source type="image/webp" srcset="{{ '/assets/images/brand/' | append: story.cover_slug | append: '.webp' | relative_url }}">
@@ -37,5 +38,11 @@ header_theme: dark
       </article>
       {% endfor %}
     </div>
+  </div>
+</section>
+
+<section class="band band--linen">
+  <div class="container">
+    {% include inquiry-concierge.html preselect_slug="wedding-photography-cinematography" %}
   </div>
 </section>

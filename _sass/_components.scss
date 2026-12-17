@@ -1,5 +1,5 @@
 // =============================================================================
-// Core Editorial Components: Kinetic Buttons, Optical Frames, Pro Zoom Lightbox
+// Core Editorial Components: Kinetic Buttons, Optical Frames, Matted Prints, Lightbox
 // =============================================================================
 
 .btn {
@@ -11,9 +11,9 @@
   justify-content: center;
   gap: 0.55rem;
   min-height: 46px;
-  padding: 0.8rem 1.55rem;
+  padding: 0.8rem 1.6rem;
   font-family: var(--font-sans);
-  font-size: 0.75rem;
+  font-size: 0.73rem;
   font-weight: 600;
   letter-spacing: 0.14em;
   text-transform: uppercase;
@@ -46,8 +46,8 @@
 
 .btn--sm {
   min-height: 38px;
-  padding: 0.55rem 1.1rem;
-  font-size: 0.70rem;
+  padding: 0.54rem 1.1rem;
+  font-size: 0.69rem;
 }
 
 .btn--primary {
@@ -114,11 +114,35 @@
   align-items: center;
 }
 
-// Editorial Image Frame + Optical Viewfinder Reticles
+// Editorial Image Frame + Optical Viewfinder Reticles + Archival Museum Matting
 .editorial-frame {
   margin: 0;
   display: flex;
   flex-direction: column;
+}
+
+.editorial-frame--matted {
+  background: var(--surface-paper);
+  padding: clamp(0.65rem, 1.4vw, 0.95rem);
+  border: 1px solid var(--border-stone);
+  box-shadow: var(--shadow-subtle);
+
+  .editorial-frame__caption {
+    padding-inline: 0.2rem;
+    padding-top: 0.75rem;
+    border-top: 1px solid var(--border-stone);
+    margin-top: 0.75rem;
+  }
+}
+
+.band--dark .editorial-frame--matted,
+.band--deep .editorial-frame--matted {
+  border-color: var(--border-brass);
+  box-shadow: var(--shadow-elevated);
+
+  .editorial-frame__caption {
+    color: var(--ink-secondary);
+  }
 }
 
 .editorial-frame__media {
@@ -136,12 +160,13 @@
 }
 
 .editorial-frame:hover .editorial-frame__media img {
-  transform: scale(1.035);
+  transform: scale(1.032);
 }
 
 .editorial-frame.ratio-4-5 .editorial-frame__media { aspect-ratio: 4 / 5; }
 .editorial-frame.ratio-3-2 .editorial-frame__media { aspect-ratio: 3 / 2; }
 .editorial-frame.ratio-4-3 .editorial-frame__media { aspect-ratio: 4 / 3; }
+.editorial-frame.ratio-16-10 .editorial-frame__media { aspect-ratio: 16 / 10; }
 .editorial-frame.ratio-16-9 .editorial-frame__media { aspect-ratio: 16 / 9; }
 
 .editorial-frame__zoom-trigger {
@@ -187,10 +212,10 @@
   left: 50%;
   transform: translate(-50%, -50%);
   padding: 0.42rem 0.85rem;
-  background: rgba(12, 10, 9, 0.84);
+  background: rgba(11, 9, 8, 0.86);
   border: 1px solid var(--border-brass);
   color: var(--ink-light);
-  font-size: 0.65rem;
+  font-size: 0.64rem;
   font-weight: 600;
   letter-spacing: 0.16em;
   text-transform: uppercase;
@@ -201,11 +226,11 @@
   bottom: 0.75rem;
   left: 0.75rem;
   z-index: 4;
-  padding: 0.32rem 0.72rem;
-  background: rgba(12, 10, 9, 0.82);
-  backdrop-filter: blur(6px);
+  padding: 0.32rem 0.74rem;
+  background: rgba(11, 9, 8, 0.84);
+  backdrop-filter: blur(8px);
   color: var(--ink-light);
-  font-size: 0.64rem;
+  font-size: 0.63rem;
   font-weight: 600;
   letter-spacing: 0.14em;
   text-transform: uppercase;
@@ -216,12 +241,12 @@
 .editorial-frame__caption {
   margin-top: 0.65rem;
   font-size: var(--text-xs);
-  line-height: 1.5;
+  line-height: 1.52;
   color: var(--ink-muted);
 }
 
-.band--dark .editorial-frame__caption,
-.band--deep .editorial-frame__caption {
+.band--dark .editorial-frame:not(.editorial-frame--matted) .editorial-frame__caption,
+.band--deep .editorial-frame:not(.editorial-frame--matted) .editorial-frame__caption {
   color: var(--ink-light-muted);
 }
 
@@ -234,11 +259,11 @@
 }
 
 .filter-chip {
-  padding: 0.5rem 0.95rem;
+  padding: 0.5rem 0.96rem;
   background: transparent;
   border: 1px solid var(--border-stone-strong);
   color: var(--ink-secondary);
-  font-size: 0.72rem;
+  font-size: 0.71rem;
   font-weight: 600;
   letter-spacing: 0.11em;
   text-transform: uppercase;
@@ -273,7 +298,53 @@
   }
 }
 
-// Pro Full-Screen Lightbox with Loupe Zoom & Metadata Strip
+// Editorial FAQ Accordion
+.faq-ledger {
+  border-top: 1px solid var(--border-stone);
+
+  &__item {
+    border-bottom: 1px solid var(--border-stone);
+  }
+
+  &__summary {
+    list-style: none;
+    padding-block: 1.25rem;
+    font-family: var(--font-display);
+    font-size: clamp(1.22rem, 1.8vw, 1.48rem);
+    font-weight: 500;
+    cursor: pointer;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1.25rem;
+
+    &::-webkit-details-marker {
+      display: none;
+    }
+  }
+
+  &__plus {
+    font-family: var(--font-sans);
+    font-size: 1.1rem;
+    color: var(--terracotta);
+    transition: transform 0.28s var(--ease-editorial);
+    flex-shrink: 0;
+  }
+
+  &__item[open] &__plus {
+    transform: rotate(45deg);
+  }
+
+  &__answer {
+    padding-bottom: 1.35rem;
+    font-size: var(--text-sm);
+    color: var(--ink-secondary);
+    line-height: 1.72;
+    max-width: 68ch;
+  }
+}
+
+// Pro Full-Screen Lightbox with 1.55x Loupe Zoom & Metadata Bar
 .lightbox {
   position: fixed;
   inset: 0;
@@ -290,7 +361,7 @@
 .lightbox__backdrop {
   position: absolute;
   inset: 0;
-  background: rgba(10, 9, 8, 0.96);
+  background: rgba(11, 9, 8, 0.96);
 }
 
 .lightbox__chrome {
@@ -353,7 +424,7 @@
   height: 44px;
   display: grid;
   place-items: center;
-  background: rgba(246, 242, 234, 0.08);
+  background: rgba(246, 241, 231, 0.08);
   border: 1px solid var(--border-dark-strong);
   color: var(--ink-light);
   font-size: 1.15rem;
@@ -399,7 +470,7 @@
   gap: 0.85rem;
   padding: 0.85rem var(--gutter);
   border-top: 1px solid var(--border-dark);
-  background: rgba(12, 10, 9, 0.9);
+  background: rgba(11, 9, 8, 0.92);
 }
 
 .lightbox__caption {
@@ -427,7 +498,7 @@
 .film-modal__backdrop {
   position: absolute;
   inset: 0;
-  background: rgba(10, 9, 8, 0.92);
+  background: rgba(11, 9, 8, 0.93);
 }
 
 .film-modal__dialog {

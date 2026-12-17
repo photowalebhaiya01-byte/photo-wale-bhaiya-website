@@ -10,7 +10,7 @@ layout: default
           {% if page.eyebrow %}
           <span class="eyebrow {% if page.header_theme == 'dark' %}eyebrow--brass{% endif %}">{{ page.eyebrow }}</span>
           {% endif %}
-          <h1 class="page-masthead__title" data-split-words>{{ page.hero_title | default: page.title }}</h1>
+          <h1 class="page-masthead__title">{{ page.hero_title | default: page.title }}</h1>
           {% if page.lead %}
           <p class="page-masthead__lead">{{ page.lead }}</p>
           {% endif %}

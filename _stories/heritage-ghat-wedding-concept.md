@@ -13,6 +13,7 @@ subtitle: >-
   wedding storytelling unfolds—from quiet morning courtyard rays to sacred
   evening Pheras and archival preservation.
 cover_slug: "ganga-twilight-diyas"
+cover_ratio: "ratio-16-9"
 cover_alt: "Twilight along ancient Varanasi sandstone ghat steps lit by glowing brass oil diyas overlooking calm dark river water"
 cover_badge: "Atmospheric Study · Private Couple Galleries Available"
 cover_caption: "Evening diya reflections and dusk mist along the ghats."
@@ -44,7 +45,7 @@ chapters:
         alt: "Draped ivory raw silk with fresh mogra jasmine, marigold garlands, and engraved brass kalash"
         width: 896
         height: 1200
-        ratio_class: "ratio-3-2"
+        ratio_class: "ratio-4-5"
         badge: "Mandap Detail Study"
         caption: "Tactile floral and brass textures in ambient shadow."
   - title: "Twilight Diyas & Sacred Evening"
@@ -62,7 +63,7 @@ chapters:
         alt: "Twilight along Varanasi sandstone ghat steps illuminated by glowing oil lamps and floating garlands"
         width: 1376
         height: 768
-        ratio_class: "ratio-4-5"
+        ratio_class: "ratio-16-9"
         badge: "Dusk Riverfront"
         caption: "Evening mist and diya reflections along the ghats."
 ---

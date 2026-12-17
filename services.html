@@ -1,8 +1,9 @@
 ---
 layout: page
 title: "Photography & Cinema Services — All 8 Studio Disciplines | PHOTO WALE BHAIYA"
+description: "Explore all eight photography and cinema disciplines at PHOTO WALE BHAIYA in Varanasi — weddings, Kashi ghat travel, birthdays, maternity, car/bike delivery reels, events & puja ceremonies."
 eyebrow: "Studio Disciplines · Varanasi & Pan-India"
-hero_title: "Eight Specialized Disciplines Under One Standard"
+hero_title: "Eight Specialized Disciplines <em>Under One Standard</em>"
 lead: "Explore every session, ritual, celebration, and cinema commission led by Vishal Kumar and Vinay Maurya. Transparently tailored around duration, venue, and creative deliverables."
 masthead_meta: "Varanasi Headquarters · Pan-India Travel"
 permalink: /services/
@@ -10,14 +11,14 @@ header_theme: dark
 ---
 <section class="band band--ivory" data-services-catalog>
   <div class="container">
-    <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 1rem; margin-bottom: 1.75rem;">
+    <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 1rem; margin-bottom: 2rem;">
       <div class="filter-bar" role="tablist" aria-label="Filter disciplines by category">
         <button type="button" class="filter-chip is-active" data-svc-filter="all" aria-pressed="true">All 8 Disciplines</button>
         <button type="button" class="filter-chip" data-svc-filter="weddings-couples" aria-pressed="false">Weddings, Couples &amp; Travel</button>
         <button type="button" class="filter-chip" data-svc-filter="family-milestones" aria-pressed="false">Birthday, Maternity &amp; Baby</button>
         <button type="button" class="filter-chip" data-svc-filter="commercial-ritual" aria-pressed="false">Events, Puja &amp; Vehicle Delivery</button>
       </div>
-      <div style="min-width: 240px; flex: 0 1 320px;">
+      <div style="min-width: 240px; flex: 0 1 330px;">
         <label class="sr-only" for="svc-search">Search specific service or shoot</label>
         <input id="svc-search" type="search" class="form-input" placeholder="Search (e.g. Ghat, Bike, Haldi, Griha Pravesh)..." data-svc-search>
       </div>
@@ -43,11 +44,13 @@ header_theme: dark
           data-group="{{ group_tag }}"
           data-search="{{ search_blob | downcase | escape }}">
           <div class="service-card__media">
-            <picture>
-              <source type="image/avif" srcset="{{ '/assets/images/brand/' | append: cat.primary_image | append: '.avif' | relative_url }}">
-              <source type="image/webp" srcset="{{ '/assets/images/brand/' | append: cat.primary_image | append: '.webp' | relative_url }}">
-              <img src="{{ '/assets/images/brand/' | append: cat.primary_image | append: '.jpg' | relative_url }}" alt="{{ cat.image_alt | escape }}" loading="lazy" decoding="async">
-            </picture>
+            <a href="{{ '/services/' | append: cat.slug | append: '/' | relative_url }}" aria-label="Explore {{ cat.title }}">
+              <picture>
+                <source type="image/avif" srcset="{{ '/assets/images/brand/' | append: cat.primary_image | append: '.avif' | relative_url }}">
+                <source type="image/webp" srcset="{{ '/assets/images/brand/' | append: cat.primary_image | append: '.webp' | relative_url }}">
+                <img src="{{ '/assets/images/brand/' | append: cat.primary_image | append: '.jpg' | relative_url }}" alt="{{ cat.image_alt | escape }}" loading="lazy" decoding="async">
+              </picture>
+            </a>
             <span class="service-card__num">{{ cat.number }}</span>
           </div>
 

@@ -1,9 +1,10 @@
 ---
 layout: page
 title: "Wedding Photography in Varanasi — PHOTO WALE BHAIYA"
+description: "Multi-day editorial wedding photography across Varanasi — Haldi, Mehendi, Sangeet, Baraat, Pheras & Vidaai directed by Vishal Kumar and Vinay Maurya."
 eyebrow: "06 · Flagship Wedding Storytelling"
-hero_title: "Wedding Photography Rooted in Emotion"
-lead: "From calm morning preparation along Varanasi's courtyards to sacred Pheras and quiet Vidaai goodbyes—unscripted documentary restraint and faithful skin tones."
+hero_title: "Wedding Photography Rooted in <em>Sacred Emotion</em>"
+lead: "From calm morning preparation along Varanasi's courtyards to sacred Pheras and quiet Vidaai goodbyes — unscripted documentary restraint and faithful skin tones."
 masthead_meta: "Multi-Day Weddings · Haldi · Baraat · Pheras · Vidaai"
 permalink: /wedding-photography/
 header_theme: dark
@@ -39,8 +40,8 @@ header_theme: dark
         </button>
         <button type="button" class="ritual-switcher__tab" role="tab" aria-selected="false" data-ritual-tab="3">
           <span>04 · Twilight &amp; Heirlooms</span>
-          <strong>Dusk Diyas &amp; Linen Monographs</strong>
-          <p>Evening riverfront balance and embossed ivory linen albums built to outlast trends.</p>
+          <strong>Linen Monographs &amp; Archival Keepsakes</strong>
+          <p>Embossed ivory linen albums beside obsidian keepsake boxes built to outlast trends.</p>
         </button>
       </div>
 
@@ -57,6 +58,63 @@ header_theme: dark
         </div>
         {% endfor %}
       </div>
+    </div>
+  </div>
+</section>
+
+<section class="band band--dark" aria-labelledby="wedding-approach-heading">
+  <div class="container">
+    <div class="section-header">
+      <div>
+        <span class="eyebrow eyebrow--brass">Varanasi &amp; Destination Stewardship</span>
+        <h2 id="wedding-approach-heading" class="section-heading" data-split-words>Why Families Trust Vishal &amp; Vinay</h2>
+      </div>
+      <div class="section-header__action">
+        <a class="btn btn--brass" href="{{ '/stories/' | relative_url }}">Read Story Blueprints</a>
+        <a class="btn btn--light-outline" href="{{ '/pre-wedding/' | relative_url }}">Pre-Wedding Sessions</a>
+      </div>
+    </div>
+
+    <div class="cycles-grid">
+      <article class="cycle-card reveal-up">
+        <span class="eyebrow eyebrow--brass">01 · Ceremony First</span>
+        <h3 class="cycle-card__title">Zero Flash Intrusion</h3>
+        <p class="cycle-card__palette">Candlelight &amp; Ambient Fidelity</p>
+        <p class="cycle-card__desc">Fast full-frame Sony &amp; Nikon primes let priests, parents, and couples stay present during Sindoor and Saptapadi without distracting strobe blasts.</p>
+      </article>
+      <article class="cycle-card reveal-up">
+        <span class="eyebrow eyebrow--brass">02 · Venue Fluency</span>
+        <h3 class="cycle-card__title">Taj Ganges to Ghat Palaces</h3>
+        <p class="cycle-card__palette">Varanasi &amp; Pan-India Logistics</p>
+        <p class="cycle-card__desc">Seasoned coordination across Taj Ganges, BrijRama Palace, Guleria Kothi, Cantonment lawns, and destination estates across Uttar Pradesh and India.</p>
+      </article>
+      <article class="cycle-card reveal-up">
+        <span class="eyebrow eyebrow--brass">03 · Private Proof</span>
+        <h3 class="cycle-card__title">Family Gallery Privacy</h3>
+        <p class="cycle-card__palette">Unwatermarked Consultation Links</p>
+        <p class="cycle-card__desc">Respecting household privacy on public feeds, full 40–60 photo wedding sets are shared privately via WhatsApp consultation before you decide.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="band band--ivory" aria-labelledby="wedding-faq-heading">
+  <div class="container container--narrow">
+    <div style="margin-bottom: 2rem;">
+      <span class="eyebrow">Wedding Planning FAQs</span>
+      <h2 id="wedding-faq-heading" class="section-heading">Clarity Before Your Ceremony Dates</h2>
+    </div>
+
+    <div class="faq-ledger">
+      {% for faq in site.data.inquire.faqs_wedding %}
+      <details class="faq-ledger__item" {% if forloop.first %}open{% endif %}>
+        <summary class="faq-ledger__summary">
+          <span>{{ faq.q }}</span>
+          <span class="faq-ledger__plus" aria-hidden="true">+</span>
+        </summary>
+        <p class="faq-ledger__answer">{{ faq.a }}</p>
+      </details>
+      {% endfor %}
     </div>
   </div>
 </section>

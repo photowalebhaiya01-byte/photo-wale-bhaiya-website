@@ -1,8 +1,9 @@
 ---
 layout: page
 title: "Contact, Map & FAQs — PHOTO WALE BHAIYA Studio Varanasi"
+description: "Visit, call (+91 6202031810), WhatsApp, or book PHOTO WALE BHAIYA in Vaishnav Nagar Colony, Bhagwanpur, Lanka, Varanasi."
 eyebrow: "Contact & Studio Desk · Lanka, Varanasi"
-hero_title: "Visit, Call, WhatsApp or Reserve Online"
+hero_title: "Visit, Call, WhatsApp or <em>Reserve Online</em>"
 lead: "Speak directly with Founder Vishal Kumar & Co-Founder Vinay Maurya (+91 6202031810, Photowalebhaiya01@gmail.com) or launch our 6-step online booking experience."
 masthead_meta: "House No. 100 · Vaishnav Nagar Colony, Bhagwanpur, Lanka"
 permalink: /inquire/
@@ -27,7 +28,7 @@ header_theme: dark
           Because our crew shoots frequently on location at sunrise and during weddings, please schedule an appointment at <a href="tel:{{ site.brand.phone_tel }}" style="text-decoration: underline;">{{ site.brand.phone_display }}</a> before visiting.
         </p>
         <div class="btn-group">
-          <a class="btn btn--obsidian" href="{{ site.brand.address.maps_url }}" target="_blank" rel="noopener noreferrer">Open in Google Maps &rarr;</a>
+          <a class="btn btn--obsidian" href="{{ site.brand.address.maps_url }}" target="_blank" rel="noopener noreferrer" data-magnetic>Open in Google Maps &rarr;</a>
           <a class="btn btn--outline" href="{{ '/studio/' | relative_url }}">Inspect Studio Workspace</a>
         </div>
       </div>
@@ -53,16 +54,43 @@ header_theme: dark
       <h2 id="faq-heading" class="section-heading">Clear Answers Before You Book</h2>
     </div>
 
-    <div style="border-top: 1px solid var(--border-stone);">
-      {% for faq in site.data.inquire.faqs_general %}
-      <details style="border-bottom: 1px solid var(--border-stone); padding-block: 1.15rem;" {% if forloop.first %}open{% endif %}>
-        <summary style="font-family: var(--font-display); font-size: 1.35rem; font-weight: 500; cursor: pointer; display: flex; justify-content: space-between; align-items: center; gap: 1rem;">
-          <span>{{ faq.q }}</span>
-          <span aria-hidden="true" style="color: var(--terracotta);">+</span>
-        </summary>
-        <p style="margin-top: 0.75rem; font-size: var(--text-sm); color: var(--ink-secondary); line-height: 1.65;">{{ faq.a }}</p>
-      </details>
-      {% endfor %}
+    <div class="spec-tabs" data-spec-tabs style="border-top: 0; padding-top: 0; margin-top: 0;">
+      <div class="spec-tabs__buttons" role="tablist" aria-label="FAQ Categories" style="margin-bottom: 1.5rem;">
+        <button type="button" class="filter-chip is-active" role="tab" aria-selected="true" data-spec-btn="faq-general">
+          General, Travel, Delivery &amp; Puja
+        </button>
+        <button type="button" class="filter-chip" role="tab" aria-selected="false" data-spec-btn="faq-wedding">
+          Weddings &amp; Multi-Day Commissions
+        </button>
+      </div>
+
+      <div role="tabpanel" data-spec-panel="faq-general">
+        <div class="faq-ledger">
+          {% for faq in site.data.inquire.faqs_general %}
+          <details class="faq-ledger__item" {% if forloop.first %}open{% endif %}>
+            <summary class="faq-ledger__summary">
+              <span>{{ faq.q }}</span>
+              <span class="faq-ledger__plus" aria-hidden="true">+</span>
+            </summary>
+            <p class="faq-ledger__answer">{{ faq.a }}</p>
+          </details>
+          {% endfor %}
+        </div>
+      </div>
+
+      <div role="tabpanel" data-spec-panel="faq-wedding" hidden>
+        <div class="faq-ledger">
+          {% for faq in site.data.inquire.faqs_wedding %}
+          <details class="faq-ledger__item" {% if forloop.first %}open{% endif %}>
+            <summary class="faq-ledger__summary">
+              <span>{{ faq.q }}</span>
+              <span class="faq-ledger__plus" aria-hidden="true">+</span>
+            </summary>
+            <p class="faq-ledger__answer">{{ faq.a }}</p>
+          </details>
+          {% endfor %}
+        </div>
+      </div>
     </div>
   </div>
 </section>

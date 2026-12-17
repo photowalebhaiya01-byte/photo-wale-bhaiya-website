@@ -12,6 +12,7 @@ subtitle: >-
   Designed for multi-day heritage hotel and palace weddings across Varanasi—pairing
   architectural poise with deep emotional warmth across evening celebrations.
 cover_slug: "banarasi-silk-diya"
+cover_ratio: "ratio-4-5"
 cover_alt: "Hammered brass diya flickering beside crimson and gold brocade Banarasi silk and marigold petals"
 cover_badge: "Ritual & Venue Palette Study"
 cover_caption: "Crimson silk and natural flame study along carved dark stone."
@@ -36,7 +37,7 @@ chapters:
         alt: "Glowing brass oil lamps along sandstone ghat steps at dusk"
         width: 1376
         height: 768
-        ratio_class: "ratio-4-5"
+        ratio_class: "ratio-3-2"
         badge: "Twilight Study"
         caption: "Controlled shadow depth along dusk ghats."
       - slug: "varanasi-courtyard-arch"

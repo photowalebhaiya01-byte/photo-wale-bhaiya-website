@@ -7,26 +7,48 @@ permalink: /varanasi/
 ---
 {% assign v = site.data.varanasi %}
 
-<section class="hero" aria-labelledby="varanasi-hero-heading">
+<section class="hero" aria-labelledby="varanasi-hero-heading" data-hero-switcher>
   <div class="hero__media" data-hero-media>
-    <picture>
-      <source type="image/avif" srcset="{{ '/assets/images/brand/varanasi-ghats-dawn-688.avif' | relative_url }} 688w, {{ '/assets/images/brand/varanasi-ghats-dawn.avif' | relative_url }} 1376w" sizes="100vw">
-      <source type="image/webp" srcset="{{ '/assets/images/brand/varanasi-ghats-dawn-688.webp' | relative_url }} 688w, {{ '/assets/images/brand/varanasi-ghats-dawn.webp' | relative_url }} 1376w" sizes="100vw">
-      <img src="{{ '/assets/images/brand/varanasi-ghats-dawn.jpg' | relative_url }}" alt="Morning mist drifting over ancient sandstone ghats and wooden rowboats in Varanasi" width="1376" height="768" decoding="sync" fetchpriority="high">
-    </picture>
+    <div class="hero__slide is-active" data-hero-slide="dawn">
+      <picture>
+        <source type="image/avif" srcset="{{ '/assets/images/brand/varanasi-ghats-dawn-688.avif' | relative_url }} 688w, {{ '/assets/images/brand/varanasi-ghats-dawn.avif' | relative_url }} 1376w" sizes="100vw">
+        <source type="image/webp" srcset="{{ '/assets/images/brand/varanasi-ghats-dawn-688.webp' | relative_url }} 688w, {{ '/assets/images/brand/varanasi-ghats-dawn.webp' | relative_url }} 1376w" sizes="100vw">
+        <img src="{{ '/assets/images/brand/varanasi-ghats-dawn.jpg' | relative_url }}" alt="Morning mist drifting over ancient sandstone ghats and wooden rowboats in Varanasi" width="1376" height="768" decoding="sync" fetchpriority="high">
+      </picture>
+    </div>
+    <div class="hero__slide" data-hero-slide="twilight">
+      <picture>
+        <source type="image/avif" srcset="{{ '/assets/images/brand/ganga-twilight-diyas-688.avif' | relative_url }} 688w, {{ '/assets/images/brand/ganga-twilight-diyas.avif' | relative_url }} 1376w" sizes="100vw">
+        <source type="image/webp" srcset="{{ '/assets/images/brand/ganga-twilight-diyas-688.webp' | relative_url }} 688w, {{ '/assets/images/brand/ganga-twilight-diyas.webp' | relative_url }} 1376w" sizes="100vw">
+        <img src="{{ '/assets/images/brand/ganga-twilight-diyas.jpg' | relative_url }}" alt="Twilight oil diyas descending sandstone steps along the Ganga in Varanasi" width="1376" height="768" loading="lazy" decoding="async">
+      </picture>
+    </div>
   </div>
 
   <div class="container hero__content">
+    <div class="hero__top-bar">
+      <span class="eyebrow eyebrow--brass" style="margin-bottom: 0;">{{ v.hero.eyebrow }}</span>
+      <div class="hero__light-toggle" role="group" aria-label="Switch Varanasi light window">
+        <button type="button" class="hero__light-btn is-active" data-hero-study-btn="dawn" data-study-location="Assi &amp; Southern Ghats · Dawn" data-study-caption="Golden dawn fog softening ancient stone ghats and morning riverboats." aria-pressed="true">05:42 IST · Dawn</button>
+        <button type="button" class="hero__light-btn" data-hero-study-btn="twilight" data-study-location="Dashashwamedh · Sandhya Blue Hour" data-study-caption="Earthen brass oil lamps glowing along Kashi steps at dusk." aria-pressed="false">18:18 IST · Twilight</button>
+      </div>
+    </div>
+
     <div class="hero__grid">
       <div>
-        <span class="eyebrow eyebrow--brass">{{ v.hero.eyebrow }}</span>
-        <h1 id="varanasi-hero-heading" class="hero__headline" data-split-words>{{ v.hero.headline }}</h1>
+        <h1 id="varanasi-hero-heading" class="hero__headline">{{ v.hero.headline }}</h1>
         <p class="hero__sub">{{ v.hero.lead }}</p>
         <div class="btn-group">
           <a class="btn btn--brass" href="{{ '/book/?service=tourist-travel-photography' | relative_url }}" data-magnetic>Book Kashi Ghat Session</a>
           <a class="btn btn--light-outline" href="{{ '/services/tourist-travel-photography/' | relative_url }}">Ghat &amp; Travel Coverage</a>
         </div>
       </div>
+    </div>
+
+    <div class="hero__hud">
+      <span class="hero__hud-active" data-hero-location>Assi &amp; Southern Ghats · Dawn</span>
+      <span data-hero-caption>Golden dawn fog softening ancient stone ghats and morning riverboats.</span>
+      <span>@banaraswalebhaiya_ · 35,000+ Community</span>
     </div>
   </div>
 </section>
@@ -35,7 +57,7 @@ permalink: /varanasi/
   <div class="container">
     <div class="intro-split">
       <div>
-        {% include picture.html slug="pwb-client-emblem" alt="BANARAS WALE BHAIYA cultural & travel storyteller artwork" ratio_class="ratio-4-5" badge="Official Emblem" title="Banaras Wale Bhaiya Crest" caption="BANARAS WALE BHAIYA — Cultural Journal & Studio Identity" lightbox=true lightbox_group="varanasi-identity" %}
+        {% include picture.html slug="pwb-client-emblem" alt="BANARAS WALE BHAIYA cultural & travel storyteller artwork" ratio_class="ratio-4-5" mat=true badge="Official Emblem" title="Banaras Wale Bhaiya Crest" caption="BANARAS WALE BHAIYA — Cultural Journal & Studio Identity" lightbox=true lightbox_group="varanasi-identity" %}
       </div>
       <div>
         <span class="eyebrow">Dual Visual Ecosystem</span>
@@ -44,11 +66,11 @@ permalink: /varanasi/
 
         <div class="grid-2" style="gap: 1rem;">
           {% for ch in v.dual_presence.channels %}
-          <article class="concierge-card" style="padding: 1.15rem;">
+          <article class="concierge-card" style="padding: 1.25rem;">
             <span class="eyebrow">{{ ch.role }}</span>
-            <h3 style="font-size: 1.3rem; margin-bottom: 0.35rem;">{{ ch.handle }}</h3>
+            <h3 style="font-size: 1.35rem; margin-bottom: 0.35rem;">{{ ch.handle }}</h3>
             {% if ch.metrics %}
-            <p style="font-size: var(--text-xs); font-weight: 600; color: var(--terracotta); margin-bottom: 0.4rem;">{{ ch.metrics }}</p>
+            <p style="font-size: var(--text-xs); font-weight: 600; color: var(--terracotta); margin-bottom: 0.45rem;">{{ ch.metrics }}</p>
             {% endif %}
             <p style="font-size: var(--text-xs); color: var(--ink-secondary); margin: 0;">{{ ch.focus }}</p>
           </article>
@@ -69,13 +91,48 @@ permalink: /varanasi/
       <p class="section-lead">Varanasi rewards patience. Boat mornings, shaded sandstone courtyards, and twilight riverfront diyas each serve distinct tonal moods.</p>
     </div>
 
-    <div class="grid-3">
+    <div class="cycles-grid">
       {% for cycle in v.light_cycles %}
-      <article style="border-top: 1px solid var(--border-brass); padding-top: 1.25rem;">
+      <article class="cycle-card reveal-up">
         <span class="eyebrow eyebrow--brass">{{ cycle.number }} · {{ cycle.time }}</span>
-        <h3 style="font-size: 1.45rem; color: var(--ink-light); margin-bottom: 0.4rem;">{{ cycle.phase }}</h3>
-        <p style="font-size: var(--text-xs); color: var(--brass-bright); margin-bottom: 0.55rem;">{{ cycle.palette }}</p>
-        <p style="font-size: var(--text-sm); color: var(--ink-light-secondary);">{{ cycle.description }}</p>
+        <h3 class="cycle-card__title">{{ cycle.phase }}</h3>
+        <p class="cycle-card__palette">{{ cycle.palette }}</p>
+        <p class="cycle-card__desc">{{ cycle.description }}</p>
+      </article>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<section class="band band--ivory" aria-labelledby="precincts-heading">
+  <div class="container">
+    <div class="section-header">
+      <div>
+        <span class="eyebrow">Field Logistics &amp; Seasons</span>
+        <h2 id="precincts-heading" class="section-heading" data-split-words>Signature Kashi Precincts &amp; Calendar</h2>
+      </div>
+      <p class="section-lead">Local familiarity shapes punctual arrivals, respectful courtyard etiquette, and clean riverboat positioning.</p>
+    </div>
+
+    <div class="grid-2" style="margin-bottom: 3rem;">
+      {% for p in v.precincts %}
+      <article class="service-option-box reveal-up">
+        <div>
+          <span class="eyebrow">{{ forloop.index | prepend: '0' | slice: -2, 2 }} · Kashi Precinct</span>
+          <h3>{{ p.name }}</h3>
+          <p style="margin-bottom: 0.5rem;"><strong>Best For:</strong> {{ p.best_for }}</p>
+          <p>{{ p.note }}</p>
+        </div>
+      </article>
+      {% endfor %}
+    </div>
+
+    <div class="grid-3">
+      {% for s in v.seasons %}
+      <article class="concierge-card reveal-up">
+        <span class="eyebrow">{{ s.window }}</span>
+        <h3 style="font-size: 1.42rem; margin-bottom: 0.5rem;">{{ s.title }}</h3>
+        <p style="font-size: var(--text-sm); color: var(--ink-secondary); margin: 0;">{{ s.notes }}</p>
       </article>
       {% endfor %}
     </div>

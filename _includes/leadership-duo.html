@@ -3,12 +3,37 @@
   {% for leader in data.leaders %}
   <article class="leader-profile reveal-up">
     <div class="leader-profile__portrait">
-      {% include picture.html slug=leader.image_slug folder="brand" alt=leader.alt width=leader.width height=leader.height sizes="(max-width: 767px) 100vw, 240px" %}
+      {% include picture.html
+        slug=leader.image_slug
+        folder="brand"
+        alt=leader.alt
+        width=leader.width
+        height=leader.height
+        ratio_class="ratio-4-5"
+        sizes="(max-width: 767px) 100vw, 280px"
+        title=leader.name
+        caption=leader.recognition
+        provenance="Verified Studio Leadership"
+        location=leader.location_tag
+        lightbox=true
+        lightbox_group="leadership-portraits" %}
     </div>
     <div class="leader-profile__body">
       <span class="leader-profile__role">{{ leader.role_index }}</span>
       <h3 class="leader-profile__name">{{ leader.name }}</h3>
       <p class="leader-profile__bio">{{ leader.summary }}</p>
+
+      {% if leader.highlights %}
+      <ul class="leader-profile__highlights">
+        {% for h in leader.highlights %}
+        <li>
+          <strong>{{ h.label }}</strong>
+          <span>{{ h.value }}</span>
+        </li>
+        {% endfor %}
+      </ul>
+      {% endif %}
+
       <div class="leader-profile__footer">
         <span>{{ leader.recognition }}</span>
         <span>&middot;</span>
@@ -20,7 +45,7 @@
 </div>
 
 <div class="honors-strip reveal-up" role="region" aria-label="Studio Accountability and Honors">
-  {% for tab in data.dialogue_tabs limit: 2 %}
+  {% for tab in data.dialogue_tabs %}
   <div>
     <strong>{{ tab.title }}</strong>
     <span>{{ tab.text }}</span>

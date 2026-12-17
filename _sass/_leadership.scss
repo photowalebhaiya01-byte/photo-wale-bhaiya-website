@@ -1,12 +1,12 @@
 // =============================================================================
-// Studio Leadership (Vishal Kumar & Vinay Maurya) & Verified 2026 Honors
+// Studio Leadership (Vishal Kumar & Vinay Maurya) — Museum-Matted Documentary Framing
 // =============================================================================
 
 .leadership-duo {
   display: grid;
   gap: clamp(1.75rem, 3.5vw, 3rem);
 
-  @media (min-width: 860px) {
+  @media (min-width: 900px) {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
@@ -16,21 +16,39 @@
   border: 1px solid var(--border-stone);
   display: grid;
   overflow: hidden;
+  box-shadow: var(--shadow-subtle);
 
-  @media (min-width: 580px) {
-    grid-template-columns: 0.85fr 1.15fr;
+  > * {
+    min-width: 0;
+  }
+
+  @media (min-width: 600px) {
+    grid-template-columns: minmax(0, 0.84fr) minmax(0, 1.16fr);
   }
 }
 
 .band--dark .leader-profile {
   background: var(--obsidian-elevated);
-  border-color: var(--border-dark);
+  border-color: var(--border-brass);
+  color: var(--ink-light);
 }
 
 .leader-profile__portrait {
   position: relative;
-  min-height: 290px;
-  background: var(--obsidian-deep);
+  padding: 0.7rem;
+  background: var(--surface-linen);
+  border-bottom: 1px solid var(--border-stone);
+  display: flex;
+  align-items: stretch;
+
+  @media (min-width: 600px) {
+    border-bottom: 0;
+    border-right: 1px solid var(--border-stone);
+  }
+
+  .editorial-frame {
+    width: 100%;
+  }
 
   picture,
   img {
@@ -41,15 +59,20 @@
   }
 }
 
+.band--dark .leader-profile__portrait {
+  background: var(--surface-paper);
+  border-color: var(--border-brass);
+}
+
 .leader-profile__body {
-  padding: clamp(1.25rem, 2.5vw, 1.85rem);
+  padding: clamp(1.3rem, 2.5vw, 1.9rem);
   display: flex;
   flex-direction: column;
   justify-content: center;
 }
 
 .leader-profile__role {
-  font-size: 0.68rem;
+  font-size: 0.67rem;
   font-weight: 600;
   letter-spacing: 0.16em;
   text-transform: uppercase;
@@ -62,19 +85,49 @@
 }
 
 .leader-profile__name {
-  font-size: 1.72rem;
+  font-size: 1.78rem;
   margin-bottom: 0.7rem;
 }
 
 .leader-profile__bio {
   font-size: var(--text-sm);
   color: var(--ink-secondary);
-  line-height: 1.6;
+  line-height: 1.62;
   margin-bottom: 1rem;
 }
 
 .band--dark .leader-profile__bio {
   color: var(--ink-light-secondary);
+}
+
+.leader-profile__highlights {
+  list-style: none;
+  display: grid;
+  gap: 0.48rem;
+  margin-bottom: 1rem;
+  padding-top: 0.85rem;
+  border-top: 1px solid var(--border-stone);
+  font-size: var(--text-xs);
+
+  li {
+    display: grid;
+    gap: 0.08rem;
+  }
+
+  strong {
+    font-size: 0.64rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--ink-muted);
+  }
+}
+
+.band--dark .leader-profile__highlights {
+  border-top-color: var(--border-dark);
+
+  strong {
+    color: var(--ink-light-muted);
+  }
 }
 
 .leader-profile__footer {
@@ -83,7 +136,7 @@
   border-top: 1px solid var(--border-stone);
   display: flex;
   flex-wrap: wrap;
-  gap: 0.65rem;
+  gap: 0.55rem;
   font-size: var(--text-xs);
   color: var(--ink-muted);
 }
@@ -94,35 +147,39 @@
 }
 
 .honors-strip {
-  margin-top: 2rem;
-  padding: 1.35rem 1.5rem;
-  background: var(--surface-linen);
+  margin-top: 2.25rem;
+  padding: 1.45rem 1.65rem;
+  background: var(--surface-paper);
+  border: 1px solid var(--border-stone);
   border-left: 3px solid var(--terracotta);
   display: grid;
-  gap: 1rem;
+  gap: 1.25rem;
   color: var(--ink-primary);
 
-  @media (min-width: 820px) {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 2.25rem;
+  @media (min-width: 860px) {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 2rem;
   }
 
   strong {
     display: block;
     font-family: var(--font-display);
-    font-size: 1.25rem;
-    margin-bottom: 0.25rem;
+    font-size: 1.28rem;
+    margin-bottom: 0.28rem;
   }
 
   span {
     font-size: var(--text-xs);
     color: var(--ink-secondary);
+    line-height: 1.55;
+    display: block;
   }
 }
 
 .band--dark .honors-strip {
   background: var(--obsidian-elevated);
-  border-left-color: var(--brass-bright);
+  border-color: var(--border-dark);
+  border-left: 3px solid var(--brass-bright);
   color: var(--ink-light);
 
   span {

@@ -6,30 +6,35 @@ header_theme: dark
 ---
 {% assign hero = site.data.home.hero %}
 {% assign intro = site.data.home.manifesto %}
-{% assign studio_data = site.data.studio %}
+{% assign varanasi_data = site.data.varanasi %}
 {% assign srv = site.data.services %}
 {% assign film_lead = site.data.films.films.first %}
+{% assign lead_study = hero.light_studies.first %}
 
-<!-- 01 · FULL-BLEED PARALLAX HERO -->
-<section class="hero" aria-labelledby="hero-heading">
+<!-- 01 · INTERACTIVE DAWN & DUSK VARANASI HERO -->
+<section class="hero" aria-labelledby="hero-heading" data-hero-switcher>
   <div class="hero__media" data-hero-media>
-    <picture>
-      <source
-        type="image/avif"
-        srcset="{{ '/assets/images/brand/' | append: hero.image_slug | append: '-688.avif' | relative_url }} 688w, {{ '/assets/images/brand/' | append: hero.image_slug | append: '.avif' | relative_url }} 1376w"
-        sizes="100vw">
-      <source
-        type="image/webp"
-        srcset="{{ '/assets/images/brand/' | append: hero.image_slug | append: '-688.webp' | relative_url }} 688w, {{ '/assets/images/brand/' | append: hero.image_slug | append: '.webp' | relative_url }} 1376w"
-        sizes="100vw">
-      <img
-        src="{{ '/assets/images/brand/' | append: hero.image_slug | append: '.jpg' | relative_url }}"
-        alt="{{ hero.image_alt | escape }}"
-        width="1376"
-        height="768"
-        fetchpriority="high"
-        decoding="sync">
-    </picture>
+    {% for study in hero.light_studies %}
+    <div class="hero__slide {% if forloop.first %}is-active{% endif %}" data-hero-slide="{{ study.id }}">
+      <picture>
+        <source
+          type="image/avif"
+          srcset="{{ '/assets/images/brand/' | append: study.slug | append: '-688.avif' | relative_url }} 688w, {{ '/assets/images/brand/' | append: study.slug | append: '.avif' | relative_url }} 1376w"
+          sizes="100vw">
+        <source
+          type="image/webp"
+          srcset="{{ '/assets/images/brand/' | append: study.slug | append: '-688.webp' | relative_url }} 688w, {{ '/assets/images/brand/' | append: study.slug | append: '.webp' | relative_url }} 1376w"
+          sizes="100vw">
+        <img
+          src="{{ '/assets/images/brand/' | append: study.slug | append: '.jpg' | relative_url }}"
+          alt="{{ study.alt | escape }}"
+          width="1376"
+          height="768"
+          loading="{% if forloop.first %}eager{% else %}lazy{% endif %}"
+          {% if forloop.first %}fetchpriority="high" decoding="sync"{% else %}decoding="async"{% endif %}>
+      </picture>
+    </div>
+    {% endfor %}
   </div>
 
   <div class="hero__viewfinder" aria-hidden="true">
@@ -37,126 +42,135 @@ header_theme: dark
   </div>
 
   <div class="container hero__content">
+    <div class="hero__top-bar">
+      <span class="eyebrow eyebrow--brass" style="margin-bottom: 0;">{{ hero.eyebrow }}</span>
+      <div class="hero__light-toggle" role="group" aria-label="Switch Varanasi light study">
+        {% for study in hero.light_studies %}
+        <button
+          type="button"
+          class="hero__light-btn {% if forloop.first %}is-active{% endif %}"
+          data-hero-study-btn="{{ study.id }}"
+          data-study-location="{{ study.location | escape }}"
+          data-study-caption="{{ study.caption | escape }}"
+          aria-pressed="{% if forloop.first %}true{% else %}false{% endif %}">
+          {{ study.label }}
+        </button>
+        {% endfor %}
+      </div>
+    </div>
+
     <div class="hero__grid">
       <div>
-        <span class="eyebrow eyebrow--brass">{{ hero.eyebrow }}</span>
-        <h1 id="hero-heading" class="hero__headline" data-split-words>
+        <h1 id="hero-heading" class="hero__headline">
           {{ hero.headline_line_1 }}<br>
           <em>{{ hero.headline_line_2 }}</em>
         </h1>
-        <p class="hero__sub">
-          Grounded in Bhagwanpur, Lanka, Varanasi — crafting unscripted weddings, sunrise Kashi ghat essays, family celebrations, cinema reels, and heirloom albums across India.
-        </p>
-        <div class="btn-group">
-          <a class="btn btn--brass" href="{{ '/book/' | relative_url }}" data-magnetic>Book a Photoshoot</a>
-          <a class="btn btn--light-outline" href="{{ '/portfolio/' | relative_url }}" data-magnetic>Explore Portfolio Archive</a>
+        <p class="hero__sub">{{ hero.subheadline }}</p>
+        <div class="btn-group hero__actions">
+          <a class="btn btn--brass" href="{{ hero.cta_primary_url | relative_url }}" data-magnetic>{{ hero.cta_primary }}</a>
+          <a class="btn btn--light-outline" href="{{ hero.cta_secondary_url | relative_url }}" data-magnetic>{{ hero.cta_secondary }}</a>
         </div>
       </div>
 
-      <aside class="hero__aside" aria-label="Studio Quick Credentials">
+      <aside class="hero__dossier" aria-label="Studio Quick Credentials">
         <span class="hero__devanagari">काशी · फोटो वाले भैया</span>
         <div class="hero__meta-row">
           <strong>Studio Leadership</strong>
           <span>{{ site.brand.founder }} (Founder) · {{ site.brand.cofounder }} (Co-Founder)</span>
         </div>
         <div class="hero__meta-row">
-          <strong>Varanasi Headquarters</strong>
+          <strong>Cultural Community</strong>
+          <span>{{ site.brand.social.instagram_culture_handle }} · 35,000+ · 829 Kashi Stories</span>
+        </div>
+        <div class="hero__meta-row">
+          <strong>Headquarters</strong>
           <span>{{ site.brand.address.short }}</span>
         </div>
         <div class="hero__meta-row">
-          <strong>Direct Studio Line</strong>
+          <strong>Direct Desk</strong>
           <a href="tel:{{ site.brand.phone_tel }}">{{ site.brand.phone_display }}</a>
         </div>
       </aside>
     </div>
 
-    <div class="hero__scroll-hint">
-      <span>08 Photography &amp; Cinema Disciplines · Authentic Studio &amp; Field Craft</span>
-      <span>Scroll to Explore &darr;</span>
+    <div class="hero__hud">
+      <span class="hero__hud-active" data-hero-location>{{ lead_study.location }}</span>
+      <span data-hero-caption>{{ lead_study.caption }}</span>
+      <span>25.2764° N · 82.9913° E · Scroll &darr;</span>
     </div>
   </div>
 </section>
 
-<!-- 02 · VERIFIED VARANASI COORDINATES RIBBON -->
-<div class="coordinates-ribbon" aria-label="Studio Location Coordinates">
-  <div class="container coordinates-ribbon__inner">
-    <span class="coordinates-ribbon__coords">25.2764° N · 82.9913° E · LANKA, VARANASI</span>
-    <span>{{ site.brand.address.short }} · {{ site.brand.phone_display }}</span>
-  </div>
-</div>
-
-<!-- 03 · REAL STUDIO WORKBENCH & INTERACTIVE HARDWARE SPECS -->
+<!-- 02 · EDITORIAL THESIS & OVERLAPPING PARALLAX DIPTYCH -->
 <section class="band band--ivory" aria-labelledby="studio-thesis-heading">
   <div class="container">
-    <div class="intro-split">
-      <div data-parallax-box>
-        {% include picture.html
-          slug=studio_data.primary_image.slug
-          folder=studio_data.primary_image.folder
-          alt=studio_data.primary_image.alt
-          width=studio_data.primary_image.width
-          height=studio_data.primary_image.height
-          ratio_class="ratio-3-2"
-          badge="Real Studio · Lanka, Varanasi"
-          title=studio_data.primary_image.title
-          caption=studio_data.primary_image.caption
-          provenance="Real Studio Documentation"
-          location="Bhagwanpur, Lanka Studio"
-          lightbox=true
-          lightbox_group="home-studio" %}
-      </div>
-
+    <div class="thesis-split">
       <div>
         <span class="eyebrow">{{ intro.eyebrow }}</span>
         <h2 id="studio-thesis-heading" class="section-heading" data-split-words>{{ intro.headline }}</h2>
+        <p class="thesis-quote">
+          “We work inside sacred rooms like <em>trusted family</em> — listening to light before pressing the shutter.”
+        </p>
         <p class="section-lead">{{ intro.body }}</p>
 
-        <div class="spec-tabs" data-spec-tabs>
-          <div class="spec-tabs__buttons" role="tablist" aria-label="Studio Capabilities and Gear">
-            {% for hw in studio_data.hardware_tabs %}
-            <button
-              type="button"
-              class="filter-chip {% if forloop.first %}is-active{% endif %}"
-              role="tab"
-              aria-selected="{% if forloop.first %}true{% else %}false{% endif %}"
-              data-spec-btn="{{ hw.id }}">
-              {{ hw.label }}
-            </button>
-            {% endfor %}
-          </div>
-
-          {% for hw in studio_data.hardware_tabs %}
-          <div class="spec-tabs__panel" role="tabpanel" data-spec-panel="{{ hw.id }}" {% unless forloop.first %}hidden{% endunless %}>
-            <h3>{{ hw.title }}</h3>
-            <p>{{ hw.summary }}</p>
-            <ul>
-              {% for sp in hw.specs %}
-              <li>{{ sp }}</li>
-              {% endfor %}
-            </ul>
+        <div class="thesis-pillars">
+          {% for pillar in intro.principles %}
+          <div>
+            <strong>{{ pillar.label }}</strong>
+            <p>{{ pillar.detail }}</p>
           </div>
           {% endfor %}
         </div>
 
-        <div class="btn-group" style="margin-top: 1.5rem;">
-          <a class="btn btn--obsidian" href="{{ '/studio/' | relative_url }}" data-magnetic>Inside Our Studio &rarr;</a>
-          <a class="btn btn--outline" href="{{ '/about/' | relative_url }}">Meet Founders</a>
+        <div class="btn-group" style="margin-top: 1.75rem;">
+          <a class="btn btn--obsidian" href="{{ '/about/' | relative_url }}" data-magnetic>Our Story &amp; Founders &rarr;</a>
+          <a class="btn btn--outline" href="{{ '/varanasi/' | relative_url }}">Explore Varanasi Craft</a>
+        </div>
+      </div>
+
+      <div class="diptych-stack">
+        <div data-parallax-box>
+          {% include picture.html
+            slug="varanasi-courtyard-arch"
+            folder="brand"
+            alt="Golden sunlight streaming through carved sandstone haveli courtyard arches onto crimson rose petals"
+            ratio_class="ratio-4-5"
+            badge="Morning Architecture"
+            title="Haveli Courtyard Light"
+            caption="Natural directional light inside carved sandstone corridors."
+            lightbox=true
+            lightbox_group="home-thesis"
+            book_slug="personal-couple-photoshoot" %}
+        </div>
+        <div class="diptych-stack__secondary" data-parallax-box>
+          {% include picture.html
+            slug="banarasi-silk-diya"
+            folder="brand"
+            alt="Hammered brass diya glowing beside crimson and gold zari Banarasi silk brocade and marigold petals"
+            ratio_class="ratio-4-5"
+            badge="Ceremonial Tone"
+            title="Crimson Banarasi & Diya"
+            caption="Candlelight skin-tone warmth & zari weave fidelity."
+            lightbox=true
+            lightbox_group="home-thesis"
+            book_slug="wedding-photography-cinematography" %}
         </div>
       </div>
     </div>
   </div>
 </section>
 
-<!-- 04 · SIGNATURE INTERACTIVE EIGHT-DISCIPLINE STICKY SHOWCASE -->
+<!-- 03 · SIGNATURE INTERACTIVE EIGHT-DISCIPLINE STICKY FOLIO -->
 <section class="band band--linen" aria-labelledby="disciplines-heading">
   <div class="container">
     <div class="section-header">
       <div>
         <span class="eyebrow">{{ srv.overview.eyebrow }}</span>
         <h2 id="disciplines-heading" class="section-heading" data-split-words>{{ srv.overview.headline }}</h2>
+        <p class="section-lead">{{ srv.overview.lead }}</p>
       </div>
       <div class="section-header__action">
-        <a class="btn btn--obsidian" href="{{ '/services/' | relative_url }}" data-magnetic>Search All 42 Offerings &rarr;</a>
+        <a class="btn btn--obsidian" href="{{ '/services/' | relative_url }}" data-magnetic>Compare All 8 Disciplines &rarr;</a>
       </div>
     </div>
 
@@ -212,7 +226,7 @@ header_theme: dark
   </div>
 </section>
 
-<!-- 05 · HORIZONTAL EXHIBITION FILMSTRIP GALLERY -->
+<!-- 04 · VARIABLE-RATIO EXHIBITION FILMSTRIP GALLERY -->
 <section class="band band--ivory" aria-labelledby="strip-heading">
   <div class="container">
     <div class="section-header">
@@ -231,14 +245,16 @@ header_theme: dark
 
   <div class="filmstrip-track" data-filmstrip role="region" aria-label="Curated Exhibition Strip">
     {% for frame in site.data.home.filmstrip.frames %}
-    <article class="filmstrip-card reveal-up">
+    <article class="filmstrip-card {% if frame.orientation == 'landscape' %}filmstrip-card--landscape{% endif %}">
       {% include picture.html
         slug=frame.image
+        folder=frame.folder
         alt=frame.caption
-        ratio_class="ratio-4-5"
+        ratio_class=frame.ratio_class
         badge=frame.category
         title=frame.title
         caption=frame.caption
+        hide_caption=true
         priority=true
         lightbox=true
         lightbox_group="home-filmstrip" %}
@@ -252,10 +268,41 @@ header_theme: dark
     </article>
     {% endfor %}
   </div>
+  <div class="filmstrip-progress" aria-hidden="true">
+    <div class="filmstrip-progress__bar" data-strip-progress></div>
+  </div>
+</section>
+
+<!-- 05 · KASHI LIGHT CYCLES & HERITAGE LANDMARKS -->
+<section class="band band--dark" aria-labelledby="kashi-cycles-heading">
+  <div class="container">
+    <div class="section-header">
+      <div>
+        <span class="eyebrow eyebrow--brass">{{ site.data.home.varanasi_chapter.eyebrow }}</span>
+        <h2 id="kashi-cycles-heading" class="section-heading" data-split-words>{{ site.data.home.varanasi_chapter.headline }}</h2>
+        <p class="section-lead">{{ site.data.home.varanasi_chapter.lead }}</p>
+      </div>
+      <div class="section-header__action">
+        <a class="btn btn--brass" href="{{ '/varanasi/' | relative_url }}" data-magnetic>Varanasi Field Guide &rarr;</a>
+        <a class="btn btn--light-outline" href="{{ '/stories/' | relative_url }}">Read Story Essays</a>
+      </div>
+    </div>
+
+    <div class="cycles-grid">
+      {% for cycle in varanasi_data.light_cycles %}
+      <article class="cycle-card reveal-up">
+        <span class="eyebrow eyebrow--brass">{{ cycle.number }} · {{ cycle.time }}</span>
+        <h3 class="cycle-card__title">{{ cycle.phase }}</h3>
+        <p class="cycle-card__palette">{{ cycle.palette }}</p>
+        <p class="cycle-card__desc">{{ cycle.description }}</p>
+      </article>
+      {% endfor %}
+    </div>
+  </div>
 </section>
 
 <!-- 06 · CINEMA & MOVING IMAGE SCREENING THEATER -->
-<section class="band band--dark" aria-labelledby="cinema-heading">
+<section class="band band--deep" aria-labelledby="cinema-heading">
   <div class="container">
     <div class="intro-split">
       <div>
@@ -284,7 +331,7 @@ header_theme: dark
       </div>
 
       <div>
-        <span class="eyebrow eyebrow--brass">Cinema &amp; Moving Image</span>
+        <span class="eyebrow eyebrow--brass">{{ site.data.films.cinema_overview.eyebrow }}</span>
         <h2 id="cinema-heading" class="section-heading" data-split-words>{{ site.data.films.cinema_overview.headline }}</h2>
         <p class="section-lead" style="margin-bottom: 1.5rem;">{{ site.data.films.cinema_overview.lead }}</p>
         <div class="btn-group">
@@ -296,7 +343,14 @@ header_theme: dark
   </div>
 </section>
 
-<!-- 07 · FOUNDER VISHAL KUMAR & CO-FOUNDER VINAY MAURYA -->
+<!-- 07 · VERIFIED LANKA STUDIO WORKBENCH & ANNOTATED HARDWARE DOSSIER -->
+<section class="band band--ivory" aria-labelledby="studio-workbench-heading">
+  <div class="container">
+    {% include studio-workbench.html show_cta=true lightbox_group="home-studio" %}
+  </div>
+</section>
+
+<!-- 08 · FOUNDER VISHAL KUMAR & CO-FOUNDER VINAY MAURYA -->
 <section class="band band--linen" id="team" aria-labelledby="leadership-heading">
   <div class="container">
     <div class="section-header">
@@ -314,7 +368,7 @@ header_theme: dark
   </div>
 </section>
 
-<!-- 08 · TRANSPARENCY STANDARDS & CONCIERGE GATEWAY -->
+<!-- 09 · TRUST STANDARDS & CONCIERGE GATEWAY -->
 <section class="band band--ivory" aria-labelledby="trust-heading">
   <div class="container">
     <div style="margin-bottom: 1.75rem;">
@@ -325,7 +379,7 @@ header_theme: dark
     <div class="trust-ledger">
       <div>
         <h3>01 · Founder Stewardship</h3>
-        <p>Every assignment is directed personally by Founder Vishal Kumar and Co-Founder Vinay Maurya—no anonymous subcontractors.</p>
+        <p>Every assignment is directed personally by Founder Vishal Kumar and Co-Founder Vinay Maurya — no anonymous subcontractors.</p>
       </div>
       <div>
         <h3>02 · Family Gallery Privacy</h3>
@@ -333,7 +387,7 @@ header_theme: dark
       </div>
       <div>
         <h3>03 · Verified 2026 Honours</h3>
-        <p>Certificates of Appreciation from U.P. Creators Impact Summit 2026 &amp; Starlight Creator Night 2026—verified on our Lanka studio desk.</p>
+        <p>Certificates of Appreciation from U.P. Creators Impact Summit 2026 &amp; Starlight Creator Night 2026 — verified on our Lanka studio desk.</p>
       </div>
       <div>
         <h3>04 · Online &amp; Direct Booking</h3>

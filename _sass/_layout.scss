@@ -1,5 +1,5 @@
 // =============================================================================
-// Grid Containers, Thematic Gallery Bands & Mastheads
+// Grid Containers, Thematic Gallery Bands, Mastheads & Typographic Grammar
 // =============================================================================
 
 .container {
@@ -47,18 +47,24 @@
   color: var(--ink-light);
 }
 
-// Eyebrow & Typography Accents
+.mono-index {
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  font-size: var(--text-micro);
+}
+
 .eyebrow {
   display: inline-flex;
   align-items: center;
-  gap: 0.65rem;
+  gap: 0.68rem;
   font-family: var(--font-sans);
   font-size: var(--text-micro);
   font-weight: 600;
   letter-spacing: 0.18em;
   text-transform: uppercase;
   color: var(--terracotta);
-  margin-bottom: 0.85rem;
+  margin-bottom: 0.9rem;
 
   &::before {
     content: "";
@@ -81,8 +87,8 @@
   font-family: var(--font-display);
   font-size: var(--text-h2);
   font-weight: 500;
-  line-height: 1.07;
-  margin-bottom: 0.95rem;
+  line-height: 1.05;
+  margin-bottom: 1rem;
   color: inherit;
 
   em {
@@ -93,7 +99,7 @@
 
 .section-lead {
   font-size: var(--text-lead);
-  line-height: 1.62;
+  line-height: 1.65;
   color: var(--ink-secondary);
   max-width: 60ch;
 }
@@ -107,11 +113,11 @@
   display: grid;
   gap: 1.25rem;
   align-items: end;
-  margin-bottom: clamp(2rem, 4vw, 3.25rem);
+  margin-bottom: clamp(2.15rem, 4.2vw, 3.5rem);
 
   @media (min-width: 900px) {
-    grid-template-columns: 1.25fr 0.75fr;
-    gap: 2.5rem;
+    grid-template-columns: 1.3fr 0.7fr;
+    gap: 2.75rem;
   }
 }
 
@@ -125,10 +131,11 @@
   }
 }
 
-// Page Hero Masthead
+// Page Masthead
 .page-masthead {
-  padding-top: calc(var(--header-h) + clamp(2.6rem, 5vw, 4.5rem));
-  padding-bottom: clamp(2.75rem, 5vw, 4.25rem);
+  position: relative;
+  padding-top: calc(var(--header-h) + clamp(2.25rem, 4.4vw, 3.85rem));
+  padding-bottom: clamp(2.15rem, 4vw, 3.35rem);
   border-bottom: 1px solid var(--border-stone);
   background-color: var(--surface-linen);
   color: var(--ink-primary);
@@ -155,29 +162,40 @@
   align-items: end;
 
   @media (min-width: 900px) {
-    grid-template-columns: 1.35fr 0.65fr;
-    gap: 3rem;
+    grid-template-columns: 1.38fr 0.62fr;
+    gap: 3.25rem;
   }
 }
 
 .page-masthead__title {
   font-size: var(--text-h1);
-  line-height: 1.04;
-  margin-bottom: 1rem;
+  line-height: 1.03;
+  margin-bottom: 1.05rem;
+  max-width: 19ch;
+
+  em {
+    font-style: italic;
+    font-weight: 400;
+    color: var(--terracotta);
+  }
+}
+
+.page-masthead--dark .page-masthead__title em {
+  color: var(--brass-bright);
 }
 
 .page-masthead__lead {
   font-size: var(--text-lead);
   color: var(--ink-secondary);
   max-width: 58ch;
-  line-height: 1.62;
+  line-height: 1.65;
 }
 
 .page-masthead__meta {
   border-top: 1px solid var(--border-stone);
   padding-top: 1rem;
   font-size: var(--text-xs);
-  letter-spacing: 0.1em;
+  letter-spacing: 0.12em;
   text-transform: uppercase;
   color: var(--ink-muted);
   display: grid;

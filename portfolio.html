@@ -1,8 +1,9 @@
 ---
 layout: page
 title: "Visual Archive & Portfolio Discovery — PHOTO WALE BHAIYA"
+description: "Browse curated editorial craft studies, Varanasi riverfront light frames, and verified studio/leadership documentary portraits with Pro 1.55x Zoom Lightbox."
 eyebrow: "Multi-Facet Visual Archive · Varanasi & India"
-hero_title: "Frames Across Kashi, Ceremonies, Cinema & Studio Proof"
+hero_title: "Frames Across Kashi, Ceremonies, <em>Cinema &amp; Studio Proof</em>"
 lead: "Filter across disciplines, source provenance (real documentary photos vs. editorial light studies), orientation, sort order, and layout view modes. Click any plate for 1.55x Pro Zoom & inspection."
 masthead_meta: "12 Curated Plates · Pro Lightbox · Honest Provenance"
 permalink: /portfolio/
@@ -12,7 +13,6 @@ header_theme: dark
 
 <section class="band band--ivory" data-portfolio-app>
   <div class="container">
-    <!-- Multi-Facet Toolbar -->
     <div class="portfolio-toolbar" role="region" aria-label="Portfolio Filter and Display Controls">
       <div class="portfolio-toolbar__top">
         <div class="filter-bar" role="tablist" aria-label="Discipline Categories">
@@ -63,7 +63,7 @@ header_theme: dark
 
         <div class="filter-bar" role="group" aria-label="View Layout Mode">
           <button type="button" class="filter-chip is-active" data-pf-view="mosaic" aria-pressed="true">Mosaic</button>
-          <button type="button" class="filter-chip" data-pf-view="sheet" aria-pressed="false">Contact Sheet</button>
+          <button type="button" class="filter-chip" data-pf-view="sheet" aria-pressed="false">35mm Contact Sheet</button>
           <button type="button" class="filter-chip" data-pf-view="index" aria-pressed="false">Archive Index</button>
         </div>
       </div>
@@ -74,10 +74,13 @@ header_theme: dark
       <button type="button" class="btn btn--outline btn--sm" data-pf-reset>Reset All Filters</button>
     </div>
 
-    <!-- Dynamic Multi-View Container -->
     <div class="portfolio-view-mosaic" data-portfolio-grid>
       {% for item in pf.items %}
       {% assign kw_blob = item.title | append: " " | append: item.category_label | append: " " | append: item.provenance_label | append: " " | append: item.location | append: " " | append: item.keywords | downcase %}
+      {% assign use_mat = false %}
+      {% if item.provenance == "documentary" %}
+        {% assign use_mat = true %}
+      {% endif %}
       <article
         class="pf-card"
         data-portfolio-card
@@ -95,6 +98,7 @@ header_theme: dark
           width=item.width
           height=item.height
           ratio_class=item.ratio_class
+          mat=use_mat
           badge=item.provenance_label
           title=item.title
           caption=item.caption
@@ -111,7 +115,6 @@ header_theme: dark
       {% endfor %}
     </div>
 
-    <!-- Empty Result Recovery State -->
     <div class="concierge-card" style="margin-top: 2rem; text-align: center;" data-pf-empty hidden>
       <span class="eyebrow">No Plates Match Active Filters</span>
       <h3 style="font-size: 1.55rem; margin-bottom: 0.5rem;">Try Clearing Search Terms or Orientation Filters</h3>
@@ -123,5 +126,11 @@ header_theme: dark
         <a class="btn btn--outline" href="{{ '/book/' | relative_url }}">Request Private Samples</a>
       </div>
     </div>
+  </div>
+</section>
+
+<section class="band band--linen">
+  <div class="container">
+    {% include inquiry-concierge.html %}
   </div>
 </section>

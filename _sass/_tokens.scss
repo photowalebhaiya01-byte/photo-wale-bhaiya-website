@@ -1,98 +1,97 @@
 // =============================================================================
-// PHOTO WALE BHAIYA — Warm Gallery Stone, Patina Terracotta & Nocturnal Espresso
-// Designed for effortless visual contrast across daylight studio rigs & night rituals
+// PHOTO WALE BHAIYA — Kashi Light Atelier Design Tokens
+// Architectural Stone, Sindoor Terracotta, Champagne Brass & Deep Garbhagriha Obsidian
 // =============================================================================
 
 :root {
-  // Architectural Stone Surfaces (Gallery Daylight)
-  --surface-ivory: #F6F2EA;
-  --surface-linen: #ECE5D8;
-  --surface-limestone: #E2D9C8;
-  --surface-paper: #FCFBF7;
+  // Daylight Architectural Stone Surfaces
+  --surface-ivory: #F6F1E7;
+  --surface-linen: #EDE5D6;
+  --surface-limestone: #E1D6C3;
+  --surface-paper: #FCF9F3;
 
-  // Nocturnal Espresso Surfaces (Hero, Screening Theater, Lightbox, Footer)
-  --obsidian: #14110F;
-  --obsidian-deep: #0C0A09;
-  --obsidian-elevated: #1E1916;
-  --obsidian-slate: #29221D;
+  // Nocturnal River & Sanctum Surfaces
+  --obsidian: #12100E;
+  --obsidian-deep: #0B0908;
+  --obsidian-elevated: #1B1714;
+  --obsidian-slate: #27211C;
 
-  // Accessible Ink Hierarchy
+  // Accessible Ink Hierarchy (Verified WCAG AA >= 4.5:1)
   --ink-primary: #171310;
   --ink-secondary: #484038;
-  --ink-muted: #6C6055;
-  --ink-light: #F6F2EA;
-  --ink-light-secondary: #D4CAC0;
-  --ink-light-muted: #9E9286;
+  --ink-muted: #665B50;
+  --ink-light: #F6F1E7;
+  --ink-light-secondary: #D7CEC3;
+  --ink-light-muted: #ABA093;
 
-  // Signature Editorial Accents (Not black-and-gold cliché!)
-  --terracotta: #8E432B;
-  --terracotta-hover: #70331F;
+  // Signature Material Accents
+  --terracotta: #8A3A24;
+  --terracotta-hover: #6D2B19;
   --brass: #B89356;
-  --brass-bright: #DFC28E;
-  --brass-deep: #856737;
+  --brass-bright: #DFC28C;
+  --brass-deep: #856634;
 
   // Booking Status Semantic Palette
-  --status-ok: #21573F;
-  --status-ok-bg: #E9F3EE;
-  --status-warn: #8B5717;
-  --status-warn-bg: #FAF1E3;
-  --status-err: #8B2924;
+  --status-ok: #1F573E;
+  --status-ok-bg: #E8F3EE;
+  --status-warn: #865214;
+  --status-warn-bg: #FAF1E2;
+  --status-err: #8A2622;
   --status-err-bg: #FBECEA;
 
   // Architectural Hairlines
   --border-stone: rgba(23, 19, 16, 0.12);
   --border-stone-strong: rgba(23, 19, 16, 0.28);
-  --border-dark: rgba(246, 242, 234, 0.14);
-  --border-dark-strong: rgba(246, 242, 234, 0.32);
-  --border-brass: rgba(184, 147, 86, 0.44);
+  --border-dark: rgba(246, 241, 231, 0.14);
+  --border-dark-strong: rgba(246, 241, 231, 0.30);
+  --border-brass: rgba(200, 164, 107, 0.44);
 
-  // Typography
+  // Editorial Typography Stack
   --font-display: "Cormorant Garamond", Georgia, "Times New Roman", serif;
-  --font-sans: "Manrope", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
   --font-devanagari: "Noto Serif Devanagari", "Kohinoor Devanagari", serif;
 
-  // Fluid Scale
-  --text-hero: clamp(2.65rem, 5.2vw, 5.15rem);
-  --text-h1: clamp(2.2rem, 4vw, 3.85rem);
-  --text-h2: clamp(1.75rem, 2.9vw, 2.95rem);
-  --text-h3: clamp(1.25rem, 1.75vw, 1.65rem);
-  --text-lead: clamp(1.02rem, 1.25vw, 1.2rem);
-  --text-body: 0.98rem;
+  // Monumental Fluid Scale
+  --text-hero: clamp(3rem, 6.4vw, 6.2rem);
+  --text-h1: clamp(2.35rem, 4.4vw, 4.15rem);
+  --text-h2: clamp(1.85rem, 3.1vw, 3.1rem);
+  --text-h3: clamp(1.25rem, 1.8vw, 1.7rem);
+  --text-lead: clamp(1.04rem, 1.25vw, 1.22rem);
+  --text-body: 0.985rem;
   --text-sm: 0.875rem;
-  --text-xs: 0.78rem;
-  --text-micro: 0.70rem;
+  --text-xs: 0.785rem;
+  --text-micro: 0.69rem;
 
-  // Layout Grid & Spacing
-  --container-max: 1360px;
+  // Layout Rhythm & Gutters
+  --container-max: 1380px;
   --container-narrow: 900px;
-  --gutter: clamp(1.15rem, 3.5vw, 3.25rem);
-  --section-pad: clamp(3.5rem, 6.8vw, 6.4rem);
-  --section-pad-sm: clamp(2.4rem, 4.4vw, 4.15rem);
-  --header-h: 76px;
+  --gutter: clamp(1.2rem, 3.6vw, 3.5rem);
+  --section-pad: clamp(3.85rem, 7.2vw, 6.75rem);
+  --section-pad-sm: clamp(2.5rem, 4.5vw, 4.25rem);
+  --header-h: 78px;
 
   @media (max-width: 640px) {
     --header-h: 66px;
   }
 
-  // Sharp Architectural Shape Language
+  // Shape Grammar
   --radius-none: 0px;
   --radius-xs: 2px;
   --radius-pill: 999px;
 
-  // Motion & Elevation
+  // Motion & Depth
   --ease-editorial: cubic-bezier(0.16, 1, 0.3, 1);
   --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
-  --shadow-subtle: 0 12px 32px rgba(20, 17, 15, 0.06);
-  --shadow-elevated: 0 24px 64px rgba(12, 10, 9, 0.22);
+  --shadow-subtle: 0 12px 34px rgba(18, 16, 14, 0.07);
+  --shadow-elevated: 0 26px 68px rgba(11, 9, 8, 0.28);
 
   // Layer Stack
   --z-base: 1;
   --z-sticky: 20;
-  --z-header: 100;
-  --z-megamenu: 95;
   --z-dock: 92;
+  --z-megamenu: 95;
+  --z-header: 100;
   --z-drawer: 180;
   --z-cursor: 240;
   --z-modal: 260;
-  --z-preloader: 360;
 }
